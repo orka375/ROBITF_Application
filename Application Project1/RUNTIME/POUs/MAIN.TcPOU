@@ -3,11 +3,75 @@
   <POU Name="MAIN" Id="{3d3a8228-f660-46e0-a864-f61027e473a6}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM MAIN
 VAR
-	UR : FB_ROBOT_UR;
+    UR_ALPHA : FB_ROBOT_UR;
+    stCycle : COMMON.ST_CycleContext;
+    bInitAttempted : BOOL;
+    bInitAccepted : BOOL;
+
+    bHardwareEnabled : BOOL;
+    bMotionPermitted : BOOL;
+    bExclusiveProgramControl : BOOL;
+    bActivate : BOOL;
 END_VAR
 ]]></Declaration>
-    <Implementation>
-      <ST><![CDATA[]]></ST>
-    </Implementation>
+    <Implementation><ST><![CDATA[IF NOT bInitAttempted THEN
+    bInitAttempted := TRUE;
+    Configure_UR_ALPHA();
+    bInitAccepted := UR_ALPHA.Initialize(nId := 100, sName := 'UR_ALPHA', nCycleOwnerId := 1);
+END_IF
+
+UR_ALPHA.bHardwareEnabled := bHardwareEnabled;
+UR_ALPHA.bMotionPermitted := bMotionPermitted;
+UR_ALPHA.bExclusiveProgramControl := bExclusiveProgramControl;
+UR_ALPHA.bActivate := bActivate;
+
+IF bInitAccepted THEN
+    stCycle.nCycleId := stCycle.nCycleId + 1;
+    IF stCycle.nCycleId = 0 THEN stCycle.nCycleId := 1; END_IF
+    stCycle.nHostId := 100;
+    stCycle.tCycleTime := T#10MS;
+    UR_ALPHA.ServiceCycle(stCycle);
+END_IF
+]]></ST></Implementation>
+    <Method Name="Configure_UR_ALPHA" Id="{6f15eaa7-01f5-49a6-86be-b58ab5cb7341}">
+      <Declaration><![CDATA[METHOD PRIVATE Configure_UR_ALPHA
+]]></Declaration>
+      <Implementation><ST><![CDATA[UR_ALPHA.sRobotIP := '192.168.250.2';
+
+UR_ALPHA.Settings.bAutoConfigure := TRUE;
+UR_ALPHA.Settings.nMaxAutoRecoveryAttempts := 3;
+UR_ALPHA.SettingsComm.bAutoConfigure := TRUE;
+UR_ALPHA.SettingsComm.tCommandExecutionTimeout := T#60S;
+
+UR_ALPHA.DefaultLinearVelocity := 200.0;
+UR_ALPHA.DefaultLinearAcceleration := 1000.0;
+UR_ALPHA.DefaultJointVelocity := 1.6;
+UR_ALPHA.DefaultJointAcceleration := 2.0;
+
+UR_ALPHA.sHomePoint := 'HOME';
+UR_ALPHA.sSafePoint := 'SAFE';
+
+UR_ALPHA.InstallationPose.x := 1000.0;
+UR_ALPHA.InstallationPose.y := 500.0;
+UR_ALPHA.InstallationPose.z := 0.0;
+UR_ALPHA.InstallationPose.roll := 0.0;
+UR_ALPHA.InstallationPose.pitch := 0.0;
+UR_ALPHA.InstallationPose.yaw := 0.0;
+
+UR_ALPHA.MotionLimits.stJointMin.joint1 := -6.283185307180;
+UR_ALPHA.MotionLimits.stJointMin.joint2 := -6.283185307180;
+UR_ALPHA.MotionLimits.stJointMin.joint3 := -2.792526803191;
+UR_ALPHA.MotionLimits.stJointMin.joint4 := -6.283185307180;
+UR_ALPHA.MotionLimits.stJointMin.joint5 := -6.283185307180;
+UR_ALPHA.MotionLimits.stJointMin.joint6 := -6.283185307180;
+UR_ALPHA.MotionLimits.stJointMax.joint1 := 6.283185307180;
+UR_ALPHA.MotionLimits.stJointMax.joint2 := 6.283185307180;
+UR_ALPHA.MotionLimits.stJointMax.joint3 := 2.792526803191;
+UR_ALPHA.MotionLimits.stJointMax.joint4 := 6.283185307180;
+UR_ALPHA.MotionLimits.stJointMax.joint5 := 6.283185307180;
+UR_ALPHA.MotionLimits.stJointMax.joint6 := 6.283185307180;
+UR_ALPHA.MotionLimits.bEnforceJoints := TRUE;
+]]></ST></Implementation>
+    </Method>
   </POU>
 </TcPlcObject>
