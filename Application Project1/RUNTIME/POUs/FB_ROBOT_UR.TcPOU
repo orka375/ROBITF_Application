@@ -1,0 +1,361 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.18">
+  <POU Name="FB_ROBOT_UR" Id="{ed7172d6-dff6-4293-95f2-8c874b9fa2c4}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_ROBOT_UR EXTENDS FB_Robot
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="AcquireMotion" Id="{dcb9f616-6453-4548-834a-7c786b59609b}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Return nonzero token on grant, zero on rejection.*)
+METHOD AcquireMotion : UDINT
+VAR_INPUT
+	eOwnerType	: COMMON.E_MotionOwnerType;
+	nOwnerId	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Check" Id="{607c8ed6-eacf-4b64-a5a5-2e5d1683bd36}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Read-only current prerequisite check.*)
+METHOD Check : COMMON.ST_CheckReport
+VAR_INPUT
+	stContext	: COMMON.ST_CheckContext;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CheckConfig" Id="{c62aaf38-83cd-45c3-b5d3-5531c9a7b6b9}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Read-only validation of candidate settings.*)
+METHOD CheckConfig : COMMON.ST_CheckReport
+VAR_INPUT
+	stConfig	: COMMON.ST_Settings_Base;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CheckSetup" Id="{798ae817-0484-494a-9177-1f0421009bfe}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Read-only structural validation.*)
+METHOD CheckSetup : COMMON.ST_CheckReport
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CheckSkillContinuation" Id="{6519346f-53d9-4d3f-9d3e-3bbbaad28160}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD CheckSkillContinuation : BOOL
+VAR_INPUT
+	nToken	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CheckSkillReplan" Id="{2e2f848c-89e5-466d-9008-c886cb25c821}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD CheckSkillReplan : BOOL
+VAR_INPUT
+	nToken	: UDINT;
+	nCommandId	: UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Config" Id="{68f94275-37fd-4ba6-9153-4b335d0eb665}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Stage/apply copied settings through the component request processor.*)
+METHOD Config : COMMON.ST_RequestReceipt
+VAR_INPUT
+	stRequest	: COMMON.ST_Request;
+	stConfig	: COMMON.ST_Settings_Base;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetCommandResult" Id="{83ff6fe6-4066-4f86-b5f4-3de27d875650}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetCommandResult : COMMON.ST_CommandResult
+VAR_INPUT
+	nCommandId	: UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetDiagnostic" Id="{fdfe96a1-252e-44d1-82f1-d2fa193c12b4}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* One-based bounded diagnostic enumeration; invalid if out of range.*)
+METHOD GetDiagnostic : COMMON.ST_DiagnosticEntry
+VAR_INPUT
+	nIndex	: UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetIdentity" Id="{e33585cf-ef60-456d-bff8-b650e25706e5}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetIdentity : COMMON.ST_ComponentIdentity
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetMotionEvidence" Id="{8532bc76-f5c9-484c-87c7-e0450eca384a}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetMotionEvidence : COMMON.ST_MotionEvidence
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetMotionLease" Id="{0e45ad82-0e58-4272-92b2-ee04b7323750}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetMotionLease : COMMON.ST_MotionLease
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetMotionStatus" Id="{4eca58c0-e7cd-43e0-9e7d-dd92073462c7}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetMotionStatus : COMMON.ST_MotionStatus
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetRequestResult" Id="{ad8f9243-a1e5-4036-87aa-05edf2ca8bfc}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetRequestResult : COMMON.ST_RequestResult
+VAR_INPUT
+	nRequestId	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetState" Id="{06938cf1-9b0a-4b7c-9e6c-10f04c3dac75}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetState : COMMON.E_ComponentState
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetStatus" Id="{39bb1b9f-574e-4dc5-b3ac-e6a3fc1c63a6}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetStatus : COMMON.ST_ComponentStatus
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetStopStatus" Id="{b63eb5c7-3ebc-4b07-8d1d-ce59224cca9a}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetStopStatus : COMMON.ST_StopStatus
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetUnitStatus" Id="{b36b752e-91a0-4b78-be6b-0da81684655c}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD GetUnitStatus : COMMON.ST_UnitStatus
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="HasMotionLease" Id="{246b98a9-a423-4b3f-867f-2a98aadc9773}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD HasMotionLease : BOOL
+VAR_INPUT
+	nToken	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="LoadSkillPoint" Id="{a85d5a31-3e65-43fc-8af8-dd9abe56cee1}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD LoadSkillPoint : COMMON.E_Result
+VAR_INPUT
+	sName	: STRING(80);
+END_VAR
+VAR_OUTPUT
+	stTarget	: COMMON.ST_Target;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Recover" Id="{6774a7b8-a7f1-46c2-bb41-a16dddbe23f2}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Explicit recovery request.*)
+METHOD Recover : COMMON.ST_RequestReceipt
+VAR_INPUT
+	stRequest	: COMMON.ST_Request;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ReleaseMotion" Id="{9a9e1432-6e5e-4780-a9f3-df424dfcc76c}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Release only after verified termination and valid feedback; NONE while pending.*)
+METHOD ReleaseMotion : COMMON.E_Result
+VAR_INPUT
+	nToken	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="RequestSkillHold" Id="{992f8739-0fae-4b03-930a-460dd024c3c7}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD RequestSkillHold : BOOL
+VAR_INPUT
+	nToken	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{007f8adf-d00d-4201-9500-734ab3c2c8e7}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Acknowledge/revalidate; never implicitly restart.*)
+METHOD Reset : COMMON.ST_RequestReceipt
+VAR_INPUT
+	stRequest	: COMMON.ST_Request;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ResumeSkillMotion" Id="{664ae95e-384a-4f03-9859-71b5275d9fe9}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD ResumeSkillMotion : BOOL
+VAR_INPUT
+	nToken	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Setup" Id="{4385803c-67e7-4095-90aa-d09144d01022}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Bind/validate structural context without starting equipment.*)
+METHOD Setup : COMMON.ST_CheckReport
+VAR_INPUT
+	stContext	: COMMON.ST_SetupContext;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SkillHoldConfirmed" Id="{caec960a-389d-4cfa-86ca-2f180f1456d9}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD SkillHoldConfirmed : BOOL
+VAR_INPUT
+	nToken	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Start" Id="{08950eca-e8c6-4d5c-9997-09ba48d3155f}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Activate component behavior; does not dispatch an executable workload.*)
+METHOD Start : COMMON.ST_RequestReceipt
+VAR_INPUT
+	stRequest	: COMMON.ST_Request;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Stop" Id="{db935bf8-c835-4711-8064-9d5a9f7ccfb2}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+(* Request interruption. Completion requires current evidence.*)
+METHOD Stop : COMMON.ST_RequestReceipt
+VAR_INPUT
+	stRequest	: COMMON.ST_Request;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="StopMotion" Id="{b91718f8-1f71-4809-96f4-ef8f343effbe}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD StopMotion : COMMON.ST_RequestReceipt
+VAR_INPUT
+	stRequest	: COMMON.ST_Request;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SubmitCommand" Id="{8ac5eb2e-b9fb-49f3-9d30-c0f3f85c9868}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD SubmitCommand : BOOL
+VAR_INPUT
+	stCommand	: COMMON.ST_CommandRequest;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SubmitSkillMove" Id="{aea3fdcf-4e07-4095-8627-60c528184379}">
+      <Declaration><![CDATA[{warning 'Add method implementation '}
+METHOD SubmitSkillMove : UINT
+VAR_INPUT
+	eCommand	: COMMON.E_Commands;
+	stSettings	: COMMON.ST_Command_Settings;
+	nToken	: UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
