@@ -36,7 +36,7 @@ VAR
     TOOL_CAMERA : DEVICES.FB_D2_Tool;
     bStarted_TOOL_CAMERA : BOOL;
     bStarted_UR_ALPHA : BOOL;
-    bPermit_MECA_CHARLIE : BOOL;
+    bPermit_MECA_CHARLIE, bDevicePermit_MECA_CHARLIE : BOOL;
     bHardware_MECA_CHARLIE : BOOL;
     {attribute 'OPC.UA.DA' := '1'}
     MECA_CHARLIE : DEVICES.FB_D4_Manipulator;
@@ -64,7 +64,7 @@ VAR
     bStarted_COMM_AXIS_DELTA : BOOL;
     bFeatures_AXIS_DELTA : BOOL;
     bStarted_AXIS_DELTA : BOOL;
-    bPermit_AXIS_FOXTROTT : BOOL;
+    bPermit_AXIS_FOXTROTT, bDevicePermit_AXIS_FOXTROTT : BOOL;
     bHardware_AXIS_FOXTROTT : BOOL;
     {attribute 'OPC.UA.DA' := '1'}
     AXIS_FOXTROTT : DEVICES.FB_D3_Axis;
@@ -614,7 +614,7 @@ IF NOT (receipt.bAccepted) THEN
 END_IF
 S_A_LM.SET_E := ADR(GVL_SETTINGS.SET_S_A_LM);
 S_A_LM.ROBOT := UR_ALPHA; S_A_LM.ROBOT_FEEDBACK := UR_ALPHA; S_A_LM.ROBOT_RESOURCE := UR_ALPHA;
-S_A_LM.CAMERA := CAMERA_VERISENS; S_A_LM.CAMERA_RESOURCE := CAMERA_VERISENS;
+S_A_LM.CAMERA := CAMERA_VERISENS; S_A_LM.CAMERA_RESOURCE := CAMERA_VERISENS; S_A_LM.MANIPULATOR := UR_ALPHA;
 ctx.stIdentity.nComponentId := 122; ctx.stIdentity.sName := 'S_A_LM';
 ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
 check := S_A_LM.Setup(ctx);
@@ -739,6 +739,7 @@ IF NOT (receipt.bAccepted) THEN
 END_IF
 S_C_CT.SET_E := ADR(GVL_SETTINGS.SET_S_C_CT);
 S_C_CT.ROBOT := MECA_CHARLIE; S_C_CT.ROBOT_FEEDBACK := MECA_CHARLIE; S_C_CT.ROBOT_RESOURCE := MECA_CHARLIE; S_C_CT.MANIPULATOR := MECA_CHARLIE;
+S_C_CT.TOOL_A := TOOL_EMAG; S_C_CT.TOOL_B := TOOL_SENS;
 S_C_CT.AXIS := AXIS_FOXTROTT; S_C_CT.AXIS_FEEDBACK := AXIS_FOXTROTT; S_C_CT.AXIS_RESOURCE := AXIS_FOXTROTT;
 ctx.stIdentity.nComponentId := 221; ctx.stIdentity.sName := 'S_C_CT';
 ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
@@ -1007,6 +1008,7 @@ IF NOT (receipt.bAccepted) THEN
 END_IF
 S_MS_CT.SET_E := ADR(GVL_SETTINGS.SET_S_MS_CT);
 S_MS_CT.ROBOT := MECA_SIM; S_MS_CT.ROBOT_FEEDBACK := MECA_SIM; S_MS_CT.ROBOT_RESOURCE := MECA_SIM; S_MS_CT.MANIPULATOR := MECA_SIM;
+S_MS_CT.TOOL_A := TOOL_MS_EMAG; S_MS_CT.TOOL_B := TOOL_MS_SENS;
 S_MS_CT.AXIS := AXIS_FOXTROTT; S_MS_CT.AXIS_FEEDBACK := AXIS_FOXTROTT; S_MS_CT.AXIS_RESOURCE := AXIS_FOXTROTT;
 ctx.stIdentity.nComponentId := 721; ctx.stIdentity.sName := 'S_MS_CT';
 ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
@@ -1124,7 +1126,7 @@ IF NOT (receipt.bAccepted) THEN
     GVL_RUNTIME.sInitializationError := 'S_GRIP_MS_EMAG Config rejected'; RETURN;
 END_IF
 P_DEMO.SET_E := ADR(GVL_SETTINGS.SET_P_DEMO);
-P_DEMO.sMigrationBlocker := 'Demo procedures not yet migrated; tool changer and calibrated vision still require commissioning';
+P_DEMO.sMigrationBlocker := 'Demo procedures not yet migrated';
 ctx.stIdentity.nComponentId := 800; ctx.stIdentity.sName := 'P_DEMO';
 ctx.nOwnerId := 1; ctx.nCycleOwnerId := 1;
 check := P_DEMO.Setup(ctx);
@@ -1207,7 +1209,12 @@ IF UR_ALPHA.GetState() = COMMON.E_ComponentState.READY THEN
 END_IF
 UR_ALPHA.bPhysicalToolConfirmed := GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed AND ((UR_ALPHA.GetState() = COMMON.E_ComponentState.READY) OR (((GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 1) AND (UR_ALPHA.GetActiveToolId() = 110)) OR ((GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 2) AND (UR_ALPHA.GetActiveToolId() = 111)) OR ((GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 3) AND (UR_ALPHA.GetActiveToolId() = 112))));
 bHardware_MECA_CHARLIE := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_MECA_CHARLIE.bEnabled;
-bPermit_MECA_CHARLIE := bHardware_MECA_CHARLIE AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_MECA_CHARLIE.bMotionPermitted AND GVL_RUNTIME.IN_MECA_CHARLIE.bRemoteAuthority AND GVL_RUNTIME.bCharlieInterlockValid AND GVL_RUNTIME.bCharlieZoneGranted AND NOT GVL_RUNTIME.bFoxtrottZoneGranted AND (GVL_RUNTIME.bAlphaSafeButton OR NOT GVL_RUNTIME.bCellResetActive) AND bStopped_AXIS_FOXTROTT AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+// A valid but ungranted zone is a dispatch inhibit, not a controller fault or power-off.
+bDevicePermit_MECA_CHARLIE := bHardware_MECA_CHARLIE AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_MECA_CHARLIE.bMotionPermitted AND GVL_RUNTIME.IN_MECA_CHARLIE.bRemoteAuthority AND GVL_RUNTIME.bCharlieInterlockValid AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+bPermit_MECA_CHARLIE := bDevicePermit_MECA_CHARLIE AND GVL_RUNTIME.bCharlieZoneGranted AND NOT GVL_RUNTIME.bFoxtrottZoneGranted
+    AND (GVL_RUNTIME.bAlphaSafeButton OR NOT GVL_RUNTIME.bCellResetActive)
+    AND AXIS_FOXTROTT.IsStationaryForZone();
+MECA_CHARLIE.bApplicationMotionPermit := bPermit_MECA_CHARLIE;
 TRANSPORT_MECA_CHARLIE.bHardwareEnabled := bHardware_MECA_CHARLIE;
 TRANSPORT_MECA_CHARLIE.bRemoteAuthority := GVL_RUNTIME.IN_MECA_CHARLIE.bRemoteAuthority;
 TRANSPORT_MECA_CHARLIE.bResetPermitted := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bResetPermitted;
@@ -1254,21 +1261,22 @@ TRANSPORT_MECA_CHARLIE.bVelocityFeedbackValid := GVL_RUNTIME.NATIVE_IN_MECA_CHAR
 TRANSPORT_MECA_CHARLIE.nVelocitySampleSequence := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nVelocitySampleSequence;
 TRANSPORT_MECA_CHARLIE.stJointVelocity := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.stJointVelocity;
 TRANSPORT_MECA_CHARLIE.bMotionPermitted := bPermit_MECA_CHARLIE;
-TRANSPORT_MECA_CHARLIE.bActivateRequest := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bActivateRequest;
+TRANSPORT_MECA_CHARLIE.bActivateRequest := bDevicePermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bActivateRequest;
 TRANSPORT_MECA_CHARLIE.bDeactivateRequest := GVL_RUNTIME.IN_MECA_CHARLIE.bDeactivateRequest;
 TRANSPORT_MECA_CHARLIE.bTCPConfigurationPermitted := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed;
 MECA_CHARLIE.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
 MECA_CHARLIE.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
-MECA_CHARLIE.SAFETY.bSoftwareStopActive := NOT bPermit_MECA_CHARLIE;
+MECA_CHARLIE.SAFETY.bSoftwareStopActive := NOT bDevicePermit_MECA_CHARLIE;
 GVL_SETTINGS.SET_MECA_CHARLIE.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
 GVL_SETTINGS.SET_MECA_CHARLIE.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
 GVL_SETTINGS.SET_MECA_CHARLIE.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
 GVL_SETTINGS.SET_MECA_CHARLIE.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
 GVL_SETTINGS.SET_MECA_CHARLIE.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
 GVL_SETTINGS.SET_MECA_CHARLIE.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
-TOOL_EMAG.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed;
+TOOL_EMAG.bTCPConfirmed := GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)
+    AND (MECA_CHARLIE.TCPCommandConfirmedForTool(210) OR (GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND NOT S_C_CT.bExchangeRequested));
 TOOL_EMAG.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bToolFeedbackValid;
-GVL_SETTINGS.SET_TOOL_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1));
+GVL_SETTINGS.SET_TOOL_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND NOT S_C_CT.bRobotZoneRequested AND NOT S_C_CT.bAxisZoneRequested AND NOT S_C_CT.bExchangeRequested;
 TOOL_EMAG.bActuationPermitted := bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bActuationPermitted AND GVL_RUNTIME.IN_MECA_CHARLIE.bGripperIOCommissioned;
 TOOL_EMAG.bGripFeedback := GVL_RUNTIME.IN_MECA_CHARLIE.bGripFeedback;
 TOOL_EMAG.bReleaseFeedback := GVL_RUNTIME.IN_MECA_CHARLIE.bReleaseFeedback;
@@ -1276,7 +1284,8 @@ TOOL_EMAG.bActuatorStopped := GVL_RUNTIME.IN_MECA_CHARLIE.bActuatorStopped;
 TOOL_EMAG.bOutputMappingEnabled := GVL_RUNTIME.IN_MECA_CHARLIE.bGripperIOCommissioned AND bHardware_MECA_CHARLIE;
 TOOL_EMAG.bInitialOutputValid := GVL_RUNTIME.IN_MECA_CHARLIE.bInitialOutputValid;
 TOOL_EMAG.bInitialOutputLevel := GVL_RUNTIME.IN_MECA_CHARLIE.bInitialOutputLevel;
-TOOL_SENS.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed;
+TOOL_SENS.bTCPConfirmed := GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)
+    AND (MECA_CHARLIE.TCPCommandConfirmedForTool(211) OR (GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND NOT S_C_CT.bExchangeRequested));
 TOOL_SENS.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bToolFeedbackValid;
 GVL_SETTINGS.SET_TOOL_SENS.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2));
 IF MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY THEN
@@ -1286,7 +1295,12 @@ IF MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY THEN
         ELSE MECA_CHARLIE.TOOL := 0;
     END_CASE
 END_IF
-MECA_CHARLIE.bPhysicalToolConfirmed := GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND ((MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) OR (((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1) AND (MECA_CHARLIE.GetActiveToolId() = 210)) OR ((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2) AND (MECA_CHARLIE.GetActiveToolId() = 211))));
+MECA_CHARLIE.bPhysicalToolConfirmed := GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bToolFeedbackValid
+    AND ((((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1) AND (MECA_CHARLIE.GetActiveToolId() = 210))
+    OR ((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2) AND (MECA_CHARLIE.GetActiveToolId() = 211))) AND (GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed OR MECA_CHARLIE.TCPCommandConfirmedForTool(210) OR MECA_CHARLIE.TCPCommandConfirmedForTool(211))
+    OR ((MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed)
+    OR (S_C_CT.bExchangeRequested AND (((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1) AND (S_C_CT.nRequestedToolId = 210))
+        OR ((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2) AND (S_C_CT.nRequestedToolId = 211)))));
 bHardware_AXIS_DELTA := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_AXIS_DELTA.bEnabled;
 bPermit_AXIS_DELTA := bHardware_AXIS_DELTA AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_AXIS_DELTA.bMotionPermitted AND GVL_RUNTIME.IN_AXIS_DELTA.bRemoteAuthority AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
 TRANSPORT_AXIS_DELTA.bHardwareEnabled := bHardware_AXIS_DELTA;
@@ -1307,11 +1321,17 @@ GVL_SETTINGS.SET_AXIS_DELTA.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPer
 GVL_SETTINGS.SET_AXIS_DELTA.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
 GVL_SETTINGS.SET_AXIS_DELTA.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
 bHardware_AXIS_FOXTROTT := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bEnabled;
-bPermit_AXIS_FOXTROTT := bHardware_AXIS_FOXTROTT AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bMotionPermitted AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bRemoteAuthority AND GVL_RUNTIME.bCharlieInterlockValid AND GVL_RUNTIME.bFoxtrottZoneGranted AND NOT GVL_RUNTIME.bCharlieZoneGranted AND bStopped_MECA_CHARLIE AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+// A valid but ungranted zone is a dispatch inhibit, not a controller fault or power-off.
+bDevicePermit_AXIS_FOXTROTT := bHardware_AXIS_FOXTROTT AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bMotionPermitted AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bRemoteAuthority AND GVL_RUNTIME.bCharlieInterlockValid AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+bPermit_AXIS_FOXTROTT := bDevicePermit_AXIS_FOXTROTT AND GVL_RUNTIME.bFoxtrottZoneGranted AND NOT GVL_RUNTIME.bCharlieZoneGranted
+    AND MECA_CHARLIE.IsStationaryForZone()
+    AND (NOT GVL_RUNTIME.bEnableSimulation OR MECA_SIM.IsStationaryForZone());
+AXIS_FOXTROTT.bApplicationMotionPermit := bPermit_AXIS_FOXTROTT;
 TRANSPORT_AXIS_FOXTROTT.bHardwareEnabled := bHardware_AXIS_FOXTROTT;
 TRANSPORT_AXIS_FOXTROTT.bRemoteAuthority := GVL_RUNTIME.IN_AXIS_FOXTROTT.bRemoteAuthority;
 TRANSPORT_AXIS_FOXTROTT.bResetPermitted := bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bResetPermitted;
-TRANSPORT_AXIS_FOXTROTT.bPowerEnable := bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bPowerEnable;
+TRANSPORT_AXIS_FOXTROTT.bPowerEnable := bDevicePermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bPowerEnable;
+TRANSPORT_AXIS_FOXTROTT.bMotionPermitted := bPermit_AXIS_FOXTROTT;
 TRANSPORT_AXIS_FOXTROTT.bNativeFeedbackValid := GVL_RUNTIME.IN_AXIS_FOXTROTT.bNativeFeedbackValid;
 TRANSPORT_AXIS_FOXTROTT.nNativeSampleSequence := GVL_RUNTIME.IN_AXIS_FOXTROTT.nNativeSampleSequence;
 TRANSPORT_AXIS_FOXTROTT.bControllerDisabledConfirmed := GVL_RUNTIME.IN_AXIS_FOXTROTT.bControllerDisabledConfirmed;
@@ -1321,7 +1341,7 @@ TRANSPORT_AXIS_FOXTROTT.nDriveErrorSubCode := GVL_RUNTIME.IN_AXIS_FOXTROTT.nDriv
 
 AXIS_FOXTROTT.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
 AXIS_FOXTROTT.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
-AXIS_FOXTROTT.SAFETY.bSoftwareStopActive := NOT bPermit_AXIS_FOXTROTT;
+AXIS_FOXTROTT.SAFETY.bSoftwareStopActive := NOT bDevicePermit_AXIS_FOXTROTT;
 GVL_SETTINGS.SET_AXIS_FOXTROTT.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
 GVL_SETTINGS.SET_AXIS_FOXTROTT.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
 GVL_SETTINGS.SET_AXIS_FOXTROTT.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
@@ -1425,7 +1445,9 @@ TRANSPORT_MECA_SIM.nInDynamicType3 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInDynamicT
 TRANSPORT_MECA_SIM.bVelocityFeedbackValid := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bVelocityFeedbackValid;
 TRANSPORT_MECA_SIM.nVelocitySampleSequence := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nVelocitySampleSequence;
 TRANSPORT_MECA_SIM.stJointVelocity := GVL_RUNTIME.NATIVE_IN_MECA_SIM.stJointVelocity;
-TRANSPORT_MECA_SIM.bMotionPermitted := bPermit_MECA_SIM;
+MECA_SIM.bApplicationMotionPermit := bPermit_MECA_SIM AND (NOT GVL_RUNTIME.S_MS_CT_bSharedPhysicalAxisConfirmed
+    OR (GVL_RUNTIME.bCharlieZoneGranted AND NOT GVL_RUNTIME.bFoxtrottZoneGranted AND AXIS_FOXTROTT.IsStationaryForZone()));
+TRANSPORT_MECA_SIM.bMotionPermitted := MECA_SIM.bApplicationMotionPermit;
 TRANSPORT_MECA_SIM.bActivateRequest := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bActivateRequest;
 TRANSPORT_MECA_SIM.bDeactivateRequest := GVL_RUNTIME.IN_MECA_SIM.bDeactivateRequest;
 TRANSPORT_MECA_SIM.bTCPConfigurationPermitted := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed;
@@ -1438,9 +1460,10 @@ GVL_SETTINGS.SET_MECA_SIM.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermit
 GVL_SETTINGS.SET_MECA_SIM.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
 GVL_SETTINGS.SET_MECA_SIM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
 GVL_SETTINGS.SET_MECA_SIM.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
-TOOL_MS_EMAG.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed;
+TOOL_MS_EMAG.bTCPConfirmed := GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)
+    AND (MECA_SIM.TCPCommandConfirmedForTool(710) OR (GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND NOT S_MS_CT.bExchangeRequested));
 TOOL_MS_EMAG.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bToolFeedbackValid;
-GVL_SETTINGS.SET_TOOL_MS_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1));
+GVL_SETTINGS.SET_TOOL_MS_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND NOT S_MS_CT.bRobotZoneRequested AND NOT S_MS_CT.bAxisZoneRequested AND NOT S_MS_CT.bExchangeRequested;
 TOOL_MS_EMAG.bActuationPermitted := bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bActuationPermitted AND GVL_RUNTIME.IN_MECA_SIM.bGripperIOCommissioned;
 TOOL_MS_EMAG.bGripFeedback := GVL_RUNTIME.IN_MECA_SIM.bGripFeedback;
 TOOL_MS_EMAG.bReleaseFeedback := GVL_RUNTIME.IN_MECA_SIM.bReleaseFeedback;
@@ -1448,7 +1471,8 @@ TOOL_MS_EMAG.bActuatorStopped := GVL_RUNTIME.IN_MECA_SIM.bActuatorStopped;
 TOOL_MS_EMAG.bOutputMappingEnabled := GVL_RUNTIME.IN_MECA_SIM.bGripperIOCommissioned AND bHardware_MECA_SIM;
 TOOL_MS_EMAG.bInitialOutputValid := GVL_RUNTIME.IN_MECA_SIM.bInitialOutputValid;
 TOOL_MS_EMAG.bInitialOutputLevel := GVL_RUNTIME.IN_MECA_SIM.bInitialOutputLevel;
-TOOL_MS_SENS.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed;
+TOOL_MS_SENS.bTCPConfirmed := GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)
+    AND (MECA_SIM.TCPCommandConfirmedForTool(711) OR (GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND NOT S_MS_CT.bExchangeRequested));
 TOOL_MS_SENS.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_SIM.bToolFeedbackValid;
 GVL_SETTINGS.SET_TOOL_MS_SENS.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2));
 IF MECA_SIM.GetState() = COMMON.E_ComponentState.READY THEN
@@ -1458,7 +1482,12 @@ IF MECA_SIM.GetState() = COMMON.E_ComponentState.READY THEN
         ELSE MECA_SIM.TOOL := 0;
     END_CASE
 END_IF
-MECA_SIM.bPhysicalToolConfirmed := GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND ((MECA_SIM.GetState() = COMMON.E_ComponentState.READY) OR (((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1) AND (MECA_SIM.GetActiveToolId() = 710)) OR ((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2) AND (MECA_SIM.GetActiveToolId() = 711))));
+MECA_SIM.bPhysicalToolConfirmed := GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bToolFeedbackValid
+    AND ((((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1) AND (MECA_SIM.GetActiveToolId() = 710))
+    OR ((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2) AND (MECA_SIM.GetActiveToolId() = 711))) AND (GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed OR MECA_SIM.TCPCommandConfirmedForTool(710) OR MECA_SIM.TCPCommandConfirmedForTool(711))
+    OR ((MECA_SIM.GetState() = COMMON.E_ComponentState.READY) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed)
+    OR (S_MS_CT.bExchangeRequested AND (((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1) AND (S_MS_CT.nRequestedToolId = 710))
+        OR ((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2) AND (S_MS_CT.nRequestedToolId = 711)))));
 S_A_Drop.bPartFeedbackValid := GVL_RUNTIME.IN_UR_ALPHA.bPartFeedbackValid; S_A_Drop.bPartHeld := GVL_RUNTIME.IN_UR_ALPHA.bPartHeld;
 S_A_Drop.Param := GVL_SETTINGS.PARAM_S_A_Drop;
 S_A_Drop.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
@@ -1605,10 +1634,13 @@ S_A_LM.fJointVelocity := GVL_SETTINGS.SET_UR_ALPHA.MOTION.DefaultJointVelocity;
 S_A_LM.fJointAcceleration := GVL_SETTINGS.SET_UR_ALPHA.MOTION.DefaultJointAcceleration;
 S_A_LM.bDocked := GVL_RUNTIME.bAlphaDocked;
 S_A_LM.bCalibrationConfirmed := GVL_RUNTIME.bLandmarkCalibrationConfirmed;
-S_A_LM.bObservationValid := GVL_RUNTIME.bLandmarkObservationValid;
-S_A_LM.nObservationExecutionId := GVL_RUNTIME.nLandmarkObservationExecutionId;
-S_A_LM.nObservationContextId := GVL_RUNTIME.nLandmarkObservationContextId;
-S_A_LM.stObservedBaseCRF := GVL_RUNTIME.stLandmarkBaseCRF;
+S_A_LM.stFlangeCamera := GVL_SETTINGS.SET_TOOL_CAMERA.TCPOffset;
+S_A_LM.stQRToCRF := GVL_SETTINGS.LANDMARK_QR_TO_CRF;
+S_A_LM.fCameraDistanceMm := GVL_SETTINGS.V1_S_A_LM_fCameraDistanceMm;
+S_A_LM.fTargetHeightMm := GVL_SETTINGS.V1_S_A_LM_fTargetHeightMm;
+S_A_LM.fLinearVelocity := GVL_SETTINGS.V1_S_A_LM_fLinearVelocity;
+S_A_LM.fLinearAcceleration := GVL_SETTINGS.SET_UR_ALPHA.MOTION.DefaultLinearAcceleration;
+S_A_LM.bApproachAfterMeasurement := GVL_RUNTIME.bLandmarkApproachCommissioned;
 S_A_LM.bApplicationPermit := bPermit_UR_ALPHA AND bPermit_CAMERA_VERISENS
     AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed
     AND GVL_RUNTIME.IN_CAMERA_VERISENS.bSkillPermit AND GVL_RUNTIME.IN_CAMERA_VERISENS.bParametersConfirmed
@@ -1632,7 +1664,7 @@ CASE GVL_RUNTIME.S_C_CT_nTargetToolSlot OF
     2: S_C_CT.nTargetToolId := 211;
     ELSE S_C_CT.nTargetToolId := 0;
 END_CASE
-S_C_CT.bApplicationPermit := GVL_RUNTIME.S_C_CT_bToolChangePermit AND GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.bActivate
+S_C_CT.bApplicationPermit := GVL_RUNTIME.S_C_CT_bToolChangePermit AND GVL_RUNTIME.S_C_CT_bChangerClearOfPart AND GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.bActivate
     AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady
     AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND NOT GVL_RUNTIME.bLifecycleRequestFailed
     AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed
@@ -1640,26 +1672,12 @@ S_C_CT.bApplicationPermit := GVL_RUNTIME.S_C_CT_bToolChangePermit AND GVL_RUNTIM
     AND GVL_RUNTIME.bCharlieInterlockValid;
 S_C_CT.bRobotMotionPermit := bPermit_MECA_CHARLIE;
 S_C_CT.bAxisMotionPermit := bPermit_AXIS_FOXTROTT;
-S_C_CT.bOldToolConfirmed := MECA_CHARLIE.bPhysicalToolConfirmed AND MECA_CHARLIE.TCPIsSynchronized();
-S_C_CT.nConfirmedExecutionId := GVL_RUNTIME.S_C_CT_nConfirmedExecutionId;
-S_C_CT.nConfirmedContextId := GVL_RUNTIME.S_C_CT_nConfirmedContextId;
-// Apply confirmed external tool/TCP only under the exact skill reservation at the exchange step.
-IF S_C_CT.bApplicationPermit AND S_C_CT.bExchangeRequested
-    AND (GVL_RUNTIME.S_C_CT_nConfirmedExecutionId = S_C_CT.nExchangeExecutionId)
-    AND (GVL_RUNTIME.S_C_CT_nConfirmedContextId = S_C_CT.nExchangeContextId)
-    AND GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bToolFeedbackValid THEN
-    IF (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1) AND (S_C_CT.nRequestedToolId = 210) THEN
-        MECA_CHARLIE.bPhysicalToolConfirmed := TRUE;
-        IF NOT MECA_CHARLIE.ConfirmReservedTool(S_C_CT.GetExchangeGrant(), TOOL_EMAG) THEN MECA_CHARLIE.bPhysicalToolConfirmed := FALSE; END_IF
-    ELSIF (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2) AND (S_C_CT.nRequestedToolId = 211) THEN
-        MECA_CHARLIE.bPhysicalToolConfirmed := TRUE;
-        IF NOT MECA_CHARLIE.ConfirmReservedTool(S_C_CT.GetExchangeGrant(), TOOL_SENS) THEN MECA_CHARLIE.bPhysicalToolConfirmed := FALSE; END_IF
-    END_IF
-END_IF
-S_C_CT.bNewToolConfirmed := MECA_CHARLIE.bPhysicalToolConfirmed AND MECA_CHARLIE.TCPIsSynchronized()
-    AND (MECA_CHARLIE.GetActiveToolId() = S_C_CT.nRequestedToolId)
-    AND (GVL_RUNTIME.S_C_CT_nConfirmedExecutionId = S_C_CT.nExchangeExecutionId)
-    AND (GVL_RUNTIME.S_C_CT_nConfirmedContextId = S_C_CT.nExchangeContextId);
+S_C_CT.bOldToolConfirmed := MECA_CHARLIE.bPhysicalToolConfirmed AND MECA_CHARLIE.TCPIsSynchronized()
+    AND ((MECA_CHARLIE.GetActiveToolId() = 211) OR (GVL_RUNTIME.IN_MECA_CHARLIE.bPartFeedbackValid AND NOT GVL_RUNTIME.IN_MECA_CHARLIE.bPartHeld AND NOT TOOL_EMAG.bBusy));
+S_C_CT.bNewToolMounted := GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bToolFeedbackValid
+    AND (((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1) AND (S_C_CT.nRequestedToolId = 210))
+        OR ((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2) AND (S_C_CT.nRequestedToolId = 211)));
+S_C_CT.bNewToolConfirmed := S_C_CT.bNewToolMounted AND MECA_CHARLIE.TCPCommandConfirmedForTool(S_C_CT.nRequestedToolId);
 GVL_SETTINGS.SET_S_C_CT.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND S_C_CT.bApplicationPermit;
 
 S_MS_CT.sSafePoint := GVL_SETTINGS.SET_MECA_SIM.sSafePoint;
@@ -1676,34 +1694,20 @@ CASE GVL_RUNTIME.S_MS_CT_nTargetToolSlot OF
     2: S_MS_CT.nTargetToolId := 711;
     ELSE S_MS_CT.nTargetToolId := 0;
 END_CASE
-S_MS_CT.bApplicationPermit := GVL_RUNTIME.S_MS_CT_bToolChangePermit AND GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.bActivate
+S_MS_CT.bApplicationPermit := GVL_RUNTIME.S_MS_CT_bToolChangePermit AND GVL_RUNTIME.S_MS_CT_bChangerClearOfPart AND GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.bActivate
     AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady
     AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND NOT GVL_RUNTIME.bLifecycleRequestFailed
     AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed
     AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bSkillPermit AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bParametersConfirmed
     AND GVL_RUNTIME.bCharlieInterlockValid AND GVL_RUNTIME.S_MS_CT_bSharedPhysicalAxisConfirmed AND GVL_RUNTIME.bEnableSimulation;
-S_MS_CT.bRobotMotionPermit := bPermit_MECA_SIM;
-S_MS_CT.bAxisMotionPermit := bPermit_AXIS_FOXTROTT;
-S_MS_CT.bOldToolConfirmed := MECA_SIM.bPhysicalToolConfirmed AND MECA_SIM.TCPIsSynchronized();
-S_MS_CT.nConfirmedExecutionId := GVL_RUNTIME.S_MS_CT_nConfirmedExecutionId;
-S_MS_CT.nConfirmedContextId := GVL_RUNTIME.S_MS_CT_nConfirmedContextId;
-// Apply confirmed external tool/TCP only under the exact skill reservation at the exchange step.
-IF S_MS_CT.bApplicationPermit AND S_MS_CT.bExchangeRequested
-    AND (GVL_RUNTIME.S_MS_CT_nConfirmedExecutionId = S_MS_CT.nExchangeExecutionId)
-    AND (GVL_RUNTIME.S_MS_CT_nConfirmedContextId = S_MS_CT.nExchangeContextId)
-    AND GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bToolFeedbackValid THEN
-    IF (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1) AND (S_MS_CT.nRequestedToolId = 710) THEN
-        MECA_SIM.bPhysicalToolConfirmed := TRUE;
-        IF NOT MECA_SIM.ConfirmReservedTool(S_MS_CT.GetExchangeGrant(), TOOL_MS_EMAG) THEN MECA_SIM.bPhysicalToolConfirmed := FALSE; END_IF
-    ELSIF (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2) AND (S_MS_CT.nRequestedToolId = 711) THEN
-        MECA_SIM.bPhysicalToolConfirmed := TRUE;
-        IF NOT MECA_SIM.ConfirmReservedTool(S_MS_CT.GetExchangeGrant(), TOOL_MS_SENS) THEN MECA_SIM.bPhysicalToolConfirmed := FALSE; END_IF
-    END_IF
-END_IF
-S_MS_CT.bNewToolConfirmed := MECA_SIM.bPhysicalToolConfirmed AND MECA_SIM.TCPIsSynchronized()
-    AND (MECA_SIM.GetActiveToolId() = S_MS_CT.nRequestedToolId)
-    AND (GVL_RUNTIME.S_MS_CT_nConfirmedExecutionId = S_MS_CT.nExchangeExecutionId)
-    AND (GVL_RUNTIME.S_MS_CT_nConfirmedContextId = S_MS_CT.nExchangeContextId);
+S_MS_CT.bRobotMotionPermit := bPermit_MECA_SIM AND GVL_RUNTIME.bCharlieZoneGranted AND NOT GVL_RUNTIME.bFoxtrottZoneGranted AND AXIS_FOXTROTT.IsStationaryForZone();
+S_MS_CT.bAxisMotionPermit := bPermit_AXIS_FOXTROTT AND MECA_SIM.IsStationaryForZone();
+S_MS_CT.bOldToolConfirmed := MECA_SIM.bPhysicalToolConfirmed AND MECA_SIM.TCPIsSynchronized()
+    AND ((MECA_SIM.GetActiveToolId() = 711) OR (GVL_RUNTIME.IN_MECA_SIM.bPartFeedbackValid AND NOT GVL_RUNTIME.IN_MECA_SIM.bPartHeld AND NOT TOOL_MS_EMAG.bBusy));
+S_MS_CT.bNewToolMounted := GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bToolFeedbackValid
+    AND (((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1) AND (S_MS_CT.nRequestedToolId = 710))
+        OR ((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2) AND (S_MS_CT.nRequestedToolId = 711)));
+S_MS_CT.bNewToolConfirmed := S_MS_CT.bNewToolMounted AND MECA_SIM.TCPCommandConfirmedForTool(S_MS_CT.nRequestedToolId);
 GVL_SETTINGS.SET_S_MS_CT.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND S_MS_CT.bApplicationPermit;
 
 // Demo button feedback must not be contradicted by the opposite station.
@@ -1842,19 +1846,19 @@ END_IF
 IF bHardware_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bRemoteAuthority AND NOT bStarted_COMM_MECA_CHARLIE AND (COMM_MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND (COMM_MECA_CHARLIE.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
     bStarted_COMM_MECA_CHARLIE := TRUE; RecordReceipt(COMM_MECA_CHARLIE.Start(NewLifecycleRequest()), 'MECA_CHARLIE communication Start');
 END_IF
-IF bPermit_MECA_CHARLIE AND NOT bFeatures_MECA_CHARLIE AND (MECA_CHARLIE.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.PM.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+IF bDevicePermit_MECA_CHARLIE AND NOT bFeatures_MECA_CHARLIE AND (MECA_CHARLIE.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.PM.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
     bFeatures_MECA_CHARLIE := TRUE; IF NOT MECA_CHARLIE.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'MECA_CHARLIE feature Start rejected'; END_IF
 END_IF
-IF bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_EMAG THEN
+IF NOT S_C_CT.bExchangeRequested AND bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_EMAG THEN
     bStarted_TOOL_EMAG := TRUE; RecordReceipt(TOOL_EMAG.Start(NewLifecycleRequest()), 'TOOL_EMAG Start');
 END_IF
-IF bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND (TOOL_SENS.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_SENS THEN
+IF NOT S_C_CT.bExchangeRequested AND bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND (TOOL_SENS.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_SENS THEN
     bStarted_TOOL_SENS := TRUE; RecordReceipt(TOOL_SENS.Start(NewLifecycleRequest()), 'TOOL_SENS Start');
 END_IF
-IF bPermit_MECA_CHARLIE AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND MECA_CHARLIE.bPhysicalToolConfirmed AND NOT MECA_CHARLIE.TCPIsSynchronized() THEN
+IF bDevicePermit_MECA_CHARLIE AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND MECA_CHARLIE.bPhysicalToolConfirmed AND NOT MECA_CHARLIE.TCPIsSynchronized() THEN
     MECA_CHARLIE.SelectTool();
 END_IF
-IF bPermit_MECA_CHARLIE AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_MECA_CHARLIE THEN
+IF bDevicePermit_MECA_CHARLIE AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_MECA_CHARLIE THEN
     bStarted_MECA_CHARLIE := TRUE; RecordReceipt(MECA_CHARLIE.Start(NewLifecycleRequest()), 'MECA_CHARLIE Start');
 END_IF
 IF bHardware_AXIS_DELTA AND NOT bConnected_AXIS_DELTA AND (COMM_AXIS_DELTA.GetState() = COMMON.E_ComponentState.READY) THEN
@@ -1875,10 +1879,10 @@ END_IF
 IF bHardware_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bRemoteAuthority AND NOT bStarted_COMM_AXIS_FOXTROTT AND (COMM_AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.READY) AND (COMM_AXIS_FOXTROTT.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
     bStarted_COMM_AXIS_FOXTROTT := TRUE; RecordReceipt(COMM_AXIS_FOXTROTT.Start(NewLifecycleRequest()), 'AXIS_FOXTROTT communication Start');
 END_IF
-IF bPermit_AXIS_FOXTROTT AND NOT bFeatures_AXIS_FOXTROTT AND (AXIS_FOXTROTT.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.PM.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+IF bDevicePermit_AXIS_FOXTROTT AND NOT bFeatures_AXIS_FOXTROTT AND (AXIS_FOXTROTT.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.PM.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
     bFeatures_AXIS_FOXTROTT := TRUE; IF NOT AXIS_FOXTROTT.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'AXIS_FOXTROTT feature Start rejected'; END_IF
 END_IF
-IF bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bHomedFeedback AND (AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_AXIS_FOXTROTT THEN
+IF bDevicePermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bHomedFeedback AND (AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_AXIS_FOXTROTT THEN
     bStarted_AXIS_FOXTROTT := TRUE; RecordReceipt(AXIS_FOXTROTT.Start(NewLifecycleRequest()), 'AXIS_FOXTROTT Start');
 END_IF
 IF bHardware_CAMERA_VERISENS AND NOT bConnected_CAMERA_VERISENS AND (COMM_CAMERA_VERISENS.GetState() = COMMON.E_ComponentState.READY) THEN
@@ -1923,10 +1927,10 @@ END_IF
 IF bPermit_MECA_SIM AND NOT bFeatures_MECA_SIM AND (MECA_SIM.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (MECA_SIM.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (MECA_SIM.PM.GetState() = COMMON.E_ComponentState.READY) AND (MECA_SIM.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
     bFeatures_MECA_SIM := TRUE; IF NOT MECA_SIM.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'MECA_SIM feature Start rejected'; END_IF
 END_IF
-IF bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_MS_EMAG THEN
+IF NOT S_MS_CT.bExchangeRequested AND bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_MS_EMAG THEN
     bStarted_TOOL_MS_EMAG := TRUE; RecordReceipt(TOOL_MS_EMAG.Start(NewLifecycleRequest()), 'TOOL_MS_EMAG Start');
 END_IF
-IF bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND (TOOL_MS_SENS.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_MS_SENS THEN
+IF NOT S_MS_CT.bExchangeRequested AND bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND (TOOL_MS_SENS.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_MS_SENS THEN
     bStarted_TOOL_MS_SENS := TRUE; RecordReceipt(TOOL_MS_SENS.Start(NewLifecycleRequest()), 'TOOL_MS_SENS Start');
 END_IF
 IF bPermit_MECA_SIM AND (MECA_SIM.GetState() = COMMON.E_ComponentState.READY) AND MECA_SIM.bPhysicalToolConfirmed AND NOT MECA_SIM.TCPIsSynchronized() THEN

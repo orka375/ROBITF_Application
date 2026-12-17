@@ -41,6 +41,7 @@ VAR_GLOBAL
     V1_S_A_LM_sPhotoPointName : STRING(80) := 'PHOTO_STATION1';
     V1_S_A_LM_fTargetHeightMm : LREAL := 30.0;
     V1_S_A_LM_Pose_QR_CRF_yaw : LREAL := 0.0;
+    LANDMARK_QR_TO_CRF : COMMON.ST_Pose := (yaw := 0.0);
     PARAM_S_A_P : COMMON.ST_PalletParameters := (nSizeX := 2, nSizeY := 2, nSizeZ := 1, fOffsetX := 47.0, fOffsetY := 47.0, fOffsetZ := 0.0);
     SET_S_A_P : COMMON.ST_Settings_PalletManager := (bAutoConfigure := TRUE, nHmiCallerId := 2, Param := (nSizeX := 0));
     SET_S_A_Pick : COMMON.ST_Settings_Executable := (bAutoConfigure := TRUE, nHmiCallerId := 2);
