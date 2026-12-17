@@ -16,7 +16,7 @@ VAR_GLOBAL
     bPowerOffRequest : BOOL;
 
     bPhysicalToolConfirmed : BOOL;
-    bTCPConfirmed : BOOL;
+    bTCPConfirmed : BOOL; // Independent confirmation of actual UR controller TCP vs configured offset.
     bGripperIOCommissioned : BOOL;
     bGripperActuationPermitted : BOOL;
     bGripperFeedbackValid : BOOL;
@@ -36,6 +36,7 @@ VAR_GLOBAL
     bResumePick : BOOL;
     bAbortPick : BOOL;
     bApprovePausedMotion : BOOL; // Pulse only after independent path/part/process validation.
+    bRearmLifecycle : BOOL; // Pulse after component recovery and verified standstill; not a fault/safety reset.
 
     {attribute 'OPC.UA.DA' := '1'}
     {attribute 'OPC.UA.DA.Access' := '1'}

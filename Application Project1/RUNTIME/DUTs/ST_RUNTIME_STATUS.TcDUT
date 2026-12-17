@@ -19,11 +19,21 @@ STRUCT
     bLifecycleRequestFailed : BOOL;
     sLifecycleError : STRING(255);
     stLifecycleReceipt : COMMON.ST_RequestReceipt;
+    stLifecycleResult : COMMON.ST_RequestResult;
+    nLifecyclePending : UINT;
+    bRearmAccepted : BOOL;
     stGripperStopReceipt : COMMON.ST_RequestReceipt;
     stPickReceipt : COMMON.ST_ExecutionReceipt;
+    stPickStopReceipt : COMMON.ST_RequestReceipt;
     stPickExecution : COMMON.ST_ExecutionControlStatus;
     stPickResult : COMMON.ST_ExecutionResult;
     bContinuationApproved : BOOL;
+    stPickSequence : COMMON.ST_SequenceContext;
+    bPickActive : BOOL;
+    bLocalPickOwnsExecution : BOOL;
+    bHmiPickOwnsExecution : BOOL;
+    bGripperOutputPending : BOOL;
+    nGripperOutputExecutionId : ULINT;
 END_STRUCT
 END_TYPE
 ]]></Declaration>

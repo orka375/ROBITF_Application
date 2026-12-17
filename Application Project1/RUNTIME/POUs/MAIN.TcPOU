@@ -15,7 +15,13 @@ VAR
     bDiagnosticAckAccepted : BOOL;
     stCycle : COMMON.ST_CycleContext;
     bInitAttempted : BOOL;
-    bConnectIssued, bFeaturesIssued, bCommStartIssued : BOOL;
+    bConnectIssued, bCommStartIssued : BOOL;
+    bMotionIssued, bSafetyIssued, bPointIssued, bJogIssued : BOOL;
+    aLifecycleComponent : ARRAY[1..16] OF COMMON.I_Component;
+    aLifecycleId : ARRAY[1..16] OF UDINT;
+    aLifecycleDescription : ARRAY[1..16] OF STRING(255);
+    nPermitStoppedExecutionId : ULINT;
+    rtRearm : R_TRIG;
     bGripperStartIssued, bRobotStartIssued, bPickStartIssued : BOOL;
     nLifecycleRequest : UDINT := 16#10000000;
     nPickRequest : ULINT;
@@ -53,6 +59,8 @@ stCycle.nHostId := GVL_SETTINGS.nRobotId;
 UR_ALPHA.ServiceCycle(stCycle);
 stCycle.nHostId := GVL_SETTINGS.nGripperId;
 GRIPPER.ServiceCycle(stCycle);
+MonitorLifecycleRequests();
+ServiceLifecycleRearm();
 ServiceLifecycle();
 ServiceGripperStop();
 
@@ -60,6 +68,8 @@ ServiceGripperStop();
 bExecutionPermit := bMachinePermit AND bToolPermit AND GVL_RUNTIME.bApplicationPickPermit
     AND GVL_RUNTIME.bPickParametersConfirmed AND UR_ALPHA.Operational()
     AND UR_ALPHA.TCPIsSynchronized()
+    AND (UR_ALPHA.GetActiveToolId() = GVL_SETTINGS.nGripperId)
+    AND GRIPPER.TCPReady()
     AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING)
     AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING)
     AND NOT GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed;
@@ -67,6 +77,7 @@ PICK.bApplicationPermit := bExecutionPermit;
 GVL_RUNTIME.HMI_RUNTIME_S.bPickPermitted := bExecutionPermit
     AND (PICK.GetState() = COMMON.E_ComponentState.EXECUTING);
 
+ServicePickPermitLoss();
 ServicePickRequests();
 stCycle.nHostId := GVL_SETTINGS.nPickId;
 PICK.Cyclic(stCycle);
@@ -91,6 +102,14 @@ IF NOT UR_ALPHA.Initialize(nId := GVL_SETTINGS.nRobotId, sName := 'UR_ALPHA',
     GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError := 'UR_ALPHA initialization rejected';
     RETURN;
 END_IF
+
+// Initialize() submitted configuration request 1 on every integrated component.
+TrackLifecycle(UR_ALPHA, 1, 'UR configuration');
+TrackLifecycle(UR_ALPHA.UR_COMM, 1, 'UR communication configuration');
+TrackLifecycle(UR_ALPHA.MOTION, 1, 'Motion configuration');
+TrackLifecycle(UR_ALPHA.SAFETY, 1, 'Safety configuration');
+TrackLifecycle(UR_ALPHA.PM, 1, 'Point manager configuration');
+TrackLifecycle(UR_ALPHA.JOG, 1, 'Jog configuration');
 
 setup.nOwnerId := GVL_SETTINGS.nApplicationId;
 setup.nCycleOwnerId := GVL_SETTINGS.nApplicationId;
@@ -117,6 +136,8 @@ IF NOT receipt.bAccepted THEN
     RETURN;
 END_IF
 
+TrackLifecycle(GRIPPER, receipt.nRequestId, 'Gripper configuration');
+
 PICK.ROBOT := UR_ALPHA;
 PICK.ROBOT_RESOURCE := UR_ALPHA;
 PICK.ROBOT_FEEDBACK := UR_ALPHA;
@@ -141,7 +162,8 @@ IF NOT receipt.bAccepted THEN
     GVL_RUNTIME.HMI_RUNTIME_S.stLifecycleReceipt := receipt;
     RETURN;
 END_IF
-InitializeApplication := TRUE;
+TrackLifecycle(PICK, receipt.nRequestId, 'PICK configuration');
+InitializeApplication := NOT GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed;
 ]]></ST></Implementation>
     </Method>
     <Method Name="NewLifecycleRequest" Id="{9238b817-5ebc-3655-3f2c-eabff881f46a}">
@@ -176,6 +198,9 @@ UR_ALPHA.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
 UR_ALPHA.SAFETY.bSoftwareStopActive := GVL_RUNTIME.bSoftwareStopActive;
 UR_ALPHA.bPhysicalToolConfirmed := GVL_RUNTIME.bPhysicalToolConfirmed;
 
+// V2 owns the robot output reservation, execution ID and native command ID.
+GRIPPER.nMotionToken := 0;
+GRIPPER.nCommandId := 0;
 GRIPPER.bNativeConfigured := GVL_RUNTIME.bGripperIOCommissioned;
 GRIPPER.bTCPConfirmed := GVL_RUNTIME.bTCPConfirmed;
 GRIPPER.bToolFeedbackValid := GVL_RUNTIME.bGripperFeedbackValid;
@@ -209,83 +234,59 @@ END_VAR
 ]]></Declaration>
       <Implementation><ST><![CDATA[GVL_RUNTIME.HMI_RUNTIME_S.stLifecycleReceipt := receipt;
 IF NOT receipt.bAccepted THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed := TRUE;
-    GVL_RUNTIME.HMI_RUNTIME_S.sLifecycleError := sDescription;
-    MESSENGER.SetFault(GVL_SETTINGS.nApplicationId, 9102, sDescription);
+    LifecycleFailure(CONCAT(sDescription, CONCAT(': ', receipt.sReason)));
 END_IF
 ]]></ST></Implementation>
     </Method>
     <Method Name="ServiceLifecycle" Id="{3071c1bb-e6f8-a46c-912b-3083f82854fc}">
       <Declaration><![CDATA[METHOD PRIVATE ServiceLifecycle
 VAR
-    req : COMMON.ST_Request;
     receipt : COMMON.ST_RequestReceipt;
 END_VAR
 ]]></Declaration>
       <Implementation><ST><![CDATA[IF GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
-
-// Communication and features must run before the robot can become READY.
-IF GVL_RUNTIME.bHardwareEnabled AND NOT bConnectIssued
-    AND (UR_ALPHA.UR_COMM.GetState() = COMMON.E_ComponentState.READY) THEN
-    bConnectIssued := TRUE;
-    req := NewLifecycleRequest();
-    receipt := UR_ALPHA.UR_COMM.Connect(req);
-    RecordLifecycleReceipt(receipt, 'UR Connect rejected');
-END_IF
-
-IF NOT bMachinePermit OR GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
-IF NOT bCommStartIssued
-    AND (UR_ALPHA.UR_COMM.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.UR_COMM.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
-    bCommStartIssued := TRUE;
-    req := NewLifecycleRequest();
-    receipt := UR_ALPHA.UR_COMM.Start(req);
-    RecordLifecycleReceipt(receipt, 'UR communication Start rejected');
-END_IF
-
-IF NOT bFeaturesIssued
-    AND (UR_ALPHA.MOTION.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.SAFETY.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.PM.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
-    bFeaturesIssued := TRUE;
-    req := NewLifecycleRequest();
-    IF NOT UR_ALPHA.StartFeatures(req) THEN
-        GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed := TRUE;
-        GVL_RUNTIME.HMI_RUNTIME_S.sLifecycleError := 'UR feature Start rejected';
-        MESSENGER.SetFault(GVL_SETTINGS.nApplicationId, 9102, 'UR feature Start rejected');
+// Link acquisition precedes command authority; a connected link is not a motion permit.
+IF NOT bConnectIssued THEN
+    IF UR_ALPHA.UR_COMM.GetConnectionState() = COMMON.E_CommState.eConnected THEN bConnectIssued := TRUE;
+    ELSIF GVL_RUNTIME.bHardwareEnabled AND (UR_ALPHA.UR_COMM.GetState() = COMMON.E_ComponentState.READY)
+        AND (UR_ALPHA.UR_COMM.GetConnectionState() = COMMON.E_CommState.eDisconnected) THEN
+        receipt := UR_ALPHA.UR_COMM.Connect(NewLifecycleRequest());
+        RecordLifecycleReceipt(receipt, 'UR Connect');
+        IF receipt.bAccepted THEN
+            TrackLifecycle(UR_ALPHA.UR_COMM, receipt.nRequestId, 'UR Connect');
+            bConnectIssued := TRUE;
+        END_IF
     END_IF
 END_IF
-
-IF GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
-IF bToolPermit AND NOT bGripperStartIssued AND (GRIPPER.GetState() = COMMON.E_ComponentState.READY) THEN
-    bGripperStartIssued := TRUE;
-    receipt := GRIPPER.Start(NewLifecycleRequest());
-    RecordLifecycleReceipt(receipt, 'Gripper Start rejected');
+IF NOT bMachinePermit OR GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
+IF NOT bCommStartIssued AND (UR_ALPHA.UR_COMM.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bCommStartIssued := StartReadyComponent(UR_ALPHA.UR_COMM, 'UR communication Start');
 END_IF
-
-// Use only independently confirmed mounted tool and TCP. Never synthesize feedback.
+// Each feature is individually correlated; already running features are not restarted.
+IF NOT bMotionIssued THEN bMotionIssued := StartReadyComponent(UR_ALPHA.MOTION, 'Motion Start'); END_IF
+IF NOT bSafetyIssued THEN bSafetyIssued := StartReadyComponent(UR_ALPHA.SAFETY, 'Safety Start'); END_IF
+IF NOT bPointIssued THEN bPointIssued := StartReadyComponent(UR_ALPHA.PM, 'Point manager Start'); END_IF
+IF NOT bJogIssued THEN bJogIssued := StartReadyComponent(UR_ALPHA.JOG, 'Jog Start'); END_IF
+IF GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
+IF bToolPermit AND NOT bGripperStartIssued THEN
+    bGripperStartIssued := StartReadyComponent(GRIPPER, 'Gripper Start');
+END_IF
+// Application confirmation means the actual controller TCP has already been commissioned.
+// SelectTool registers the physically confirmed TCP; it does not send a SetTCP command.
 IF bToolPermit AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.READY)
     AND GRIPPER.TCPReady() AND NOT UR_ALPHA.TCPIsSynchronized() THEN
-    IF UR_ALPHA.SelectTool() THEN
-        GVL_RUNTIME.HMI_RUNTIME_S.bToolSelected := TRUE;
-    END_IF
+    IF UR_ALPHA.SelectTool() THEN GVL_RUNTIME.HMI_RUNTIME_S.bToolSelected := TRUE; END_IF
 END_IF
-
 IF NOT bRobotStartIssued AND bToolPermit AND UR_ALPHA.TCPIsSynchronized()
-    AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.READY) THEN
-    bRobotStartIssued := TRUE;
-    receipt := UR_ALPHA.Start(NewLifecycleRequest());
-    RecordLifecycleReceipt(receipt, 'Robot Start rejected');
+    AND (UR_ALPHA.GetActiveToolId() = GVL_SETTINGS.nGripperId)
+    AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING) THEN
+    bRobotStartIssued := StartReadyComponent(UR_ALPHA, 'UR Start');
 END_IF
-
-IF NOT bPickStartIssued AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND UR_ALPHA.TCPIsSynchronized() AND (PICK.GetState() = COMMON.E_ComponentState.READY) THEN
-    bPickStartIssued := TRUE;
-    receipt := PICK.Start(NewLifecycleRequest());
-    RecordLifecycleReceipt(receipt, 'PICK component Start rejected');
+IF NOT bPickStartIssued AND UR_ALPHA.Operational() AND UR_ALPHA.TCPIsSynchronized()
+    AND (UR_ALPHA.GetActiveToolId() = GVL_SETTINGS.nGripperId)
+    AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING)
+    AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING) THEN
+    bPickStartIssued := StartReadyComponent(PICK, 'PICK component Start');
 END_IF
 ]]></ST></Implementation>
     </Method>
@@ -299,7 +300,11 @@ END_VAR
 IF rtGripperStop.Q THEN
     receipt := UR_ALPHA.StopMotion(NewLifecycleRequest());
     GVL_RUNTIME.HMI_RUNTIME_S.stGripperStopReceipt := receipt;
-    RecordLifecycleReceipt(receipt, 'Gripper requested robot functional stop; request rejected');
+    // The motion device may already be stopping after a V2 abort/fault.
+    // Do not treat an existing correlated stop as a fresh rejected stop.
+    IF NOT receipt.bAccepted AND (receipt.sReason <> 'Stop already pending') THEN
+        RecordLifecycleReceipt(receipt, 'Gripper requested robot functional stop');
+    END_IF
 END_IF
 ]]></ST></Implementation>
     </Method>
@@ -320,6 +325,8 @@ rtAbort(CLK := GVL_RUNTIME.bAbortPick);
 rtApprove(CLK := GVL_RUNTIME.bApprovePausedMotion);
 active := PICK.HMI_EXECUTABLE_V2_S.stExecution;
 
+IF NOT IsActivePick(active) AND (active.nExecutionId = nLocalPickId) THEN nLocalPickId := 0; END_IF
+IF active.eState <> COMMON.E_ExecutionState.PAUSED THEN GVL_RUNTIME.HMI_RUNTIME_S.bContinuationApproved := FALSE; END_IF
 IF rtApprove.Q THEN
     GVL_RUNTIME.HMI_RUNTIME_S.bContinuationApproved := FALSE;
     IF bExecutionPermit AND active.bValid AND (active.eState = COMMON.E_ExecutionState.PAUSED) THEN
@@ -327,31 +334,46 @@ IF rtApprove.Q THEN
     END_IF
 END_IF
 
-// Abort has priority, then pause, resume and execute. No repeated submissions.
+// Abort has priority, then pause, resume and execute. Local controls never acquire HMI ownership.
 intent := COMMON.E_ExecutionControl.NONE;
 IF rtAbort.Q THEN intent := COMMON.E_ExecutionControl.ABORT;
 ELSIF rtPause.Q THEN intent := COMMON.E_ExecutionControl.PAUSE;
 ELSIF rtResume.Q THEN intent := COMMON.E_ExecutionControl.RESUME;
 END_IF
-
+IF (intent = COMMON.E_ExecutionControl.NONE) AND NOT rtExecute.Q THEN RETURN; END_IF
+IF nPickRequest = 16#FFFFFFFFFFFFFFFF THEN RETURN; END_IF
+nPickRequest := nPickRequest + 1;
+receipt.nRequestId := nPickRequest;
 IF intent <> COMMON.E_ExecutionControl.NONE THEN
-    IF nPickRequest = 16#FFFFFFFFFFFFFFFF THEN RETURN; END_IF
-    nPickRequest := nPickRequest + 1;
-    ctrl.nRequestId := nPickRequest;
-    ctrl.nCallerId := GVL_SETTINGS.nApplicationId;
-    ctrl.nExecutionId := nLocalPickId; // Never take ownership of an HMI run.
-    ctrl.eControl := intent;
-    receipt := PICK.Control(ctrl);
-    GVL_RUNTIME.HMI_RUNTIME_S.stPickReceipt := receipt;
-ELSIF rtExecute.Q THEN
-    IF nPickRequest = 16#FFFFFFFFFFFFFFFF THEN RETURN; END_IF
-    nPickRequest := nPickRequest + 1;
+    receipt.nExecutionId := nLocalPickId;
+    IF NOT IsActivePick(active) OR (active.nExecutionId <> nLocalPickId)
+        OR (active.nCallerId <> GVL_SETTINGS.nApplicationId) THEN
+        receipt.stError.eCode := COMMON.E_ExecutionError.NOT_AUTHORIZED;
+        receipt.stError.sMessage := 'No matching locally owned PICK execution';
+    ELSIF (intent = COMMON.E_ExecutionControl.RESUME) AND NOT bExecutionPermit THEN
+        receipt.stError.eCode := COMMON.E_ExecutionError.INTERLOCK_ACTIVE;
+        receipt.stError.sMessage := 'PICK execution permit unavailable';
+    ELSE
+        ctrl.nRequestId := nPickRequest;
+        ctrl.nCallerId := GVL_SETTINGS.nApplicationId;
+        ctrl.nCallerExecutionId := 0; // Local root execution.
+        ctrl.nContextId := active.nContextId;
+        ctrl.nExecutionId := active.nExecutionId;
+        ctrl.eControl := intent;
+        receipt := PICK.Control(ctrl);
+    END_IF
+ELSIF NOT GVL_RUNTIME.HMI_RUNTIME_S.bPickPermitted THEN
+    receipt.stError.eCode := COMMON.E_ExecutionError.NOT_READY;
+    receipt.stError.sMessage := 'PICK is not permitted or started';
+ELSE
     req.nRequestId := nPickRequest;
     req.nCallerId := GVL_SETTINGS.nApplicationId;
+    req.nCallerExecutionId := 0;
+    req.nContextId := 0;
     receipt := PICK.StartExecution(req);
-    GVL_RUNTIME.HMI_RUNTIME_S.stPickReceipt := receipt;
     IF receipt.bAccepted THEN nLocalPickId := receipt.nExecutionId; END_IF
 END_IF
+GVL_RUNTIME.HMI_RUNTIME_S.stPickReceipt := receipt;
 ]]></ST></Implementation>
     </Method>
     <Method Name="UpdateStatus" Id="{869dccb6-d519-a5a5-9935-d185a7a39be6}">
@@ -380,11 +402,14 @@ GVL_RUNTIME.HMI_RUNTIME_S.bRobotStarted := robotStatus.eState = COMMON.E_Compone
 GVL_RUNTIME.HMI_RUNTIME_S.bPickStarted := pickStatus.eState = COMMON.E_ComponentState.EXECUTING;
 execStatus := PICK.HMI_EXECUTABLE_V2_S.stExecution;
 GVL_RUNTIME.HMI_RUNTIME_S.stPickExecution := execStatus;
-IF execStatus.bValid AND ((execStatus.eState = COMMON.E_ExecutionState.COMPLETED)
-    OR (execStatus.eState = COMMON.E_ExecutionState.ABORTED)
-    OR (execStatus.eState = COMMON.E_ExecutionState.FAILED)) THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.stPickResult := PICK.GetExecutionResultById(execStatus.nExecutionId);
-END_IF
+GVL_RUNTIME.HMI_RUNTIME_S.stPickResult := PICK.HMI_EXECUTABLE_V2_S.stLastResult;
+GVL_RUNTIME.HMI_RUNTIME_S.stPickSequence := PICK.GetSequenceContext();
+GVL_RUNTIME.HMI_RUNTIME_S.bPickActive := IsActivePick(execStatus);
+GVL_RUNTIME.HMI_RUNTIME_S.bLocalPickOwnsExecution := IsActivePick(execStatus)
+    AND (execStatus.nCallerId = GVL_SETTINGS.nApplicationId) AND (execStatus.nExecutionId = nLocalPickId);
+GVL_RUNTIME.HMI_RUNTIME_S.bHmiPickOwnsExecution := PICK.HMI_EXECUTABLE_V2_S.bHmiOwnsExecution;
+GVL_RUNTIME.HMI_RUNTIME_S.bGripperOutputPending := GRIPPER.bRobotCommandPending;
+GVL_RUNTIME.HMI_RUNTIME_S.nGripperOutputExecutionId := GRIPPER.nSubmittedExecutionId;
 ]]></ST></Implementation>
     </Method>
     <Method Name="ServiceDiagnostics" Id="{be1bc971-364f-4187-a4e9-91494bbab2d9}">
@@ -409,6 +434,178 @@ END_IF
 GVL_RUNTIME.HMI_MESSENGER_S := MESSENGER.GetHmiStatus();
 GVL_RUNTIME.HMI_MESSENGER_S.nLastAckRequestId := nDiagnosticAckId;
 GVL_RUNTIME.HMI_MESSENGER_S.bLastAckAccepted := bDiagnosticAckAccepted;
+]]></ST></Implementation>
+    </Method>
+    <Method Name="LifecycleFailure" Id="{024fa98b-557c-3cc0-c0c0-aa8b45c7a715}">
+      <Declaration><![CDATA[METHOD PRIVATE LifecycleFailure
+VAR_INPUT
+    sDescription : STRING(255);
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[// Latch the first failure until explicit application rearm after recovery.
+IF NOT GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN
+    GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed := TRUE;
+    GVL_RUNTIME.HMI_RUNTIME_S.sLifecycleError := sDescription;
+    MESSENGER.SetFault(GVL_SETTINGS.nApplicationId, 9102, sDescription);
+END_IF
+]]></ST></Implementation>
+    </Method>
+    <Method Name="TrackLifecycle" Id="{16c5ef5f-f6e9-e8fc-04f9-4a3b46180498}">
+      <Declaration><![CDATA[METHOD PRIVATE TrackLifecycle
+VAR_INPUT
+    Component : COMMON.I_Component;
+    nRequestId : UDINT;
+    sDescription : STRING(255);
+END_VAR
+VAR
+    i, slot : UINT;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[IF (Component = 0) OR (nRequestId = 0) THEN LifecycleFailure('Invalid lifecycle correlation'); RETURN; END_IF
+FOR i := 1 TO 16 DO
+    IF (aLifecycleComponent[i] = Component) AND (aLifecycleId[i] = nRequestId) THEN RETURN; END_IF
+    IF (slot = 0) AND (aLifecycleId[i] = 0) THEN slot := i; END_IF
+END_FOR
+IF slot = 0 THEN LifecycleFailure('Lifecycle tracking capacity exceeded'); RETURN; END_IF
+aLifecycleComponent[slot] := Component;
+aLifecycleId[slot] := nRequestId;
+aLifecycleDescription[slot] := sDescription;
+]]></ST></Implementation>
+    </Method>
+    <Method Name="MonitorLifecycleRequests" Id="{0c5cbaae-8788-aa75-6b19-5f8f4cc8ca53}">
+      <Declaration><![CDATA[METHOD PRIVATE MonitorLifecycleRequests
+VAR
+    i : UINT;
+    result : COMMON.ST_RequestResult;
+    count : UINT;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[FOR i := 1 TO 16 DO
+    IF aLifecycleId[i] <> 0 THEN
+        result := aLifecycleComponent[i].GetRequestResult(aLifecycleId[i]);
+        IF NOT result.bValid OR (result.nRequestId <> aLifecycleId[i]) THEN
+            LifecycleFailure(CONCAT(aLifecycleDescription[i], ': result unavailable'));
+            count := count + 1; // Unknown is not proof of completion; retain tracking.
+        ELSIF result.eState = COMMON.E_RequestState.Pending THEN
+            count := count + 1;
+        ELSE
+            GVL_RUNTIME.HMI_RUNTIME_S.stLifecycleResult := result;
+            IF (result.eState <> COMMON.E_RequestState.Completed) OR (result.eResult <> COMMON.E_Result.SUCCESS) THEN
+                LifecycleFailure(CONCAT(aLifecycleDescription[i], ': asynchronous request failed'));
+            END_IF
+            aLifecycleId[i] := 0;
+            aLifecycleComponent[i] := 0;
+        END_IF
+    END_IF
+END_FOR
+GVL_RUNTIME.HMI_RUNTIME_S.nLifecyclePending := count;
+]]></ST></Implementation>
+    </Method>
+    <Method Name="StartReadyComponent" Id="{0dbaf2ac-c517-8891-bebb-7e24d8fee50d}">
+      <Declaration><![CDATA[METHOD PRIVATE StartReadyComponent : BOOL
+VAR_INPUT
+    Component : COMMON.I_Component;
+    sDescription : STRING(255);
+END_VAR
+VAR
+    status : COMMON.ST_ComponentStatus;
+    receipt : COMMON.ST_RequestReceipt;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[IF GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed OR (Component = 0) THEN RETURN; END_IF
+status := Component.GetStatus();
+IF status.eState = COMMON.E_ComponentState.EXECUTING THEN StartReadyComponent := TRUE; RETURN; END_IF
+IF (status.eState <> COMMON.E_ComponentState.READY) OR (status.nActiveRequestId <> 0) THEN RETURN; END_IF
+receipt := Component.Start(NewLifecycleRequest());
+RecordLifecycleReceipt(receipt, sDescription);
+IF receipt.bAccepted THEN
+    TrackLifecycle(Component, receipt.nRequestId, sDescription);
+    StartReadyComponent := TRUE;
+END_IF
+]]></ST></Implementation>
+    </Method>
+    <Method Name="IsActivePick" Id="{2835a8e1-0537-6716-eea8-91f4fa542faf}">
+      <Declaration><![CDATA[METHOD PRIVATE IsActivePick : BOOL
+VAR_INPUT
+    status : COMMON.ST_ExecutionControlStatus;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[IsActivePick := status.bValid AND (status.nExecutionId <> 0)
+    AND (status.eState <> COMMON.E_ExecutionState.COMPLETED)
+    AND (status.eState <> COMMON.E_ExecutionState.ABORTED)
+    AND (status.eState <> COMMON.E_ExecutionState.FAILED)
+    AND (status.eState <> COMMON.E_ExecutionState.REJECTED)
+    AND (status.eState <> COMMON.E_ExecutionState.IDLE);
+]]></ST></Implementation>
+    </Method>
+    <Method Name="CanRearmComponent" Id="{045e7f9a-339c-4ec9-c2cd-d2f0a38f806c}">
+      <Declaration><![CDATA[METHOD PRIVATE CanRearmComponent : BOOL
+VAR_INPUT
+    Component : COMMON.I_Component;
+END_VAR
+VAR
+    status : COMMON.ST_ComponentStatus;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[IF Component = 0 THEN RETURN; END_IF
+status := Component.GetStatus();
+CanRearmComponent := status.bConfigValid AND (status.nActiveRequestId = 0)
+    AND ((status.eState = COMMON.E_ComponentState.READY)
+    OR (status.eState = COMMON.E_ComponentState.NOT_READY)
+    OR (status.eState = COMMON.E_ComponentState.EXECUTING));
+]]></ST></Implementation>
+    </Method>
+    <Method Name="ServiceLifecycleRearm" Id="{7b214ec1-acb3-9b4a-d1ec-57ce71f37815}">
+      <Declaration><![CDATA[METHOD PRIVATE ServiceLifecycleRearm
+VAR
+    motion : COMMON.ST_MotionStatus;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[rtRearm(CLK := GVL_RUNTIME.bRearmLifecycle);
+IF NOT rtRearm.Q THEN RETURN; END_IF
+GVL_RUNTIME.HMI_RUNTIME_S.bRearmAccepted := FALSE;
+motion := UR_ALPHA.GetMotionStatus();
+// No fault reset, safety reset, or automatic continuation is performed here.
+IF NOT bMachinePermit OR NOT bToolPermit OR NOT motion.bFeedbackValid OR NOT motion.bMotionStopped
+    OR (GVL_RUNTIME.HMI_RUNTIME_S.nLifecyclePending <> 0)
+    OR GRIPPER.bRobotCommandPending OR IsActivePick(PICK.HMI_EXECUTABLE_V2_S.stExecution) THEN RETURN; END_IF
+IF NOT CanRearmComponent(UR_ALPHA) OR NOT CanRearmComponent(UR_ALPHA.UR_COMM)
+    OR NOT CanRearmComponent(UR_ALPHA.MOTION) OR NOT CanRearmComponent(UR_ALPHA.SAFETY)
+    OR NOT CanRearmComponent(UR_ALPHA.PM) OR NOT CanRearmComponent(UR_ALPHA.JOG)
+    OR NOT CanRearmComponent(GRIPPER) OR NOT CanRearmComponent(PICK) THEN RETURN; END_IF
+bConnectIssued := FALSE;
+bCommStartIssued := FALSE;
+bMotionIssued := FALSE;
+bSafetyIssued := FALSE;
+bPointIssued := FALSE;
+bJogIssued := FALSE;
+bGripperStartIssued := FALSE;
+bRobotStartIssued := FALSE;
+bPickStartIssued := FALSE;
+GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed := FALSE;
+GVL_RUNTIME.HMI_RUNTIME_S.sLifecycleError := '';
+GVL_RUNTIME.HMI_RUNTIME_S.bRearmAccepted := TRUE;
+MESSENGER.Resolve(GVL_SETTINGS.nApplicationId, 9102);
+]]></ST></Implementation>
+    </Method>
+    <Method Name="ServicePickPermitLoss" Id="{d9ab9cc9-d80c-290b-5a36-4e2bb9d18755}">
+      <Declaration><![CDATA[METHOD PRIVATE ServicePickPermitLoss
+VAR
+    active : COMMON.ST_ExecutionControlStatus;
+    receipt : COMMON.ST_RequestReceipt;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[active := PICK.HMI_EXECUTABLE_V2_S.stExecution;
+IF bExecutionPermit OR NOT IsActivePick(active)
+    OR (active.nExecutionId = nPermitStoppedExecutionId)
+    OR (PICK.GetState() <> COMMON.E_ComponentState.EXECUTING) THEN RETURN; END_IF
+// Application owns component lifecycle, not the HMI's execution caller identity.
+// This also stops a paused HMI-owned run if its application permit is revoked.
+nPermitStoppedExecutionId := active.nExecutionId;
+receipt := PICK.Stop(NewLifecycleRequest());
+GVL_RUNTIME.HMI_RUNTIME_S.stPickStopReceipt := receipt;
+RecordLifecycleReceipt(receipt, 'PICK application permit lost: component Stop');
+IF receipt.bAccepted THEN TrackLifecycle(PICK, receipt.nRequestId, 'PICK permit-loss Stop'); END_IF
 ]]></ST></Implementation>
     </Method>
   </POU>
