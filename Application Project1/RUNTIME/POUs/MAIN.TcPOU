@@ -431,7 +431,7 @@ IF ack.bAcknowledge AND (ack.nRequestId > nDiagnosticAckId) THEN
             nSessionLo := ack.nSessionLo);
     END_IF
 END_IF
-GVL_RUNTIME.HMI_MESSENGER_S := MESSENGER.GetHmiStatus();
+MESSENGER.GetHmiStatus(snapshot := GVL_RUNTIME.HMI_MESSENGER_S);
 GVL_RUNTIME.HMI_MESSENGER_S.nLastAckRequestId := nDiagnosticAckId;
 GVL_RUNTIME.HMI_MESSENGER_S.bLastAckAccepted := bDiagnosticAckAccepted;
 ]]></ST></Implementation>

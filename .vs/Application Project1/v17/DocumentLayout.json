@@ -1,16 +1,33 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\NachburF\\Source\\Repos\\orka375\\ROBITF_Application\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\Fabian\\Source\\Repos\\orka375\\ROBITF_Application\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3983911D-88E2-4ACA-84B5-586304AE4232}|Application Project1\\RUNTIME\\RUNTIME.plcproj|C:\\Users\\Fabian\\Source\\Repos\\orka375\\ROBITF_Application\\Application Project1\\RUNTIME\\RUNTIME.plcproj@Library Manager||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{3983911D-88E2-4ACA-84B5-586304AE4232}|Application Project1\\RUNTIME\\RUNTIME.plcproj|solutionrelative:Application Project1\\RUNTIME\\RUNTIME.plcproj@Library Manager||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3983911D-88E2-4ACA-84B5-586304AE4232}|Application Project1\\RUNTIME\\RUNTIME.plcproj|C:\\Users\\Fabian\\Source\\Repos\\orka375\\ROBITF_Application\\Application Project1\\RUNTIME\\POUs\\MAIN.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}",
+      "RelativeMoniker": "D:0:0:{3983911D-88E2-4ACA-84B5-586304AE4232}|Application Project1\\RUNTIME\\RUNTIME.plcproj|solutionrelative:Application Project1\\RUNTIME\\POUs\\MAIN.TcPOU||{CFF47BB1-5559-4BDE-A2AF-06B30BC64F6C}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
-      "VerticalTabListWidth": 256,
+      "VerticalTabListWidth": 155,
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 16,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{94c070b9-db0b-4415-9311-bac4eef266f5}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{2efce11c-efb8-4282-b233-0644a415088d}"
@@ -49,10 +66,6 @@
             },
             {
               "$type": "Bookmark",
-              "Name": "ST:1:0:{94c070b9-db0b-4415-9311-bac4eef266f5}"
-            },
-            {
-              "$type": "Bookmark",
               "Name": "ST:2:0:{94c070b9-db0b-4415-9311-bac4eef266f5}"
             },
             {
@@ -66,6 +79,28 @@
             {
               "$type": "Bookmark",
               "Name": "ST:10:0:{94c070b9-db0b-4415-9311-bac4eef266f5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MAIN",
+              "DocumentMoniker": "C:\\Users\\Fabian\\Source\\Repos\\orka375\\ROBITF_Application\\Application Project1\\RUNTIME\\POUs\\MAIN.TcPOU",
+              "RelativeDocumentMoniker": "Application Project1\\RUNTIME\\POUs\\MAIN.TcPOU",
+              "ToolTip": "MAIN [Application Project1.RUNTIME]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-17T21:30:13.53Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Library Manager",
+              "DocumentMoniker": "C:\\Users\\Fabian\\Source\\Repos\\orka375\\ROBITF_Application\\Application Project1\\RUNTIME\\RUNTIME.plcproj@Library Manager",
+              "RelativeDocumentMoniker": "Application Project1\\RUNTIME\\RUNTIME.plcproj@Library Manager",
+              "ToolTip": "References [Application Project1.RUNTIME]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-17T21:30:06.528Z",
+              "EditorCaption": ""
             }
           ]
         },
