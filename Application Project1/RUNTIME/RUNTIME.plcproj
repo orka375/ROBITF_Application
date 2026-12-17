@@ -21,9 +21,6 @@
     <Compile Include="PlcTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="DUTs\ST_RUNTIME_STATUS.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="GVLs\GVL_SETTINGS.TcGVL">
       <SubType>Code</SubType>
     </Compile>
@@ -31,6 +28,30 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="POUs\MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\ST_CELL_DEVICE_INPUT.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\ST_MECA_NATIVE_IN.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\ST_MECA_NATIVE_OUT.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\ST_V1_MOTION_CONFIG.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_CellGripRelease.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_CellMoveTo.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_MigrationBlockedProcess.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_MigrationBlockedSkill.TcPOU">
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
@@ -64,6 +85,14 @@
     <PlaceholderReference Include="FEATURES">
       <DefaultResolution>FEATURES, * (Robitf)</DefaultResolution>
       <Namespace>FEATURES</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_MC2">
+      <DefaultResolution>Tc2_MC2, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_MC2</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="JSC_MC_Lib">
+      <DefaultResolution>JSC_MC_Lib, * (Jenny Science AG)</DefaultResolution>
+      <Namespace>Jenny_Science_Motion_Control_Library_TwinCAT3</Namespace>
     </PlaceholderReference>
     <PlaceholderReference Include="Tc2_Standard">
       <DefaultResolution>Tc2_Standard, * (Beckhoff Automation GmbH)</DefaultResolution>

@@ -1,397 +1,2045 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
-  <POU Name="MAIN" Id="{3d3a8228-f660-46e0-a864-f61027e473a6}" SpecialFunc="None">
+  <POU Name="MAIN" Id="{3d3a8228-f660-46e0-a864-f61027e473a6}">
     <Declaration><![CDATA[PROGRAM MAIN
 VAR
+    MESSENGER : CORE.FB_U_Messenger;
+    stCycle : COMMON.ST_CycleContext;
+    bInitAttempted, bInitialized : BOOL;
+    nLifecycleRequest : UDINT := 16#10000000;
+    nDiagnosticAckId : UDINT;
+    bStopLatched : BOOL;
+    bStopped_UR_ALPHA : BOOL;
+    bStopped_MECA_CHARLIE : BOOL;
+    bStopped_AXIS_DELTA : BOOL;
+    bStopped_AXIS_FOXTROTT : BOOL;
+    bStopped_UR_SIM : BOOL;
+    bStopped_MECA_SIM : BOOL;
+
+    rtStopReset : R_TRIG;
+    bDiagnosticAckAccepted : BOOL;
+    bPermit_UR_ALPHA : BOOL;
+    bHardware_UR_ALPHA : BOOL;
     {attribute 'OPC.UA.DA' := '1'}
     UR_ALPHA : ADAPTER.FB_A4_Robot_UR;
+    bConnected_UR_ALPHA : BOOL;
+    bStarted_UR_ALPHA_UR_COMM : BOOL;
+    bFeatures_UR_ALPHA : BOOL;
     {attribute 'OPC.UA.DA' := '1'}
-    GRIPPER : ADAPTER.FB_A4_Gripper_Robot;
+    TOOL_GIMATIC : ADAPTER.FB_A5_Gripper_Gimatic;
+    rtStop_TOOL_GIMATIC : R_TRIG;
+    bStarted_TOOL_GIMATIC : BOOL;
     {attribute 'OPC.UA.DA' := '1'}
-    PICK : EXECUTION.FB_E4_PickAt;
-
-    MESSENGER : CORE.FB_U_Messenger;
-    nDiagnosticAckId : UDINT;
-    bDiagnosticAckAccepted : BOOL;
-    stCycle : COMMON.ST_CycleContext;
-    bInitAttempted : BOOL;
-    bConnectIssued, bFeaturesIssued, bCommStartIssued : BOOL;
-    bGripperStartIssued, bRobotStartIssued, bPickStartIssued : BOOL;
-    nLifecycleRequest : UDINT := 16#10000000;
-    nPickRequest : ULINT;
-    nLocalPickId : ULINT;
-    rtExecute, rtPause, rtResume, rtAbort, rtApprove, rtGripperStop : R_TRIG;
-    bMachinePermit : BOOL;
-    bToolPermit : BOOL;
-    bExecutionPermit : BOOL;
+    TOOL_TeachTool : DEVICES.FB_D2_Tool;
+    bStarted_TOOL_TeachTool : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_CAMERA : DEVICES.FB_D2_Tool;
+    bStarted_TOOL_CAMERA : BOOL;
+    bStarted_UR_ALPHA : BOOL;
+    bPermit_MECA_CHARLIE : BOOL;
+    bHardware_MECA_CHARLIE : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    MECA_CHARLIE : DEVICES.FB_D4_Manipulator;
+    {attribute 'OPC.UA.DA' := '1'}
+    COMM_MECA_CHARLIE : ADAPTER.FB_A5_Comm_Mecademic;
+    TRANSPORT_MECA_CHARLIE : ADAPTER.FB_A0_Transport_Mecademic;
+    bConnected_MECA_CHARLIE : BOOL;
+    bStarted_COMM_MECA_CHARLIE : BOOL;
+    bFeatures_MECA_CHARLIE : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_EMAG : ADAPTER.FB_A4_Gripper_PLC;
+    bStarted_TOOL_EMAG : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_SENS : DEVICES.FB_D2_Tool;
+    bStarted_TOOL_SENS : BOOL;
+    bStarted_MECA_CHARLIE : BOOL;
+    bPermit_AXIS_DELTA : BOOL;
+    bHardware_AXIS_DELTA : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    AXIS_DELTA : DEVICES.FB_D3_Axis;
+    {attribute 'OPC.UA.DA' := '1'}
+    COMM_AXIS_DELTA : ADAPTER.FB_A5_Comm_Beckhoff;
+    TRANSPORT_AXIS_DELTA : ADAPTER.FB_A0_Transport_Beckhoff;
+    bConnected_AXIS_DELTA : BOOL;
+    bStarted_COMM_AXIS_DELTA : BOOL;
+    bFeatures_AXIS_DELTA : BOOL;
+    bStarted_AXIS_DELTA : BOOL;
+    bPermit_AXIS_FOXTROTT : BOOL;
+    bHardware_AXIS_FOXTROTT : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    AXIS_FOXTROTT : DEVICES.FB_D3_Axis;
+    {attribute 'OPC.UA.DA' := '1'}
+    COMM_AXIS_FOXTROTT : ADAPTER.FB_A6_Comm_Xenax;
+    TRANSPORT_AXIS_FOXTROTT : ADAPTER.FB_A0_Transport_Xenax;
+    bConnected_AXIS_FOXTROTT : BOOL;
+    bStarted_COMM_AXIS_FOXTROTT : BOOL;
+    bFeatures_AXIS_FOXTROTT : BOOL;
+    bStarted_AXIS_FOXTROTT : BOOL;
+    bPermit_CAMERA_VERISENS : BOOL;
+    bHardware_CAMERA_VERISENS : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    CAMERA_VERISENS : DEVICES.FB_D2_Camera;
+    {attribute 'OPC.UA.DA' := '1'}
+    COMM_CAMERA_VERISENS : ADAPTER.FB_A4_Comm_Baumer;
+    TRANSPORT_CAMERA_VERISENS : ADAPTER.FB_A0_Transport_Baumer;
+    bConnected_CAMERA_VERISENS : BOOL;
+    bStarted_COMM_CAMERA_VERISENS : BOOL;
+    bStarted_CAMERA_VERISENS : BOOL;
+    bPermit_UR_SIM : BOOL;
+    bHardware_UR_SIM : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    UR_SIM : ADAPTER.FB_A4_Robot_UR;
+    bConnected_UR_SIM : BOOL;
+    bStarted_UR_SIM_UR_COMM : BOOL;
+    bFeatures_UR_SIM : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_SIM_GIMATIC : ADAPTER.FB_A5_Gripper_Gimatic;
+    rtStop_TOOL_SIM_GIMATIC : R_TRIG;
+    bStarted_TOOL_SIM_GIMATIC : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_SIM_TeachTool : DEVICES.FB_D2_Tool;
+    bStarted_TOOL_SIM_TeachTool : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_SIM_CAMERA : DEVICES.FB_D2_Tool;
+    bStarted_TOOL_SIM_CAMERA : BOOL;
+    bStarted_UR_SIM : BOOL;
+    bPermit_MECA_SIM : BOOL;
+    bHardware_MECA_SIM : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    MECA_SIM : DEVICES.FB_D4_Manipulator;
+    {attribute 'OPC.UA.DA' := '1'}
+    COMM_MECA_SIM : ADAPTER.FB_A5_Comm_Mecademic;
+    TRANSPORT_MECA_SIM : ADAPTER.FB_A0_Transport_Mecademic;
+    bConnected_MECA_SIM : BOOL;
+    bStarted_COMM_MECA_SIM : BOOL;
+    bFeatures_MECA_SIM : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_MS_EMAG : ADAPTER.FB_A4_Gripper_PLC;
+    bStarted_TOOL_MS_EMAG : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    TOOL_MS_SENS : DEVICES.FB_D2_Tool;
+    bStarted_TOOL_MS_SENS : BOOL;
+    bStarted_MECA_SIM : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_Drop : EXECUTION.FB_E4_DropAt;
+    bStarted_S_A_Drop : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_LM : FB_MigrationBlockedSkill;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_P : FEATURES.FB_F2_PalletManager;
+    bPalletConfigured_S_A_P : BOOL;
+    palletDraft_S_A_P : COMMON.ST_PalletParameters;
+    bStarted_S_A_P : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_Pick : EXECUTION.FB_E4_PickAt;
+    bStarted_S_A_Pick : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_MVLM : FB_MigrationBlockedSkill;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_PP : EXECUTION.FB_E4_PickPlace;
+    bStarted_S_A_PP : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_PB : EXECUTION.FB_E4_PressButton;
+    bStarted_S_A_PB : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_Place : EXECUTION.FB_E4_PlaceAt;
+    bStarted_S_A_Place : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_GoTo : FB_CellMoveTo;
+    bStarted_S_A_GoTo : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_A_3Points : FB_MigrationBlockedSkill;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_GRIP_GIMATIC : FB_CellGripRelease;
+    bStarted_S_GRIP_GIMATIC : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_CT : FB_MigrationBlockedSkill;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_Drop : EXECUTION.FB_E4_DropAt;
+    bStarted_S_C_Drop : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_FZ : EXECUTION.FB_E4_FindObjectZ;
+    bStarted_S_C_FZ : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_Pick : EXECUTION.FB_E4_PickAt;
+    bStarted_S_C_Pick : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_PP : EXECUTION.FB_E4_PickPlace;
+    bStarted_S_C_PP : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_PB : EXECUTION.FB_E4_PressButton;
+    bStarted_S_C_PB : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_US : EXECUTION.FB_E4_Unstack;
+    bStarted_S_C_US : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_Place : EXECUTION.FB_E4_PlaceAt;
+    bStarted_S_C_Place : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_C_GoTo : FB_CellMoveTo;
+    bStarted_S_C_GoTo : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_GRIP_EMAG : FB_CellGripRelease;
+    bStarted_S_GRIP_EMAG : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_D_MT : FB_CellMoveTo;
+    bStarted_S_D_MT : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_F_MT : FB_CellMoveTo;
+    bStarted_S_F_MT : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_V_DetectDiscType : EXECUTION.FB_E4_DetectColor;
+    bStarted_S_V_DetectDiscType : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_SIM_Drop : EXECUTION.FB_E4_DropAt;
+    bStarted_S_SIM_Drop : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_SIM_LM : FB_MigrationBlockedSkill;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_SIM_P : FEATURES.FB_F2_PalletManager;
+    bPalletConfigured_S_SIM_P : BOOL;
+    palletDraft_S_SIM_P : COMMON.ST_PalletParameters;
+    bStarted_S_SIM_P : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_SIM_Pick : EXECUTION.FB_E4_PickAt;
+    bStarted_S_SIM_Pick : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_SIM_PP : EXECUTION.FB_E4_PickPlace;
+    bStarted_S_SIM_PP : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_SIM_PB : EXECUTION.FB_E4_PressButton;
+    bStarted_S_SIM_PB : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_SIM_Place : EXECUTION.FB_E4_PlaceAt;
+    bStarted_S_SIM_Place : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_GRIP_SIM_GIMATIC : FB_CellGripRelease;
+    bStarted_S_GRIP_SIM_GIMATIC : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_CT : FB_MigrationBlockedSkill;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_Drop : EXECUTION.FB_E4_DropAt;
+    bStarted_S_MS_Drop : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_FZ : EXECUTION.FB_E4_FindObjectZ;
+    bStarted_S_MS_FZ : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_Pick : EXECUTION.FB_E4_PickAt;
+    bStarted_S_MS_Pick : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_PP : EXECUTION.FB_E4_PickPlace;
+    bStarted_S_MS_PP : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_PB : EXECUTION.FB_E4_PressButton;
+    bStarted_S_MS_PB : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_US : EXECUTION.FB_E4_Unstack;
+    bStarted_S_MS_US : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_MS_Place : EXECUTION.FB_E4_PlaceAt;
+    bStarted_S_MS_Place : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    S_GRIP_MS_EMAG : FB_CellGripRelease;
+    bStarted_S_GRIP_MS_EMAG : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    P_DEMO : FB_MigrationBlockedProcess;
 END_VAR
 ]]></Declaration>
     <Implementation><ST><![CDATA[IF NOT bInitAttempted THEN
     bInitAttempted := TRUE;
     MESSENGER.sDefaultSource := 'APPLICATION.RUNTIME';
     MESSENGER.sDefaultGroup := 'RUNTIME';
-    GVL_RUNTIME.HMI_RUNTIME_S.bInitialized := InitializeApplication();
-    GVL_RUNTIME.HMI_RUNTIME_S.bInitializationFailed := NOT GVL_RUNTIME.HMI_RUNTIME_S.bInitialized;
-    IF GVL_RUNTIME.HMI_RUNTIME_S.bInitializationFailed THEN
-        MESSENGER.SetFault(GVL_SETTINGS.nApplicationId, 9101, GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError);
-    ELSE
-        MESSENGER.Info(sSource := 'APPLICATION.RUNTIME', Category := 'INIT', sMessage := 'Runtime setup accepted');
-    END_IF
+    bInitialized := InitializeApplication();
+    GVL_RUNTIME.bInitialized := bInitialized;
+    GVL_RUNTIME.bInitializationFailed := NOT bInitialized;
+    IF NOT bInitialized THEN MESSENGER.SetFault(1, 9101, GVL_RUNTIME.sInitializationError); END_IF
 END_IF
-
-IF NOT GVL_RUNTIME.HMI_RUNTIME_S.bInitialized THEN
-    ServiceDiagnostics();
-    RETURN;
-END_IF
-
-ApplyInputs();
+IF NOT bInitialized THEN ServiceDiagnostics(); RETURN; END_IF
 stCycle.nCycleId := stCycle.nCycleId + 1;
 IF stCycle.nCycleId = 0 THEN stCycle.nCycleId := 1; END_IF
 stCycle.tCycleTime := GVL_SETTINGS.tCycleTime;
-
-stCycle.nHostId := GVL_SETTINGS.nRobotId;
-UR_ALPHA.ServiceCycle(stCycle);
-stCycle.nHostId := GVL_SETTINGS.nGripperId;
-GRIPPER.ServiceCycle(stCycle);
+ReadStopEvidence();
+rtStopReset(CLK := GVL_RUNTIME.bSoftwareStopResetRequest);
+IF GVL_RUNTIME.bSoftwareStopActive THEN bStopLatched := TRUE;
+ELSIF rtStopReset.Q AND GVL_RUNTIME.bSafetyInputsValid AND NOT GVL_RUNTIME.bEStopActive
+    AND bStopped_UR_ALPHA AND bStopped_MECA_CHARLIE AND bStopped_AXIS_DELTA AND bStopped_AXIS_FOXTROTT
+    AND (NOT GVL_RUNTIME.bEnableSimulation OR (bStopped_UR_SIM AND bStopped_MECA_SIM)) THEN
+    bStopLatched := FALSE;
+END_IF
+GVL_RUNTIME.bSoftwareStopLatched := bStopLatched;
+ApplyInputs();
+CycleDevices();
+ReadStopEvidence();
+ApplyInputs(); // Re-evaluate permits against current native evidence before starting skills.
 ServiceLifecycle();
-ServiceGripperStop();
-
-// Refresh the permit using current feedback before any execution submission.
-bExecutionPermit := bMachinePermit AND bToolPermit AND GVL_RUNTIME.bApplicationPickPermit
-    AND GVL_RUNTIME.bPickParametersConfirmed AND UR_ALPHA.Operational()
-    AND UR_ALPHA.TCPIsSynchronized()
-    AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND NOT GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed;
-PICK.bApplicationPermit := bExecutionPermit;
-GVL_RUNTIME.HMI_RUNTIME_S.bPickPermitted := bExecutionPermit
-    AND (PICK.GetState() = COMMON.E_ComponentState.EXECUTING);
-
-ServicePickRequests();
-stCycle.nHostId := GVL_SETTINGS.nPickId;
-PICK.Cyclic(stCycle);
+CycleSkills();
 UpdateStatus();
 ServiceDiagnostics();
 ]]></ST></Implementation>
-    <Method Name="InitializeApplication" Id="{5cf4e606-95a6-3e91-a78e-efe7c85c070b}">
+    <Method Name="InitializeApplication" Id="{359371dd-0f3c-5e8f-8c39-976a5e8f3fcd}">
       <Declaration><![CDATA[METHOD PRIVATE InitializeApplication : BOOL
 VAR
-    setup : COMMON.ST_SetupContext;
-    report : COMMON.ST_CheckReport;
-    req : COMMON.ST_Request;
-    receipt : COMMON.ST_RequestReceipt;
+ ctx : COMMON.ST_SetupContext;
+ check : COMMON.ST_CheckReport;
+ receipt : COMMON.ST_RequestReceipt;
 END_VAR
 ]]></Declaration>
       <Implementation><ST><![CDATA[UR_ALPHA.SET_UR := ADR(GVL_SETTINGS.SET_UR_ALPHA);
-GRIPPER.SET_GR := ADR(GVL_SETTINGS.SET_GRIPPER);
-PICK.SET_E := ADR(GVL_SETTINGS.SET_PICK);
-
-IF NOT UR_ALPHA.Initialize(nId := GVL_SETTINGS.nRobotId, sName := 'UR_ALPHA',
-                           nCycleOwnerId := GVL_SETTINGS.nApplicationId) THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError := 'UR_ALPHA initialization rejected';
-    RETURN;
+IF NOT (UR_ALPHA.Initialize(100, 'UR_ALPHA', 1)) THEN
+    GVL_RUNTIME.sInitializationError := 'UR_ALPHA Initialize rejected'; RETURN;
 END_IF
-
-setup.nOwnerId := GVL_SETTINGS.nApplicationId;
-setup.nCycleOwnerId := GVL_SETTINGS.nApplicationId;
-setup.stIdentity.nComponentId := GVL_SETTINGS.nGripperId;
-setup.stIdentity.sName := 'GRIPPER';
-GRIPPER.ROBOT := UR_ALPHA;
-report := GRIPPER.Setup(setup);
-IF NOT report.bPassed THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError := report.sReason;
-    RETURN;
+TOOL_GIMATIC.SET_GR := ADR(GVL_SETTINGS.SET_TOOL_GIMATIC);
+TOOL_GIMATIC.ROBOT := UR_ALPHA;
+ctx.stIdentity.nComponentId := 110; ctx.stIdentity.sName := 'TOOL_GIMATIC';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := TOOL_GIMATIC.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_GIMATIC Setup rejected'; RETURN;
 END_IF
-
-UR_ALPHA.TOOL := GRIPPER;
-IF NOT UR_ALPHA.RegisterTool(GRIPPER) THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError := 'Gripper tool registration rejected';
-    RETURN;
+receipt := TOOL_GIMATIC.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_GIMATIC ConfigTool rejected'; RETURN;
 END_IF
-
-req := NewLifecycleRequest();
-receipt := GRIPPER.ConfigTool(req);
-IF NOT receipt.bAccepted THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError := 'Gripper ConfigTool rejected';
-    GVL_RUNTIME.HMI_RUNTIME_S.stLifecycleReceipt := receipt;
-    RETURN;
+IF NOT (UR_ALPHA.RegisterTool(TOOL_GIMATIC)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_GIMATIC registration rejected'; RETURN;
 END_IF
-
-PICK.ROBOT := UR_ALPHA;
-PICK.ROBOT_RESOURCE := UR_ALPHA;
-PICK.ROBOT_FEEDBACK := UR_ALPHA;
-PICK.GRIPPER := GRIPPER;
-PICK.GRIPPER_RESOURCE := GRIPPER;
-PICK.GRIPPER_FEEDBACK := GRIPPER;
-PICK.Param := GVL_SETTINGS.PICK_PARAM;
-PICK.bRequireObjectFeedback := GVL_SETTINGS.bRequireObjectFeedback;
-
-setup.stIdentity.nComponentId := GVL_SETTINGS.nPickId;
-setup.stIdentity.sName := 'PICK';
-report := PICK.Setup(setup);
-IF NOT report.bPassed THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError := report.sReason;
-    RETURN;
+TOOL_TeachTool.SET_T := ADR(GVL_SETTINGS.SET_TOOL_TeachTool);
+ctx.stIdentity.nComponentId := 111; ctx.stIdentity.sName := 'TOOL_TeachTool';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := TOOL_TeachTool.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_TeachTool Setup rejected'; RETURN;
 END_IF
-
-req := NewLifecycleRequest();
-receipt := PICK.Config(req, PICK.GetBaseSettings());
-IF NOT receipt.bAccepted THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.sInitializationError := 'PICK configuration rejected';
-    GVL_RUNTIME.HMI_RUNTIME_S.stLifecycleReceipt := receipt;
-    RETURN;
+receipt := TOOL_TeachTool.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_TeachTool ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (UR_ALPHA.RegisterTool(TOOL_TeachTool)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_TeachTool registration rejected'; RETURN;
+END_IF
+TOOL_CAMERA.SET_T := ADR(GVL_SETTINGS.SET_TOOL_CAMERA);
+ctx.stIdentity.nComponentId := 112; ctx.stIdentity.sName := 'TOOL_CAMERA';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := TOOL_CAMERA.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_CAMERA Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_CAMERA.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_CAMERA ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (UR_ALPHA.RegisterTool(TOOL_CAMERA)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_CAMERA registration rejected'; RETURN;
+END_IF
+MECA_CHARLIE.SET_R := ADR(GVL_SETTINGS.SET_MECA_CHARLIE);
+MECA_CHARLIE.COMM := COMM_MECA_CHARLIE;
+COMM_MECA_CHARLIE.SET_MECADEMIC := ADR(GVL_SETTINGS.SET_MECA_CHARLIE.COMM);
+TRANSPORT_MECA_CHARLIE.SET_MECADEMIC := ADR(GVL_SETTINGS.SET_MECA_CHARLIE.COMM);
+COMM_MECA_CHARLIE.bTransportBound := TRUE;
+IF NOT (COMM_MECA_CHARLIE.BindMotionAuthority(MECA_CHARLIE)) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_CHARLIE motion authority rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 201; ctx.stIdentity.sName := 'COMM_MECA_CHARLIE';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := COMM_MECA_CHARLIE.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_MECA_CHARLIE Setup rejected'; RETURN;
+END_IF
+receipt := COMM_MECA_CHARLIE.ConfigConnection(NewLifecycleRequest(), COMM_MECA_CHARLIE.GetCommunicationSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_MECA_CHARLIE ConfigConnection rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 200; ctx.stIdentity.sName := 'MECA_CHARLIE';
+ctx.nOwnerId := 1; ctx.nCycleOwnerId := 1;
+check := MECA_CHARLIE.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_CHARLIE Setup rejected'; RETURN;
+END_IF
+IF NOT (MECA_CHARLIE.SetupFeatures(202, 203, 204, 205, 1)) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_CHARLIE feature setup rejected'; RETURN;
+END_IF
+receipt := MECA_CHARLIE.Config(NewLifecycleRequest(), MECA_CHARLIE.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_CHARLIE Config rejected'; RETURN;
+END_IF
+IF NOT (MECA_CHARLIE.ConfigFeatures(NewLifecycleRequest(), MECA_CHARLIE.GetBaseSettings())) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_CHARLIE feature config rejected'; RETURN;
+END_IF
+TOOL_EMAG.SET_T := ADR(GVL_SETTINGS.SET_TOOL_EMAG);
+ctx.stIdentity.nComponentId := 210; ctx.stIdentity.sName := 'TOOL_EMAG';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := TOOL_EMAG.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_EMAG Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_EMAG.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_EMAG ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (MECA_CHARLIE.RegisterTool(TOOL_EMAG)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_EMAG registration rejected'; RETURN;
+END_IF
+TOOL_SENS.SET_T := ADR(GVL_SETTINGS.SET_TOOL_SENS);
+ctx.stIdentity.nComponentId := 211; ctx.stIdentity.sName := 'TOOL_SENS';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := TOOL_SENS.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SENS Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_SENS.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SENS ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (MECA_CHARLIE.RegisterTool(TOOL_SENS)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SENS registration rejected'; RETURN;
+END_IF
+AXIS_DELTA.SET_MD := ADR(GVL_SETTINGS.SET_AXIS_DELTA);
+AXIS_DELTA.COMM := COMM_AXIS_DELTA;
+COMM_AXIS_DELTA.SET_BECKHOFF := ADR(GVL_SETTINGS.SET_AXIS_DELTA.COMM);
+TRANSPORT_AXIS_DELTA.SET_BECKHOFF := ADR(GVL_SETTINGS.SET_AXIS_DELTA.COMM);
+COMM_AXIS_DELTA.bTransportBound := TRUE;
+IF NOT (COMM_AXIS_DELTA.BindMotionAuthority(AXIS_DELTA)) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_DELTA motion authority rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 301; ctx.stIdentity.sName := 'COMM_AXIS_DELTA';
+ctx.nOwnerId := 300; ctx.nCycleOwnerId := 1;
+check := COMM_AXIS_DELTA.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_AXIS_DELTA Setup rejected'; RETURN;
+END_IF
+receipt := COMM_AXIS_DELTA.ConfigConnection(NewLifecycleRequest(), COMM_AXIS_DELTA.GetCommunicationSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_AXIS_DELTA ConfigConnection rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 300; ctx.stIdentity.sName := 'AXIS_DELTA';
+ctx.nOwnerId := 1; ctx.nCycleOwnerId := 1;
+check := AXIS_DELTA.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_DELTA Setup rejected'; RETURN;
+END_IF
+IF NOT (AXIS_DELTA.SetupFeatures(302, 303, 304, 305, 1)) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_DELTA feature setup rejected'; RETURN;
+END_IF
+receipt := AXIS_DELTA.Config(NewLifecycleRequest(), AXIS_DELTA.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_DELTA Config rejected'; RETURN;
+END_IF
+IF NOT (AXIS_DELTA.ConfigFeatures(NewLifecycleRequest(), AXIS_DELTA.GetBaseSettings())) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_DELTA feature config rejected'; RETURN;
+END_IF
+AXIS_FOXTROTT.SET_MD := ADR(GVL_SETTINGS.SET_AXIS_FOXTROTT);
+AXIS_FOXTROTT.COMM := COMM_AXIS_FOXTROTT;
+COMM_AXIS_FOXTROTT.SET_XENAX := ADR(GVL_SETTINGS.SET_AXIS_FOXTROTT.COMM);
+TRANSPORT_AXIS_FOXTROTT.SET_XENAX := ADR(GVL_SETTINGS.SET_AXIS_FOXTROTT.COMM);
+COMM_AXIS_FOXTROTT.bTransportBound := TRUE;
+IF NOT (COMM_AXIS_FOXTROTT.BindMotionAuthority(AXIS_FOXTROTT)) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_FOXTROTT motion authority rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 401; ctx.stIdentity.sName := 'COMM_AXIS_FOXTROTT';
+ctx.nOwnerId := 400; ctx.nCycleOwnerId := 1;
+check := COMM_AXIS_FOXTROTT.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_AXIS_FOXTROTT Setup rejected'; RETURN;
+END_IF
+receipt := COMM_AXIS_FOXTROTT.ConfigConnection(NewLifecycleRequest(), COMM_AXIS_FOXTROTT.GetCommunicationSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_AXIS_FOXTROTT ConfigConnection rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 400; ctx.stIdentity.sName := 'AXIS_FOXTROTT';
+ctx.nOwnerId := 1; ctx.nCycleOwnerId := 1;
+check := AXIS_FOXTROTT.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_FOXTROTT Setup rejected'; RETURN;
+END_IF
+IF NOT (AXIS_FOXTROTT.SetupFeatures(402, 403, 404, 405, 1)) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_FOXTROTT feature setup rejected'; RETURN;
+END_IF
+receipt := AXIS_FOXTROTT.Config(NewLifecycleRequest(), AXIS_FOXTROTT.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_FOXTROTT Config rejected'; RETURN;
+END_IF
+IF NOT (AXIS_FOXTROTT.ConfigFeatures(NewLifecycleRequest(), AXIS_FOXTROTT.GetBaseSettings())) THEN
+    GVL_RUNTIME.sInitializationError := 'AXIS_FOXTROTT feature config rejected'; RETURN;
+END_IF
+CAMERA_VERISENS.SET_CAM := ADR(GVL_SETTINGS.SET_CAMERA_VERISENS);
+CAMERA_VERISENS.COMM := COMM_CAMERA_VERISENS;
+COMM_CAMERA_VERISENS.SET_BAUMER := ADR(GVL_SETTINGS.SET_CAMERA_VERISENS.COMM);
+TRANSPORT_CAMERA_VERISENS.SET_BAUMER := ADR(GVL_SETTINGS.SET_CAMERA_VERISENS.COMM);
+COMM_CAMERA_VERISENS.bTransportBound := TRUE;
+ctx.stIdentity.nComponentId := 501; ctx.stIdentity.sName := 'COMM_CAMERA_VERISENS';
+ctx.nOwnerId := 500; ctx.nCycleOwnerId := 1;
+check := COMM_CAMERA_VERISENS.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_CAMERA_VERISENS Setup rejected'; RETURN;
+END_IF
+receipt := COMM_CAMERA_VERISENS.ConfigConnection(NewLifecycleRequest(), COMM_CAMERA_VERISENS.GetCommunicationSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_CAMERA_VERISENS ConfigConnection rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 500; ctx.stIdentity.sName := 'CAMERA_VERISENS';
+ctx.nOwnerId := 1; ctx.nCycleOwnerId := 1;
+check := CAMERA_VERISENS.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'CAMERA_VERISENS Setup rejected'; RETURN;
+END_IF
+receipt := CAMERA_VERISENS.Config(NewLifecycleRequest(), CAMERA_VERISENS.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'CAMERA_VERISENS Config rejected'; RETURN;
+END_IF
+UR_SIM.SET_UR := ADR(GVL_SETTINGS.SET_UR_SIM);
+IF NOT (UR_SIM.Initialize(600, 'UR_SIM', 1)) THEN
+    GVL_RUNTIME.sInitializationError := 'UR_SIM Initialize rejected'; RETURN;
+END_IF
+TOOL_SIM_GIMATIC.SET_GR := ADR(GVL_SETTINGS.SET_TOOL_SIM_GIMATIC);
+TOOL_SIM_GIMATIC.ROBOT := UR_SIM;
+ctx.stIdentity.nComponentId := 610; ctx.stIdentity.sName := 'TOOL_SIM_GIMATIC';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := TOOL_SIM_GIMATIC.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_GIMATIC Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_SIM_GIMATIC.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_GIMATIC ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (UR_SIM.RegisterTool(TOOL_SIM_GIMATIC)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_GIMATIC registration rejected'; RETURN;
+END_IF
+TOOL_SIM_TeachTool.SET_T := ADR(GVL_SETTINGS.SET_TOOL_SIM_TeachTool);
+ctx.stIdentity.nComponentId := 611; ctx.stIdentity.sName := 'TOOL_SIM_TeachTool';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := TOOL_SIM_TeachTool.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_TeachTool Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_SIM_TeachTool.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_TeachTool ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (UR_SIM.RegisterTool(TOOL_SIM_TeachTool)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_TeachTool registration rejected'; RETURN;
+END_IF
+TOOL_SIM_CAMERA.SET_T := ADR(GVL_SETTINGS.SET_TOOL_SIM_CAMERA);
+ctx.stIdentity.nComponentId := 612; ctx.stIdentity.sName := 'TOOL_SIM_CAMERA';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := TOOL_SIM_CAMERA.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_CAMERA Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_SIM_CAMERA.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_CAMERA ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (UR_SIM.RegisterTool(TOOL_SIM_CAMERA)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_SIM_CAMERA registration rejected'; RETURN;
+END_IF
+MECA_SIM.SET_R := ADR(GVL_SETTINGS.SET_MECA_SIM);
+MECA_SIM.COMM := COMM_MECA_SIM;
+COMM_MECA_SIM.SET_MECADEMIC := ADR(GVL_SETTINGS.SET_MECA_SIM.COMM);
+TRANSPORT_MECA_SIM.SET_MECADEMIC := ADR(GVL_SETTINGS.SET_MECA_SIM.COMM);
+COMM_MECA_SIM.bTransportBound := TRUE;
+IF NOT (COMM_MECA_SIM.BindMotionAuthority(MECA_SIM)) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_SIM motion authority rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 701; ctx.stIdentity.sName := 'COMM_MECA_SIM';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := COMM_MECA_SIM.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_MECA_SIM Setup rejected'; RETURN;
+END_IF
+receipt := COMM_MECA_SIM.ConfigConnection(NewLifecycleRequest(), COMM_MECA_SIM.GetCommunicationSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'COMM_MECA_SIM ConfigConnection rejected'; RETURN;
+END_IF
+ctx.stIdentity.nComponentId := 700; ctx.stIdentity.sName := 'MECA_SIM';
+ctx.nOwnerId := 1; ctx.nCycleOwnerId := 1;
+check := MECA_SIM.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_SIM Setup rejected'; RETURN;
+END_IF
+IF NOT (MECA_SIM.SetupFeatures(702, 703, 704, 705, 1)) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_SIM feature setup rejected'; RETURN;
+END_IF
+receipt := MECA_SIM.Config(NewLifecycleRequest(), MECA_SIM.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_SIM Config rejected'; RETURN;
+END_IF
+IF NOT (MECA_SIM.ConfigFeatures(NewLifecycleRequest(), MECA_SIM.GetBaseSettings())) THEN
+    GVL_RUNTIME.sInitializationError := 'MECA_SIM feature config rejected'; RETURN;
+END_IF
+TOOL_MS_EMAG.SET_T := ADR(GVL_SETTINGS.SET_TOOL_MS_EMAG);
+ctx.stIdentity.nComponentId := 710; ctx.stIdentity.sName := 'TOOL_MS_EMAG';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := TOOL_MS_EMAG.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_MS_EMAG Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_MS_EMAG.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_MS_EMAG ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (MECA_SIM.RegisterTool(TOOL_MS_EMAG)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_MS_EMAG registration rejected'; RETURN;
+END_IF
+TOOL_MS_SENS.SET_T := ADR(GVL_SETTINGS.SET_TOOL_MS_SENS);
+ctx.stIdentity.nComponentId := 711; ctx.stIdentity.sName := 'TOOL_MS_SENS';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := TOOL_MS_SENS.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_MS_SENS Setup rejected'; RETURN;
+END_IF
+receipt := TOOL_MS_SENS.ConfigTool(NewLifecycleRequest());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_MS_SENS ConfigTool rejected'; RETURN;
+END_IF
+IF NOT (MECA_SIM.RegisterTool(TOOL_MS_SENS)) THEN
+    GVL_RUNTIME.sInitializationError := 'TOOL_MS_SENS registration rejected'; RETURN;
+END_IF
+S_A_Drop.SET_E := ADR(GVL_SETTINGS.SET_S_A_Drop);
+S_A_Drop.ROBOT := UR_ALPHA; S_A_Drop.ROBOT_RESOURCE := UR_ALPHA; S_A_Drop.ROBOT_FEEDBACK := UR_ALPHA;
+S_A_Drop.ROBOT_TOOL := UR_ALPHA;
+S_A_Drop.GRIPPER := TOOL_GIMATIC; S_A_Drop.GRIPPER_RESOURCE := TOOL_GIMATIC; S_A_Drop.GRIPPER_FEEDBACK := TOOL_GIMATIC;
+ctx.stIdentity.nComponentId := 121; ctx.stIdentity.sName := 'S_A_Drop';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_Drop.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_Drop Setup rejected'; RETURN;
+END_IF
+receipt := S_A_Drop.Config(NewLifecycleRequest(), S_A_Drop.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_Drop Config rejected'; RETURN;
+END_IF
+S_A_LM.SET_E := ADR(GVL_SETTINGS.SET_S_A_LM);
+S_A_LM.sMigrationBlocker := 'Landmark geometry and camera pose not implemented in V2';
+ctx.stIdentity.nComponentId := 122; ctx.stIdentity.sName := 'S_A_LM';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_LM.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_LM Setup rejected'; RETURN;
+END_IF
+receipt := S_A_LM.Config(NewLifecycleRequest(), S_A_LM.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_LM Config rejected'; RETURN;
+END_IF
+S_A_P.SET := ADR(GVL_SETTINGS.SET_S_A_P);
+ctx.stIdentity.nComponentId := 123; ctx.stIdentity.sName := 'S_A_P';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_P.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_P Setup rejected'; RETURN;
+END_IF
+receipt := S_A_P.Config(NewLifecycleRequest(), S_A_P.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_P Config rejected'; RETURN;
+END_IF
+S_A_Pick.SET_E := ADR(GVL_SETTINGS.SET_S_A_Pick);
+S_A_Pick.ROBOT := UR_ALPHA; S_A_Pick.ROBOT_RESOURCE := UR_ALPHA; S_A_Pick.ROBOT_FEEDBACK := UR_ALPHA;
+S_A_Pick.GRIPPER := TOOL_GIMATIC; S_A_Pick.GRIPPER_RESOURCE := TOOL_GIMATIC; S_A_Pick.GRIPPER_FEEDBACK := TOOL_GIMATIC;
+ctx.stIdentity.nComponentId := 124; ctx.stIdentity.sName := 'S_A_Pick';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_Pick.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_Pick Setup rejected'; RETURN;
+END_IF
+receipt := S_A_Pick.Config(NewLifecycleRequest(), S_A_Pick.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_Pick Config rejected'; RETURN;
+END_IF
+S_A_MVLM.SET_E := ADR(GVL_SETTINGS.SET_S_A_MVLM);
+S_A_MVLM.sMigrationBlocker := 'Multi-view landmark geometry not implemented in V2';
+ctx.stIdentity.nComponentId := 125; ctx.stIdentity.sName := 'S_A_MVLM';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_MVLM.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_MVLM Setup rejected'; RETURN;
+END_IF
+receipt := S_A_MVLM.Config(NewLifecycleRequest(), S_A_MVLM.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_MVLM Config rejected'; RETURN;
+END_IF
+S_A_PP.SET_E := ADR(GVL_SETTINGS.SET_S_A_PP);
+S_A_PP.ROBOT := UR_ALPHA; S_A_PP.ROBOT_RESOURCE := UR_ALPHA; S_A_PP.ROBOT_FEEDBACK := UR_ALPHA;
+S_A_PP.ROBOT_TOOL := UR_ALPHA;
+S_A_PP.GRIPPER := TOOL_GIMATIC; S_A_PP.GRIPPER_RESOURCE := TOOL_GIMATIC; S_A_PP.GRIPPER_FEEDBACK := TOOL_GIMATIC;
+ctx.stIdentity.nComponentId := 126; ctx.stIdentity.sName := 'S_A_PP';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_PP.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_PP Setup rejected'; RETURN;
+END_IF
+receipt := S_A_PP.Config(NewLifecycleRequest(), S_A_PP.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_PP Config rejected'; RETURN;
+END_IF
+S_A_PB.SET_E := ADR(GVL_SETTINGS.SET_S_A_PB);
+S_A_PB.ROBOT := UR_ALPHA; S_A_PB.ROBOT_RESOURCE := UR_ALPHA; S_A_PB.ROBOT_FEEDBACK := UR_ALPHA;
+ctx.stIdentity.nComponentId := 127; ctx.stIdentity.sName := 'S_A_PB';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_PB.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_PB Setup rejected'; RETURN;
+END_IF
+receipt := S_A_PB.Config(NewLifecycleRequest(), S_A_PB.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_PB Config rejected'; RETURN;
+END_IF
+S_A_Place.SET_E := ADR(GVL_SETTINGS.SET_S_A_Place);
+S_A_Place.ROBOT := UR_ALPHA; S_A_Place.ROBOT_RESOURCE := UR_ALPHA; S_A_Place.ROBOT_FEEDBACK := UR_ALPHA;
+S_A_Place.ROBOT_TOOL := UR_ALPHA;
+S_A_Place.GRIPPER := TOOL_GIMATIC; S_A_Place.GRIPPER_RESOURCE := TOOL_GIMATIC; S_A_Place.GRIPPER_FEEDBACK := TOOL_GIMATIC;
+ctx.stIdentity.nComponentId := 128; ctx.stIdentity.sName := 'S_A_Place';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_Place.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_Place Setup rejected'; RETURN;
+END_IF
+receipt := S_A_Place.Config(NewLifecycleRequest(), S_A_Place.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_Place Config rejected'; RETURN;
+END_IF
+S_A_GoTo.SET_E := ADR(GVL_SETTINGS.SET_S_A_GoTo);
+S_A_GoTo.ROBOT := UR_ALPHA; S_A_GoTo.RESOURCE := UR_ALPHA; S_A_GoTo.FEEDBACK := UR_ALPHA;
+ctx.stIdentity.nComponentId := 129; ctx.stIdentity.sName := 'S_A_GoTo';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_GoTo.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_GoTo Setup rejected'; RETURN;
+END_IF
+receipt := S_A_GoTo.Config(NewLifecycleRequest(), S_A_GoTo.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_GoTo Config rejected'; RETURN;
+END_IF
+S_A_3Points.SET_E := ADR(GVL_SETTINGS.SET_S_A_3Points);
+S_A_3Points.sMigrationBlocker := 'V1 controller program FNA/skill_3p.urp has no correlated V2 execution';
+ctx.stIdentity.nComponentId := 130; ctx.stIdentity.sName := 'S_A_3Points';
+ctx.nOwnerId := 100; ctx.nCycleOwnerId := 1;
+check := S_A_3Points.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_3Points Setup rejected'; RETURN;
+END_IF
+receipt := S_A_3Points.Config(NewLifecycleRequest(), S_A_3Points.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_A_3Points Config rejected'; RETURN;
+END_IF
+S_GRIP_GIMATIC.SET_E := ADR(GVL_SETTINGS.SET_S_GRIP_GIMATIC);
+S_GRIP_GIMATIC.GRIPPER := TOOL_GIMATIC; S_GRIP_GIMATIC.RESOURCE := TOOL_GIMATIC; S_GRIP_GIMATIC.ROBOT_RESOURCE := UR_ALPHA;
+ctx.stIdentity.nComponentId := 135; ctx.stIdentity.sName := 'S_GRIP_GIMATIC';
+ctx.nOwnerId := 110; ctx.nCycleOwnerId := 1;
+check := S_GRIP_GIMATIC.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_GIMATIC Setup rejected'; RETURN;
+END_IF
+receipt := S_GRIP_GIMATIC.Config(NewLifecycleRequest(), S_GRIP_GIMATIC.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_GIMATIC Config rejected'; RETURN;
+END_IF
+S_C_CT.SET_E := ADR(GVL_SETTINGS.SET_S_C_CT);
+S_C_CT.sMigrationBlocker := 'Tool change sequence requires V2 coordinated device/TCP execution';
+ctx.stIdentity.nComponentId := 221; ctx.stIdentity.sName := 'S_C_CT';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_CT.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_CT Setup rejected'; RETURN;
+END_IF
+receipt := S_C_CT.Config(NewLifecycleRequest(), S_C_CT.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_CT Config rejected'; RETURN;
+END_IF
+S_C_Drop.SET_E := ADR(GVL_SETTINGS.SET_S_C_Drop);
+S_C_Drop.ROBOT := MECA_CHARLIE; S_C_Drop.ROBOT_RESOURCE := MECA_CHARLIE; S_C_Drop.ROBOT_FEEDBACK := MECA_CHARLIE;
+S_C_Drop.ROBOT_TOOL := MECA_CHARLIE;
+S_C_Drop.GRIPPER := TOOL_EMAG; S_C_Drop.GRIPPER_RESOURCE := TOOL_EMAG; S_C_Drop.GRIPPER_FEEDBACK := TOOL_EMAG;
+ctx.stIdentity.nComponentId := 222; ctx.stIdentity.sName := 'S_C_Drop';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_Drop.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_Drop Setup rejected'; RETURN;
+END_IF
+receipt := S_C_Drop.Config(NewLifecycleRequest(), S_C_Drop.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_Drop Config rejected'; RETURN;
+END_IF
+S_C_FZ.SET_E := ADR(GVL_SETTINGS.SET_S_C_FZ);
+S_C_FZ.ROBOT := MECA_CHARLIE; S_C_FZ.ROBOT_RESOURCE := MECA_CHARLIE; S_C_FZ.ROBOT_FEEDBACK := MECA_CHARLIE;
+S_C_FZ.ROBOT_TOOL := MECA_CHARLIE;
+ctx.stIdentity.nComponentId := 223; ctx.stIdentity.sName := 'S_C_FZ';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_FZ.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_FZ Setup rejected'; RETURN;
+END_IF
+receipt := S_C_FZ.Config(NewLifecycleRequest(), S_C_FZ.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_FZ Config rejected'; RETURN;
+END_IF
+S_C_Pick.SET_E := ADR(GVL_SETTINGS.SET_S_C_Pick);
+S_C_Pick.ROBOT := MECA_CHARLIE; S_C_Pick.ROBOT_RESOURCE := MECA_CHARLIE; S_C_Pick.ROBOT_FEEDBACK := MECA_CHARLIE;
+S_C_Pick.GRIPPER := TOOL_EMAG; S_C_Pick.GRIPPER_RESOURCE := TOOL_EMAG; S_C_Pick.GRIPPER_FEEDBACK := TOOL_EMAG;
+ctx.stIdentity.nComponentId := 224; ctx.stIdentity.sName := 'S_C_Pick';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_Pick.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_Pick Setup rejected'; RETURN;
+END_IF
+receipt := S_C_Pick.Config(NewLifecycleRequest(), S_C_Pick.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_Pick Config rejected'; RETURN;
+END_IF
+S_C_PP.SET_E := ADR(GVL_SETTINGS.SET_S_C_PP);
+S_C_PP.ROBOT := MECA_CHARLIE; S_C_PP.ROBOT_RESOURCE := MECA_CHARLIE; S_C_PP.ROBOT_FEEDBACK := MECA_CHARLIE;
+S_C_PP.ROBOT_TOOL := MECA_CHARLIE;
+S_C_PP.GRIPPER := TOOL_EMAG; S_C_PP.GRIPPER_RESOURCE := TOOL_EMAG; S_C_PP.GRIPPER_FEEDBACK := TOOL_EMAG;
+ctx.stIdentity.nComponentId := 225; ctx.stIdentity.sName := 'S_C_PP';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_PP.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_PP Setup rejected'; RETURN;
+END_IF
+receipt := S_C_PP.Config(NewLifecycleRequest(), S_C_PP.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_PP Config rejected'; RETURN;
+END_IF
+S_C_PB.SET_E := ADR(GVL_SETTINGS.SET_S_C_PB);
+S_C_PB.ROBOT := MECA_CHARLIE; S_C_PB.ROBOT_RESOURCE := MECA_CHARLIE; S_C_PB.ROBOT_FEEDBACK := MECA_CHARLIE;
+ctx.stIdentity.nComponentId := 226; ctx.stIdentity.sName := 'S_C_PB';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_PB.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_PB Setup rejected'; RETURN;
+END_IF
+receipt := S_C_PB.Config(NewLifecycleRequest(), S_C_PB.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_PB Config rejected'; RETURN;
+END_IF
+S_C_US.SET_E := ADR(GVL_SETTINGS.SET_S_C_US);
+S_C_US.ROBOT := MECA_CHARLIE; S_C_US.ROBOT_RESOURCE := MECA_CHARLIE; S_C_US.ROBOT_FEEDBACK := MECA_CHARLIE;
+S_C_US.ROBOT_TOOL := MECA_CHARLIE;
+ctx.stIdentity.nComponentId := 227; ctx.stIdentity.sName := 'S_C_US';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_US.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_US Setup rejected'; RETURN;
+END_IF
+receipt := S_C_US.Config(NewLifecycleRequest(), S_C_US.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_US Config rejected'; RETURN;
+END_IF
+S_C_Place.SET_E := ADR(GVL_SETTINGS.SET_S_C_Place);
+S_C_Place.ROBOT := MECA_CHARLIE; S_C_Place.ROBOT_RESOURCE := MECA_CHARLIE; S_C_Place.ROBOT_FEEDBACK := MECA_CHARLIE;
+S_C_Place.ROBOT_TOOL := MECA_CHARLIE;
+S_C_Place.GRIPPER := TOOL_EMAG; S_C_Place.GRIPPER_RESOURCE := TOOL_EMAG; S_C_Place.GRIPPER_FEEDBACK := TOOL_EMAG;
+ctx.stIdentity.nComponentId := 228; ctx.stIdentity.sName := 'S_C_Place';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_Place.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_Place Setup rejected'; RETURN;
+END_IF
+receipt := S_C_Place.Config(NewLifecycleRequest(), S_C_Place.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_Place Config rejected'; RETURN;
+END_IF
+S_C_GoTo.SET_E := ADR(GVL_SETTINGS.SET_S_C_GoTo);
+S_C_GoTo.ROBOT := MECA_CHARLIE; S_C_GoTo.RESOURCE := MECA_CHARLIE; S_C_GoTo.FEEDBACK := MECA_CHARLIE;
+ctx.stIdentity.nComponentId := 229; ctx.stIdentity.sName := 'S_C_GoTo';
+ctx.nOwnerId := 200; ctx.nCycleOwnerId := 1;
+check := S_C_GoTo.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_GoTo Setup rejected'; RETURN;
+END_IF
+receipt := S_C_GoTo.Config(NewLifecycleRequest(), S_C_GoTo.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_C_GoTo Config rejected'; RETURN;
+END_IF
+S_GRIP_EMAG.SET_E := ADR(GVL_SETTINGS.SET_S_GRIP_EMAG);
+S_GRIP_EMAG.GRIPPER := TOOL_EMAG; S_GRIP_EMAG.RESOURCE := TOOL_EMAG; S_GRIP_EMAG.ROBOT_RESOURCE := MECA_CHARLIE;
+ctx.stIdentity.nComponentId := 235; ctx.stIdentity.sName := 'S_GRIP_EMAG';
+ctx.nOwnerId := 210; ctx.nCycleOwnerId := 1;
+check := S_GRIP_EMAG.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_EMAG Setup rejected'; RETURN;
+END_IF
+receipt := S_GRIP_EMAG.Config(NewLifecycleRequest(), S_GRIP_EMAG.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_EMAG Config rejected'; RETURN;
+END_IF
+S_D_MT.SET_E := ADR(GVL_SETTINGS.SET_S_D_MT);
+S_D_MT.ROBOT := AXIS_DELTA; S_D_MT.RESOURCE := AXIS_DELTA; S_D_MT.FEEDBACK := AXIS_DELTA;
+ctx.stIdentity.nComponentId := 321; ctx.stIdentity.sName := 'S_D_MT';
+ctx.nOwnerId := 300; ctx.nCycleOwnerId := 1;
+check := S_D_MT.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_D_MT Setup rejected'; RETURN;
+END_IF
+receipt := S_D_MT.Config(NewLifecycleRequest(), S_D_MT.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_D_MT Config rejected'; RETURN;
+END_IF
+S_F_MT.SET_E := ADR(GVL_SETTINGS.SET_S_F_MT);
+S_F_MT.ROBOT := AXIS_FOXTROTT; S_F_MT.RESOURCE := AXIS_FOXTROTT; S_F_MT.FEEDBACK := AXIS_FOXTROTT;
+ctx.stIdentity.nComponentId := 421; ctx.stIdentity.sName := 'S_F_MT';
+ctx.nOwnerId := 400; ctx.nCycleOwnerId := 1;
+check := S_F_MT.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_F_MT Setup rejected'; RETURN;
+END_IF
+receipt := S_F_MT.Config(NewLifecycleRequest(), S_F_MT.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_F_MT Config rejected'; RETURN;
+END_IF
+S_V_DetectDiscType.SET_E := ADR(GVL_SETTINGS.SET_S_V_DetectDiscType);
+S_V_DetectDiscType.CAMERA := CAMERA_VERISENS; S_V_DetectDiscType.CAMERA_RESOURCE := CAMERA_VERISENS;
+ctx.stIdentity.nComponentId := 521; ctx.stIdentity.sName := 'S_V_DetectDiscType';
+ctx.nOwnerId := 500; ctx.nCycleOwnerId := 1;
+check := S_V_DetectDiscType.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_V_DetectDiscType Setup rejected'; RETURN;
+END_IF
+receipt := S_V_DetectDiscType.Config(NewLifecycleRequest(), S_V_DetectDiscType.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_V_DetectDiscType Config rejected'; RETURN;
+END_IF
+S_SIM_Drop.SET_E := ADR(GVL_SETTINGS.SET_S_SIM_Drop);
+S_SIM_Drop.ROBOT := UR_SIM; S_SIM_Drop.ROBOT_RESOURCE := UR_SIM; S_SIM_Drop.ROBOT_FEEDBACK := UR_SIM;
+S_SIM_Drop.ROBOT_TOOL := UR_SIM;
+S_SIM_Drop.GRIPPER := TOOL_SIM_GIMATIC; S_SIM_Drop.GRIPPER_RESOURCE := TOOL_SIM_GIMATIC; S_SIM_Drop.GRIPPER_FEEDBACK := TOOL_SIM_GIMATIC;
+ctx.stIdentity.nComponentId := 621; ctx.stIdentity.sName := 'S_SIM_Drop';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := S_SIM_Drop.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_Drop Setup rejected'; RETURN;
+END_IF
+receipt := S_SIM_Drop.Config(NewLifecycleRequest(), S_SIM_Drop.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_Drop Config rejected'; RETURN;
+END_IF
+S_SIM_LM.SET_E := ADR(GVL_SETTINGS.SET_S_SIM_LM);
+S_SIM_LM.sMigrationBlocker := 'Landmark geometry and camera pose not implemented in V2';
+ctx.stIdentity.nComponentId := 622; ctx.stIdentity.sName := 'S_SIM_LM';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := S_SIM_LM.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_LM Setup rejected'; RETURN;
+END_IF
+receipt := S_SIM_LM.Config(NewLifecycleRequest(), S_SIM_LM.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_LM Config rejected'; RETURN;
+END_IF
+S_SIM_P.SET := ADR(GVL_SETTINGS.SET_S_SIM_P);
+ctx.stIdentity.nComponentId := 623; ctx.stIdentity.sName := 'S_SIM_P';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := S_SIM_P.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_P Setup rejected'; RETURN;
+END_IF
+receipt := S_SIM_P.Config(NewLifecycleRequest(), S_SIM_P.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_P Config rejected'; RETURN;
+END_IF
+S_SIM_Pick.SET_E := ADR(GVL_SETTINGS.SET_S_SIM_Pick);
+S_SIM_Pick.ROBOT := UR_SIM; S_SIM_Pick.ROBOT_RESOURCE := UR_SIM; S_SIM_Pick.ROBOT_FEEDBACK := UR_SIM;
+S_SIM_Pick.GRIPPER := TOOL_SIM_GIMATIC; S_SIM_Pick.GRIPPER_RESOURCE := TOOL_SIM_GIMATIC; S_SIM_Pick.GRIPPER_FEEDBACK := TOOL_SIM_GIMATIC;
+ctx.stIdentity.nComponentId := 624; ctx.stIdentity.sName := 'S_SIM_Pick';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := S_SIM_Pick.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_Pick Setup rejected'; RETURN;
+END_IF
+receipt := S_SIM_Pick.Config(NewLifecycleRequest(), S_SIM_Pick.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_Pick Config rejected'; RETURN;
+END_IF
+S_SIM_PP.SET_E := ADR(GVL_SETTINGS.SET_S_SIM_PP);
+S_SIM_PP.ROBOT := UR_SIM; S_SIM_PP.ROBOT_RESOURCE := UR_SIM; S_SIM_PP.ROBOT_FEEDBACK := UR_SIM;
+S_SIM_PP.ROBOT_TOOL := UR_SIM;
+S_SIM_PP.GRIPPER := TOOL_SIM_GIMATIC; S_SIM_PP.GRIPPER_RESOURCE := TOOL_SIM_GIMATIC; S_SIM_PP.GRIPPER_FEEDBACK := TOOL_SIM_GIMATIC;
+ctx.stIdentity.nComponentId := 626; ctx.stIdentity.sName := 'S_SIM_PP';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := S_SIM_PP.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_PP Setup rejected'; RETURN;
+END_IF
+receipt := S_SIM_PP.Config(NewLifecycleRequest(), S_SIM_PP.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_PP Config rejected'; RETURN;
+END_IF
+S_SIM_PB.SET_E := ADR(GVL_SETTINGS.SET_S_SIM_PB);
+S_SIM_PB.ROBOT := UR_SIM; S_SIM_PB.ROBOT_RESOURCE := UR_SIM; S_SIM_PB.ROBOT_FEEDBACK := UR_SIM;
+ctx.stIdentity.nComponentId := 627; ctx.stIdentity.sName := 'S_SIM_PB';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := S_SIM_PB.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_PB Setup rejected'; RETURN;
+END_IF
+receipt := S_SIM_PB.Config(NewLifecycleRequest(), S_SIM_PB.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_PB Config rejected'; RETURN;
+END_IF
+S_SIM_Place.SET_E := ADR(GVL_SETTINGS.SET_S_SIM_Place);
+S_SIM_Place.ROBOT := UR_SIM; S_SIM_Place.ROBOT_RESOURCE := UR_SIM; S_SIM_Place.ROBOT_FEEDBACK := UR_SIM;
+S_SIM_Place.ROBOT_TOOL := UR_SIM;
+S_SIM_Place.GRIPPER := TOOL_SIM_GIMATIC; S_SIM_Place.GRIPPER_RESOURCE := TOOL_SIM_GIMATIC; S_SIM_Place.GRIPPER_FEEDBACK := TOOL_SIM_GIMATIC;
+ctx.stIdentity.nComponentId := 628; ctx.stIdentity.sName := 'S_SIM_Place';
+ctx.nOwnerId := 600; ctx.nCycleOwnerId := 1;
+check := S_SIM_Place.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_Place Setup rejected'; RETURN;
+END_IF
+receipt := S_SIM_Place.Config(NewLifecycleRequest(), S_SIM_Place.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_SIM_Place Config rejected'; RETURN;
+END_IF
+S_GRIP_SIM_GIMATIC.SET_E := ADR(GVL_SETTINGS.SET_S_GRIP_SIM_GIMATIC);
+S_GRIP_SIM_GIMATIC.GRIPPER := TOOL_SIM_GIMATIC; S_GRIP_SIM_GIMATIC.RESOURCE := TOOL_SIM_GIMATIC; S_GRIP_SIM_GIMATIC.ROBOT_RESOURCE := UR_SIM;
+ctx.stIdentity.nComponentId := 635; ctx.stIdentity.sName := 'S_GRIP_SIM_GIMATIC';
+ctx.nOwnerId := 610; ctx.nCycleOwnerId := 1;
+check := S_GRIP_SIM_GIMATIC.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_SIM_GIMATIC Setup rejected'; RETURN;
+END_IF
+receipt := S_GRIP_SIM_GIMATIC.Config(NewLifecycleRequest(), S_GRIP_SIM_GIMATIC.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_SIM_GIMATIC Config rejected'; RETURN;
+END_IF
+S_MS_CT.SET_E := ADR(GVL_SETTINGS.SET_S_MS_CT);
+S_MS_CT.sMigrationBlocker := 'Tool change sequence requires V2 coordinated device/TCP execution';
+ctx.stIdentity.nComponentId := 721; ctx.stIdentity.sName := 'S_MS_CT';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_CT.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_CT Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_CT.Config(NewLifecycleRequest(), S_MS_CT.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_CT Config rejected'; RETURN;
+END_IF
+S_MS_Drop.SET_E := ADR(GVL_SETTINGS.SET_S_MS_Drop);
+S_MS_Drop.ROBOT := MECA_SIM; S_MS_Drop.ROBOT_RESOURCE := MECA_SIM; S_MS_Drop.ROBOT_FEEDBACK := MECA_SIM;
+S_MS_Drop.ROBOT_TOOL := MECA_SIM;
+S_MS_Drop.GRIPPER := TOOL_MS_EMAG; S_MS_Drop.GRIPPER_RESOURCE := TOOL_MS_EMAG; S_MS_Drop.GRIPPER_FEEDBACK := TOOL_MS_EMAG;
+ctx.stIdentity.nComponentId := 722; ctx.stIdentity.sName := 'S_MS_Drop';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_Drop.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_Drop Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_Drop.Config(NewLifecycleRequest(), S_MS_Drop.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_Drop Config rejected'; RETURN;
+END_IF
+S_MS_FZ.SET_E := ADR(GVL_SETTINGS.SET_S_MS_FZ);
+S_MS_FZ.ROBOT := MECA_SIM; S_MS_FZ.ROBOT_RESOURCE := MECA_SIM; S_MS_FZ.ROBOT_FEEDBACK := MECA_SIM;
+S_MS_FZ.ROBOT_TOOL := MECA_SIM;
+ctx.stIdentity.nComponentId := 723; ctx.stIdentity.sName := 'S_MS_FZ';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_FZ.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_FZ Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_FZ.Config(NewLifecycleRequest(), S_MS_FZ.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_FZ Config rejected'; RETURN;
+END_IF
+S_MS_Pick.SET_E := ADR(GVL_SETTINGS.SET_S_MS_Pick);
+S_MS_Pick.ROBOT := MECA_SIM; S_MS_Pick.ROBOT_RESOURCE := MECA_SIM; S_MS_Pick.ROBOT_FEEDBACK := MECA_SIM;
+S_MS_Pick.GRIPPER := TOOL_MS_EMAG; S_MS_Pick.GRIPPER_RESOURCE := TOOL_MS_EMAG; S_MS_Pick.GRIPPER_FEEDBACK := TOOL_MS_EMAG;
+ctx.stIdentity.nComponentId := 724; ctx.stIdentity.sName := 'S_MS_Pick';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_Pick.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_Pick Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_Pick.Config(NewLifecycleRequest(), S_MS_Pick.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_Pick Config rejected'; RETURN;
+END_IF
+S_MS_PP.SET_E := ADR(GVL_SETTINGS.SET_S_MS_PP);
+S_MS_PP.ROBOT := MECA_SIM; S_MS_PP.ROBOT_RESOURCE := MECA_SIM; S_MS_PP.ROBOT_FEEDBACK := MECA_SIM;
+S_MS_PP.ROBOT_TOOL := MECA_SIM;
+S_MS_PP.GRIPPER := TOOL_MS_EMAG; S_MS_PP.GRIPPER_RESOURCE := TOOL_MS_EMAG; S_MS_PP.GRIPPER_FEEDBACK := TOOL_MS_EMAG;
+ctx.stIdentity.nComponentId := 725; ctx.stIdentity.sName := 'S_MS_PP';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_PP.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_PP Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_PP.Config(NewLifecycleRequest(), S_MS_PP.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_PP Config rejected'; RETURN;
+END_IF
+S_MS_PB.SET_E := ADR(GVL_SETTINGS.SET_S_MS_PB);
+S_MS_PB.ROBOT := MECA_SIM; S_MS_PB.ROBOT_RESOURCE := MECA_SIM; S_MS_PB.ROBOT_FEEDBACK := MECA_SIM;
+ctx.stIdentity.nComponentId := 726; ctx.stIdentity.sName := 'S_MS_PB';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_PB.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_PB Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_PB.Config(NewLifecycleRequest(), S_MS_PB.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_PB Config rejected'; RETURN;
+END_IF
+S_MS_US.SET_E := ADR(GVL_SETTINGS.SET_S_MS_US);
+S_MS_US.ROBOT := MECA_SIM; S_MS_US.ROBOT_RESOURCE := MECA_SIM; S_MS_US.ROBOT_FEEDBACK := MECA_SIM;
+S_MS_US.ROBOT_TOOL := MECA_SIM;
+ctx.stIdentity.nComponentId := 727; ctx.stIdentity.sName := 'S_MS_US';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_US.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_US Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_US.Config(NewLifecycleRequest(), S_MS_US.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_US Config rejected'; RETURN;
+END_IF
+S_MS_Place.SET_E := ADR(GVL_SETTINGS.SET_S_MS_Place);
+S_MS_Place.ROBOT := MECA_SIM; S_MS_Place.ROBOT_RESOURCE := MECA_SIM; S_MS_Place.ROBOT_FEEDBACK := MECA_SIM;
+S_MS_Place.ROBOT_TOOL := MECA_SIM;
+S_MS_Place.GRIPPER := TOOL_MS_EMAG; S_MS_Place.GRIPPER_RESOURCE := TOOL_MS_EMAG; S_MS_Place.GRIPPER_FEEDBACK := TOOL_MS_EMAG;
+ctx.stIdentity.nComponentId := 728; ctx.stIdentity.sName := 'S_MS_Place';
+ctx.nOwnerId := 700; ctx.nCycleOwnerId := 1;
+check := S_MS_Place.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_Place Setup rejected'; RETURN;
+END_IF
+receipt := S_MS_Place.Config(NewLifecycleRequest(), S_MS_Place.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_MS_Place Config rejected'; RETURN;
+END_IF
+S_GRIP_MS_EMAG.SET_E := ADR(GVL_SETTINGS.SET_S_GRIP_MS_EMAG);
+S_GRIP_MS_EMAG.GRIPPER := TOOL_MS_EMAG; S_GRIP_MS_EMAG.RESOURCE := TOOL_MS_EMAG; S_GRIP_MS_EMAG.ROBOT_RESOURCE := MECA_SIM;
+ctx.stIdentity.nComponentId := 735; ctx.stIdentity.sName := 'S_GRIP_MS_EMAG';
+ctx.nOwnerId := 710; ctx.nCycleOwnerId := 1;
+check := S_GRIP_MS_EMAG.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_MS_EMAG Setup rejected'; RETURN;
+END_IF
+receipt := S_GRIP_MS_EMAG.Config(NewLifecycleRequest(), S_GRIP_MS_EMAG.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'S_GRIP_MS_EMAG Config rejected'; RETURN;
+END_IF
+P_DEMO.SET_E := ADR(GVL_SETTINGS.SET_P_DEMO);
+P_DEMO.sMigrationBlocker := 'Demo depends on unmigrated landmark and coordinated tool change sequences';
+ctx.stIdentity.nComponentId := 800; ctx.stIdentity.sName := 'P_DEMO';
+ctx.nOwnerId := 1; ctx.nCycleOwnerId := 1;
+check := P_DEMO.Setup(ctx);
+IF NOT (check.bPassed) THEN
+    GVL_RUNTIME.sInitializationError := 'P_DEMO Setup rejected'; RETURN;
+END_IF
+receipt := P_DEMO.Config(NewLifecycleRequest(), P_DEMO.GetBaseSettings());
+IF NOT (receipt.bAccepted) THEN
+    GVL_RUNTIME.sInitializationError := 'P_DEMO Config rejected'; RETURN;
 END_IF
 InitializeApplication := TRUE;
 ]]></ST></Implementation>
     </Method>
-    <Method Name="NewLifecycleRequest" Id="{9238b817-5ebc-3655-3f2c-eabff881f46a}">
+    <Method Name="NewLifecycleRequest" Id="{7b69e2aa-1526-55ee-be05-9f943568a6b8}">
       <Declaration><![CDATA[METHOD PRIVATE NewLifecycleRequest : COMMON.ST_Request
 ]]></Declaration>
       <Implementation><ST><![CDATA[IF nLifecycleRequest = 16#FFFFFFFF THEN RETURN; END_IF
 nLifecycleRequest := nLifecycleRequest + 1;
 NewLifecycleRequest.nRequestId := nLifecycleRequest;
-NewLifecycleRequest.nCallerId := GVL_SETTINGS.nApplicationId;
+NewLifecycleRequest.nCallerId := 1;
 ]]></ST></Implementation>
     </Method>
-    <Method Name="ApplyInputs" Id="{c85758e3-b456-a053-b00b-b41c3d9e2dd4}">
+    <Method Name="RecordReceipt" Id="{3c5ba313-abf6-5937-bc02-2838e6e3869a}">
+      <Declaration><![CDATA[METHOD PRIVATE RecordReceipt
+VAR_INPUT
+ receipt : COMMON.ST_RequestReceipt;
+ sDescription : STRING(255);
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[GVL_RUNTIME.stLifecycleReceipt := receipt;
+IF NOT receipt.bAccepted THEN
+    GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := sDescription;
+    MESSENGER.SetFault(1, 9102, sDescription);
+END_IF
+]]></ST></Implementation>
+    </Method>
+    <Method Name="ApplyInputs" Id="{74692044-2622-5592-883c-ceb3c8ca8776}">
       <Declaration><![CDATA[METHOD PRIVATE ApplyInputs
 ]]></Declaration>
-      <Implementation><ST><![CDATA[bMachinePermit := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.bActivate
-    AND GVL_RUNTIME.bMotionPermitted AND GVL_RUNTIME.bExclusiveProgramControl
-    AND GVL_RUNTIME.bSafetyInputsValid AND NOT GVL_RUNTIME.bEStopActive
-    AND NOT GVL_RUNTIME.bSoftwareStopActive;
-
-bToolPermit := GVL_RUNTIME.bGripperIOCommissioned AND GVL_RUNTIME.bPhysicalToolConfirmed
-    AND GVL_RUNTIME.bTCPConfirmed AND GVL_RUNTIME.bGripperActuationPermitted
-    AND GVL_RUNTIME.bGripperFeedbackValid;
-
-UR_ALPHA.UR_TRANSPORT.bHardwareEnabled := GVL_RUNTIME.bHardwareEnabled;
-UR_ALPHA.UR_TRANSPORT.bMotionPermitted := bMachinePermit;
-UR_ALPHA.UR_TRANSPORT.bExclusiveProgramControl := GVL_RUNTIME.bExclusiveProgramControl;
-UR_ALPHA.UR_TRANSPORT.bPowerOnRequest := GVL_RUNTIME.bPowerOnRequest;
-UR_ALPHA.UR_TRANSPORT.bBrakeReleaseRequest := GVL_RUNTIME.bBrakeReleaseRequest;
-UR_ALPHA.UR_TRANSPORT.bPowerOffRequest := GVL_RUNTIME.bPowerOffRequest;
+      <Implementation><ST><![CDATA[bHardware_UR_ALPHA := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_UR_ALPHA.bEnabled;
+bPermit_UR_ALPHA := bHardware_UR_ALPHA AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_UR_ALPHA.bMotionPermitted AND GVL_RUNTIME.IN_UR_ALPHA.bRemoteAuthority AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+UR_ALPHA.UR_TRANSPORT.bHardwareEnabled := bHardware_UR_ALPHA;
+UR_ALPHA.UR_TRANSPORT.bMotionPermitted := bPermit_UR_ALPHA;
+UR_ALPHA.UR_TRANSPORT.bExclusiveProgramControl := GVL_RUNTIME.IN_UR_ALPHA.bExclusiveProgramControl;
+UR_ALPHA.UR_TRANSPORT.bPowerOnRequest := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bPowerOnRequest;
+UR_ALPHA.UR_TRANSPORT.bBrakeReleaseRequest := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bBrakeReleaseRequest;
+UR_ALPHA.UR_TRANSPORT.bPowerOffRequest := GVL_RUNTIME.IN_UR_ALPHA.bPowerOffRequest;
+UR_ALPHA.UR_TRANSPORT.bToolOutputConfigurationPermitted := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bGripperIOCommissioned;
 UR_ALPHA.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
 UR_ALPHA.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
-UR_ALPHA.SAFETY.bSoftwareStopActive := GVL_RUNTIME.bSoftwareStopActive;
-UR_ALPHA.bPhysicalToolConfirmed := GVL_RUNTIME.bPhysicalToolConfirmed;
-
-GRIPPER.bNativeConfigured := GVL_RUNTIME.bGripperIOCommissioned;
-GRIPPER.bTCPConfirmed := GVL_RUNTIME.bTCPConfirmed;
-GRIPPER.bToolFeedbackValid := GVL_RUNTIME.bGripperFeedbackValid;
-GRIPPER.bActuationPermitted := bMachinePermit AND bToolPermit;
-GRIPPER.bGripFeedback := GVL_RUNTIME.bGripFeedback;
-GRIPPER.bReleaseFeedback := GVL_RUNTIME.bReleaseFeedback;
-GRIPPER.bActuatorStopped := GVL_RUNTIME.bActuatorStopped;
-
-PICK.Param := GVL_SETTINGS.PICK_PARAM;
-PICK.bRequireObjectFeedback := GVL_SETTINGS.bRequireObjectFeedback;
-PICK.bObjectEvidenceValid := GVL_RUNTIME.bObjectEvidenceValid;
-PICK.bObjectConfirmed := GVL_RUNTIME.bObjectConfirmed;
-
-// The HMI writes only library command mailboxes; commissioning permissions remain external.
-GVL_SETTINGS.SET_PICK.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-GVL_SETTINGS.SET_UR_ALPHA.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-GVL_SETTINGS.SET_UR_ALPHA.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-GVL_SETTINGS.SET_UR_ALPHA.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-GVL_SETTINGS.SET_UR_ALPHA.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-GVL_SETTINGS.SET_UR_ALPHA.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-GVL_SETTINGS.SET_UR_ALPHA.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-GVL_SETTINGS.SET_GRIPPER.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted;
-]]></ST></Implementation>
-    </Method>
-    <Method Name="RecordLifecycleReceipt" Id="{bbf2cfd6-59ec-b3b4-7797-2f91ff285676}">
-      <Declaration><![CDATA[METHOD PRIVATE RecordLifecycleReceipt
-VAR_INPUT
-    receipt : COMMON.ST_RequestReceipt;
-    sDescription : STRING(255);
-END_VAR
-]]></Declaration>
-      <Implementation><ST><![CDATA[GVL_RUNTIME.HMI_RUNTIME_S.stLifecycleReceipt := receipt;
-IF NOT receipt.bAccepted THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed := TRUE;
-    GVL_RUNTIME.HMI_RUNTIME_S.sLifecycleError := sDescription;
-    MESSENGER.SetFault(GVL_SETTINGS.nApplicationId, 9102, sDescription);
+UR_ALPHA.SAFETY.bSoftwareStopActive := NOT bPermit_UR_ALPHA;
+GVL_SETTINGS.SET_UR_ALPHA.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA;
+GVL_SETTINGS.SET_UR_ALPHA.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA;
+GVL_SETTINGS.SET_UR_ALPHA.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA;
+GVL_SETTINGS.SET_UR_ALPHA.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA;
+GVL_SETTINGS.SET_UR_ALPHA.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA;
+GVL_SETTINGS.SET_UR_ALPHA.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA;
+TOOL_GIMATIC.bTCPConfirmed := (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed;
+TOOL_GIMATIC.bToolFeedbackValid := (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_ALPHA.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_GIMATIC.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 1));
+TOOL_GIMATIC.bActuationPermitted := bPermit_UR_ALPHA AND (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_ALPHA.bActuationPermitted AND GVL_RUNTIME.IN_UR_ALPHA.bGripperIOCommissioned;
+TOOL_GIMATIC.bGripFeedback := GVL_RUNTIME.IN_UR_ALPHA.bGripFeedback;
+TOOL_GIMATIC.bReleaseFeedback := GVL_RUNTIME.IN_UR_ALPHA.bReleaseFeedback;
+TOOL_GIMATIC.bActuatorStopped := GVL_RUNTIME.IN_UR_ALPHA.bActuatorStopped;
+TOOL_GIMATIC.bNativeConfigured := GVL_RUNTIME.IN_UR_ALPHA.bGripperIOCommissioned;
+TOOL_GIMATIC.bToolOutputConfigurationConfirmed := GVL_RUNTIME.IN_UR_ALPHA.bGripLevelConfirmed;
+TOOL_TeachTool.bTCPConfirmed := (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed;
+TOOL_TeachTool.bToolFeedbackValid := (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_UR_ALPHA.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_TeachTool.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 2));
+TOOL_CAMERA.bTCPConfirmed := (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 3)) AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed;
+TOOL_CAMERA.bToolFeedbackValid := (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 3)) AND GVL_RUNTIME.IN_UR_ALPHA.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_CAMERA.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 3));
+IF UR_ALPHA.GetState() = COMMON.E_ComponentState.READY THEN
+    CASE GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot OF
+        1: UR_ALPHA.TOOL := TOOL_GIMATIC;
+        2: UR_ALPHA.TOOL := TOOL_TeachTool;
+        3: UR_ALPHA.TOOL := TOOL_CAMERA;
+        ELSE UR_ALPHA.TOOL := 0;
+    END_CASE
 END_IF
+UR_ALPHA.bPhysicalToolConfirmed := GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed AND ((UR_ALPHA.GetState() = COMMON.E_ComponentState.READY) OR (((GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 1) AND (UR_ALPHA.GetActiveToolId() = 110)) OR ((GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 2) AND (UR_ALPHA.GetActiveToolId() = 111)) OR ((GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 3) AND (UR_ALPHA.GetActiveToolId() = 112))));
+bHardware_MECA_CHARLIE := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_MECA_CHARLIE.bEnabled;
+bPermit_MECA_CHARLIE := bHardware_MECA_CHARLIE AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_MECA_CHARLIE.bMotionPermitted AND GVL_RUNTIME.IN_MECA_CHARLIE.bRemoteAuthority AND GVL_RUNTIME.bCharlieInterlockValid AND GVL_RUNTIME.bCharlieZoneGranted AND NOT GVL_RUNTIME.bFoxtrottZoneGranted AND (GVL_RUNTIME.bAlphaSafeButton OR NOT GVL_RUNTIME.bCellResetActive) AND bStopped_AXIS_FOXTROTT AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+TRANSPORT_MECA_CHARLIE.bHardwareEnabled := bHardware_MECA_CHARLIE;
+TRANSPORT_MECA_CHARLIE.bRemoteAuthority := GVL_RUNTIME.IN_MECA_CHARLIE.bRemoteAuthority;
+TRANSPORT_MECA_CHARLIE.bResetPermitted := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bResetPermitted;
+TRANSPORT_MECA_CHARLIE.bInProcessDataValid := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInProcessDataValid;
+TRANSPORT_MECA_CHARLIE.nNativeSampleSequence := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nNativeSampleSequence;
+TRANSPORT_MECA_CHARLIE.bInBusy := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInBusy;
+TRANSPORT_MECA_CHARLIE.bInActivated := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInActivated;
+TRANSPORT_MECA_CHARLIE.bInHomed := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInHomed;
+TRANSPORT_MECA_CHARLIE.bInCollision := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInCollision;
+TRANSPORT_MECA_CHARLIE.bInWorkZone := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInWorkZone;
+TRANSPORT_MECA_CHARLIE.bInMonitoringMode := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInMonitoringMode;
+TRANSPORT_MECA_CHARLIE.nInErrorCode := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInErrorCode;
+TRANSPORT_MECA_CHARLIE.nInCheckpointReached := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInCheckpointReached;
+TRANSPORT_MECA_CHARLIE.nInCheckpointDiscarded := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInCheckpointDiscarded;
+TRANSPORT_MECA_CHARLIE.nInMoveId := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInMoveId;
+TRANSPORT_MECA_CHARLIE.nInFifoSpace := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInFifoSpace;
+TRANSPORT_MECA_CHARLIE.bInPaused := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInPaused;
+TRANSPORT_MECA_CHARLIE.bInEob := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInEob;
+TRANSPORT_MECA_CHARLIE.bInEom := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInEom;
+TRANSPORT_MECA_CHARLIE.bInCleared := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInCleared;
+TRANSPORT_MECA_CHARLIE.bInExcessiveTorque := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInExcessiveTorque;
+TRANSPORT_MECA_CHARLIE.bInEStop := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInEStop;
+TRANSPORT_MECA_CHARLIE.bInPStop2 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInPStop2;
+TRANSPORT_MECA_CHARLIE.bInConnectionDropped := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInConnectionDropped;
+TRANSPORT_MECA_CHARLIE.bInResetReady := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInResetReady;
+TRANSPORT_MECA_CHARLIE.bInVMotorOn := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bInVMotorOn;
+TRANSPORT_MECA_CHARLIE.rInJoint1 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInJoint1;
+TRANSPORT_MECA_CHARLIE.rInJoint2 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInJoint2;
+TRANSPORT_MECA_CHARLIE.rInJoint3 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInJoint3;
+TRANSPORT_MECA_CHARLIE.rInJoint4 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInJoint4;
+TRANSPORT_MECA_CHARLIE.rInJoint5 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInJoint5;
+TRANSPORT_MECA_CHARLIE.rInJoint6 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInJoint6;
+TRANSPORT_MECA_CHARLIE.rInTcpX := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInTcpX;
+TRANSPORT_MECA_CHARLIE.rInTcpY := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInTcpY;
+TRANSPORT_MECA_CHARLIE.rInTcpZ := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInTcpZ;
+TRANSPORT_MECA_CHARLIE.rInTcpRx := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInTcpRx;
+TRANSPORT_MECA_CHARLIE.rInTcpRy := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInTcpRy;
+TRANSPORT_MECA_CHARLIE.rInTcpRz := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.rInTcpRz;
+TRANSPORT_MECA_CHARLIE.nInDynamicType0 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInDynamicType0;
+TRANSPORT_MECA_CHARLIE.nInDynamicType1 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInDynamicType1;
+TRANSPORT_MECA_CHARLIE.nInDynamicType2 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInDynamicType2;
+TRANSPORT_MECA_CHARLIE.nInDynamicType3 := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nInDynamicType3;
+TRANSPORT_MECA_CHARLIE.bVelocityFeedbackValid := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.bVelocityFeedbackValid;
+TRANSPORT_MECA_CHARLIE.nVelocitySampleSequence := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.nVelocitySampleSequence;
+TRANSPORT_MECA_CHARLIE.stJointVelocity := GVL_RUNTIME.NATIVE_IN_MECA_CHARLIE.stJointVelocity;
+TRANSPORT_MECA_CHARLIE.bMotionPermitted := bPermit_MECA_CHARLIE;
+TRANSPORT_MECA_CHARLIE.bActivateRequest := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bActivateRequest;
+TRANSPORT_MECA_CHARLIE.bDeactivateRequest := GVL_RUNTIME.IN_MECA_CHARLIE.bDeactivateRequest;
+TRANSPORT_MECA_CHARLIE.bTCPConfigurationPermitted := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed;
+MECA_CHARLIE.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
+MECA_CHARLIE.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
+MECA_CHARLIE.SAFETY.bSoftwareStopActive := NOT bPermit_MECA_CHARLIE;
+GVL_SETTINGS.SET_MECA_CHARLIE.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
+GVL_SETTINGS.SET_MECA_CHARLIE.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
+GVL_SETTINGS.SET_MECA_CHARLIE.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
+GVL_SETTINGS.SET_MECA_CHARLIE.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
+GVL_SETTINGS.SET_MECA_CHARLIE.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
+GVL_SETTINGS.SET_MECA_CHARLIE.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE;
+TOOL_EMAG.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed;
+TOOL_EMAG.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1));
+TOOL_EMAG.bActuationPermitted := bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bActuationPermitted AND GVL_RUNTIME.IN_MECA_CHARLIE.bGripperIOCommissioned;
+TOOL_EMAG.bGripFeedback := GVL_RUNTIME.IN_MECA_CHARLIE.bGripFeedback;
+TOOL_EMAG.bReleaseFeedback := GVL_RUNTIME.IN_MECA_CHARLIE.bReleaseFeedback;
+TOOL_EMAG.bActuatorStopped := GVL_RUNTIME.IN_MECA_CHARLIE.bActuatorStopped;
+TOOL_EMAG.bOutputMappingEnabled := GVL_RUNTIME.IN_MECA_CHARLIE.bGripperIOCommissioned AND bHardware_MECA_CHARLIE;
+TOOL_EMAG.bInitialOutputValid := GVL_RUNTIME.IN_MECA_CHARLIE.bInitialOutputValid;
+TOOL_EMAG.bInitialOutputLevel := GVL_RUNTIME.IN_MECA_CHARLIE.bInitialOutputLevel;
+TOOL_SENS.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed;
+TOOL_SENS.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_SENS.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2));
+IF MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY THEN
+    CASE GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot OF
+        1: MECA_CHARLIE.TOOL := TOOL_EMAG;
+        2: MECA_CHARLIE.TOOL := TOOL_SENS;
+        ELSE MECA_CHARLIE.TOOL := 0;
+    END_CASE
+END_IF
+MECA_CHARLIE.bPhysicalToolConfirmed := GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND ((MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) OR (((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1) AND (MECA_CHARLIE.GetActiveToolId() = 210)) OR ((GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2) AND (MECA_CHARLIE.GetActiveToolId() = 211))));
+bHardware_AXIS_DELTA := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_AXIS_DELTA.bEnabled;
+bPermit_AXIS_DELTA := bHardware_AXIS_DELTA AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_AXIS_DELTA.bMotionPermitted AND GVL_RUNTIME.IN_AXIS_DELTA.bRemoteAuthority AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+TRANSPORT_AXIS_DELTA.bHardwareEnabled := bHardware_AXIS_DELTA;
+TRANSPORT_AXIS_DELTA.bRemoteAuthority := GVL_RUNTIME.IN_AXIS_DELTA.bRemoteAuthority;
+TRANSPORT_AXIS_DELTA.bResetPermitted := bPermit_AXIS_DELTA AND GVL_RUNTIME.IN_AXIS_DELTA.bResetPermitted;
+TRANSPORT_AXIS_DELTA.bPowerEnable := bPermit_AXIS_DELTA AND GVL_RUNTIME.IN_AXIS_DELTA.bPowerEnable;
+TRANSPORT_AXIS_DELTA.bNativeFeedbackValid := GVL_RUNTIME.IN_AXIS_DELTA.bNativeFeedbackValid;
+TRANSPORT_AXIS_DELTA.nNativeSampleSequence := GVL_RUNTIME.IN_AXIS_DELTA.nNativeSampleSequence;
+TRANSPORT_AXIS_DELTA.bControllerDisabledConfirmed := GVL_RUNTIME.IN_AXIS_DELTA.bControllerDisabledConfirmed;
+TRANSPORT_AXIS_DELTA.bHomedFeedback := GVL_RUNTIME.IN_AXIS_DELTA.bHomedFeedback;
+AXIS_DELTA.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
+AXIS_DELTA.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
+AXIS_DELTA.SAFETY.bSoftwareStopActive := NOT bPermit_AXIS_DELTA;
+GVL_SETTINGS.SET_AXIS_DELTA.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
+GVL_SETTINGS.SET_AXIS_DELTA.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
+GVL_SETTINGS.SET_AXIS_DELTA.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
+GVL_SETTINGS.SET_AXIS_DELTA.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
+GVL_SETTINGS.SET_AXIS_DELTA.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
+GVL_SETTINGS.SET_AXIS_DELTA.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA;
+bHardware_AXIS_FOXTROTT := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bEnabled;
+bPermit_AXIS_FOXTROTT := bHardware_AXIS_FOXTROTT AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bMotionPermitted AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bRemoteAuthority AND GVL_RUNTIME.bCharlieInterlockValid AND GVL_RUNTIME.bFoxtrottZoneGranted AND NOT GVL_RUNTIME.bCharlieZoneGranted AND bStopped_MECA_CHARLIE AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+TRANSPORT_AXIS_FOXTROTT.bHardwareEnabled := bHardware_AXIS_FOXTROTT;
+TRANSPORT_AXIS_FOXTROTT.bRemoteAuthority := GVL_RUNTIME.IN_AXIS_FOXTROTT.bRemoteAuthority;
+TRANSPORT_AXIS_FOXTROTT.bResetPermitted := bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bResetPermitted;
+TRANSPORT_AXIS_FOXTROTT.bPowerEnable := bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bPowerEnable;
+TRANSPORT_AXIS_FOXTROTT.bNativeFeedbackValid := GVL_RUNTIME.IN_AXIS_FOXTROTT.bNativeFeedbackValid;
+TRANSPORT_AXIS_FOXTROTT.nNativeSampleSequence := GVL_RUNTIME.IN_AXIS_FOXTROTT.nNativeSampleSequence;
+TRANSPORT_AXIS_FOXTROTT.bControllerDisabledConfirmed := GVL_RUNTIME.IN_AXIS_FOXTROTT.bControllerDisabledConfirmed;
+TRANSPORT_AXIS_FOXTROTT.bHomedFeedback := GVL_RUNTIME.IN_AXIS_FOXTROTT.bHomedFeedback;
+TRANSPORT_AXIS_FOXTROTT.nDriveErrorCode := GVL_RUNTIME.IN_AXIS_FOXTROTT.nDriveErrorCode;
+TRANSPORT_AXIS_FOXTROTT.nDriveErrorSubCode := GVL_RUNTIME.IN_AXIS_FOXTROTT.nDriveErrorSubCode;
+
+AXIS_FOXTROTT.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
+AXIS_FOXTROTT.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
+AXIS_FOXTROTT.SAFETY.bSoftwareStopActive := NOT bPermit_AXIS_FOXTROTT;
+GVL_SETTINGS.SET_AXIS_FOXTROTT.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
+GVL_SETTINGS.SET_AXIS_FOXTROTT.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
+GVL_SETTINGS.SET_AXIS_FOXTROTT.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
+GVL_SETTINGS.SET_AXIS_FOXTROTT.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
+GVL_SETTINGS.SET_AXIS_FOXTROTT.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
+GVL_SETTINGS.SET_AXIS_FOXTROTT.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT;
+bHardware_CAMERA_VERISENS := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_CAMERA_VERISENS.bEnabled;
+bPermit_CAMERA_VERISENS := bHardware_CAMERA_VERISENS AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_CAMERA_VERISENS.bMotionPermitted AND GVL_RUNTIME.IN_CAMERA_VERISENS.bRemoteAuthority AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+TRANSPORT_CAMERA_VERISENS.bHardwareEnabled := bHardware_CAMERA_VERISENS;
+TRANSPORT_CAMERA_VERISENS.bRemoteAuthority := GVL_RUNTIME.IN_CAMERA_VERISENS.bRemoteAuthority;
+TRANSPORT_CAMERA_VERISENS.bResetPermitted := bPermit_CAMERA_VERISENS AND GVL_RUNTIME.IN_CAMERA_VERISENS.bResetPermitted;
+TRANSPORT_CAMERA_VERISENS.bExclusiveTriggerControl := GVL_RUNTIME.IN_CAMERA_VERISENS.bExclusiveProgramControl;
+GVL_SETTINGS.SET_CAMERA_VERISENS.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_CAMERA_VERISENS;
+GVL_SETTINGS.SET_CAMERA_VERISENS.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_CAMERA_VERISENS;
+bHardware_UR_SIM := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_UR_SIM.bEnabled AND GVL_RUNTIME.bEnableSimulation;
+bPermit_UR_SIM := bHardware_UR_SIM AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_UR_SIM.bMotionPermitted AND GVL_RUNTIME.IN_UR_SIM.bRemoteAuthority AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+UR_SIM.UR_TRANSPORT.bHardwareEnabled := bHardware_UR_SIM;
+UR_SIM.UR_TRANSPORT.bMotionPermitted := bPermit_UR_SIM;
+UR_SIM.UR_TRANSPORT.bExclusiveProgramControl := GVL_RUNTIME.IN_UR_SIM.bExclusiveProgramControl;
+UR_SIM.UR_TRANSPORT.bPowerOnRequest := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bPowerOnRequest;
+UR_SIM.UR_TRANSPORT.bBrakeReleaseRequest := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bBrakeReleaseRequest;
+UR_SIM.UR_TRANSPORT.bPowerOffRequest := GVL_RUNTIME.IN_UR_SIM.bPowerOffRequest;
+UR_SIM.UR_TRANSPORT.bToolOutputConfigurationPermitted := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bGripperIOCommissioned;
+UR_SIM.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
+UR_SIM.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
+UR_SIM.SAFETY.bSoftwareStopActive := NOT bPermit_UR_SIM;
+GVL_SETTINGS.SET_UR_SIM.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM;
+GVL_SETTINGS.SET_UR_SIM.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM;
+GVL_SETTINGS.SET_UR_SIM.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM;
+GVL_SETTINGS.SET_UR_SIM.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM;
+GVL_SETTINGS.SET_UR_SIM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM;
+GVL_SETTINGS.SET_UR_SIM.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM;
+TOOL_SIM_GIMATIC.bTCPConfirmed := (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_SIM.bTCPConfirmed;
+TOOL_SIM_GIMATIC.bToolFeedbackValid := (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_SIM.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_SIM_GIMATIC.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 1));
+TOOL_SIM_GIMATIC.bActuationPermitted := bPermit_UR_SIM AND (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_SIM.bActuationPermitted AND GVL_RUNTIME.IN_UR_SIM.bGripperIOCommissioned;
+TOOL_SIM_GIMATIC.bGripFeedback := GVL_RUNTIME.IN_UR_SIM.bGripFeedback;
+TOOL_SIM_GIMATIC.bReleaseFeedback := GVL_RUNTIME.IN_UR_SIM.bReleaseFeedback;
+TOOL_SIM_GIMATIC.bActuatorStopped := GVL_RUNTIME.IN_UR_SIM.bActuatorStopped;
+TOOL_SIM_GIMATIC.bNativeConfigured := GVL_RUNTIME.IN_UR_SIM.bGripperIOCommissioned;
+TOOL_SIM_GIMATIC.bToolOutputConfigurationConfirmed := GVL_RUNTIME.IN_UR_SIM.bGripLevelConfirmed;
+TOOL_SIM_TeachTool.bTCPConfirmed := (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_UR_SIM.bTCPConfirmed;
+TOOL_SIM_TeachTool.bToolFeedbackValid := (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_UR_SIM.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_SIM_TeachTool.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 2));
+TOOL_SIM_CAMERA.bTCPConfirmed := (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 3)) AND GVL_RUNTIME.IN_UR_SIM.bTCPConfirmed;
+TOOL_SIM_CAMERA.bToolFeedbackValid := (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 3)) AND GVL_RUNTIME.IN_UR_SIM.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_SIM_CAMERA.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 3));
+IF UR_SIM.GetState() = COMMON.E_ComponentState.READY THEN
+    CASE GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot OF
+        1: UR_SIM.TOOL := TOOL_SIM_GIMATIC;
+        2: UR_SIM.TOOL := TOOL_SIM_TeachTool;
+        3: UR_SIM.TOOL := TOOL_SIM_CAMERA;
+        ELSE UR_SIM.TOOL := 0;
+    END_CASE
+END_IF
+UR_SIM.bPhysicalToolConfirmed := GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_SIM.bTCPConfirmed AND ((UR_SIM.GetState() = COMMON.E_ComponentState.READY) OR (((GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 1) AND (UR_SIM.GetActiveToolId() = 610)) OR ((GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 2) AND (UR_SIM.GetActiveToolId() = 611)) OR ((GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 3) AND (UR_SIM.GetActiveToolId() = 612))));
+bHardware_MECA_SIM := GVL_RUNTIME.bHardwareEnabled AND GVL_RUNTIME.IN_MECA_SIM.bEnabled AND GVL_RUNTIME.bEnableSimulation;
+bPermit_MECA_SIM := bHardware_MECA_SIM AND GVL_RUNTIME.bActivate AND GVL_RUNTIME.bSafetyInputsValid AND GVL_RUNTIME.bDoorClosed AND GVL_RUNTIME.bCellReady AND NOT GVL_RUNTIME.bEStopActive AND NOT bStopLatched AND GVL_RUNTIME.IN_MECA_SIM.bMotionPermitted AND GVL_RUNTIME.IN_MECA_SIM.bRemoteAuthority AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+TRANSPORT_MECA_SIM.bHardwareEnabled := bHardware_MECA_SIM;
+TRANSPORT_MECA_SIM.bRemoteAuthority := GVL_RUNTIME.IN_MECA_SIM.bRemoteAuthority;
+TRANSPORT_MECA_SIM.bResetPermitted := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bResetPermitted;
+TRANSPORT_MECA_SIM.bInProcessDataValid := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInProcessDataValid;
+TRANSPORT_MECA_SIM.nNativeSampleSequence := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nNativeSampleSequence;
+TRANSPORT_MECA_SIM.bInBusy := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInBusy;
+TRANSPORT_MECA_SIM.bInActivated := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInActivated;
+TRANSPORT_MECA_SIM.bInHomed := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInHomed;
+TRANSPORT_MECA_SIM.bInCollision := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInCollision;
+TRANSPORT_MECA_SIM.bInWorkZone := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInWorkZone;
+TRANSPORT_MECA_SIM.bInMonitoringMode := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInMonitoringMode;
+TRANSPORT_MECA_SIM.nInErrorCode := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInErrorCode;
+TRANSPORT_MECA_SIM.nInCheckpointReached := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInCheckpointReached;
+TRANSPORT_MECA_SIM.nInCheckpointDiscarded := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInCheckpointDiscarded;
+TRANSPORT_MECA_SIM.nInMoveId := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInMoveId;
+TRANSPORT_MECA_SIM.nInFifoSpace := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInFifoSpace;
+TRANSPORT_MECA_SIM.bInPaused := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInPaused;
+TRANSPORT_MECA_SIM.bInEob := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInEob;
+TRANSPORT_MECA_SIM.bInEom := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInEom;
+TRANSPORT_MECA_SIM.bInCleared := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInCleared;
+TRANSPORT_MECA_SIM.bInExcessiveTorque := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInExcessiveTorque;
+TRANSPORT_MECA_SIM.bInEStop := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInEStop;
+TRANSPORT_MECA_SIM.bInPStop2 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInPStop2;
+TRANSPORT_MECA_SIM.bInConnectionDropped := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInConnectionDropped;
+TRANSPORT_MECA_SIM.bInResetReady := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInResetReady;
+TRANSPORT_MECA_SIM.bInVMotorOn := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bInVMotorOn;
+TRANSPORT_MECA_SIM.rInJoint1 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInJoint1;
+TRANSPORT_MECA_SIM.rInJoint2 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInJoint2;
+TRANSPORT_MECA_SIM.rInJoint3 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInJoint3;
+TRANSPORT_MECA_SIM.rInJoint4 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInJoint4;
+TRANSPORT_MECA_SIM.rInJoint5 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInJoint5;
+TRANSPORT_MECA_SIM.rInJoint6 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInJoint6;
+TRANSPORT_MECA_SIM.rInTcpX := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInTcpX;
+TRANSPORT_MECA_SIM.rInTcpY := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInTcpY;
+TRANSPORT_MECA_SIM.rInTcpZ := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInTcpZ;
+TRANSPORT_MECA_SIM.rInTcpRx := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInTcpRx;
+TRANSPORT_MECA_SIM.rInTcpRy := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInTcpRy;
+TRANSPORT_MECA_SIM.rInTcpRz := GVL_RUNTIME.NATIVE_IN_MECA_SIM.rInTcpRz;
+TRANSPORT_MECA_SIM.nInDynamicType0 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInDynamicType0;
+TRANSPORT_MECA_SIM.nInDynamicType1 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInDynamicType1;
+TRANSPORT_MECA_SIM.nInDynamicType2 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInDynamicType2;
+TRANSPORT_MECA_SIM.nInDynamicType3 := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nInDynamicType3;
+TRANSPORT_MECA_SIM.bVelocityFeedbackValid := GVL_RUNTIME.NATIVE_IN_MECA_SIM.bVelocityFeedbackValid;
+TRANSPORT_MECA_SIM.nVelocitySampleSequence := GVL_RUNTIME.NATIVE_IN_MECA_SIM.nVelocitySampleSequence;
+TRANSPORT_MECA_SIM.stJointVelocity := GVL_RUNTIME.NATIVE_IN_MECA_SIM.stJointVelocity;
+TRANSPORT_MECA_SIM.bMotionPermitted := bPermit_MECA_SIM;
+TRANSPORT_MECA_SIM.bActivateRequest := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bActivateRequest;
+TRANSPORT_MECA_SIM.bDeactivateRequest := GVL_RUNTIME.IN_MECA_SIM.bDeactivateRequest;
+TRANSPORT_MECA_SIM.bTCPConfigurationPermitted := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed;
+MECA_SIM.SAFETY.bInputsValid := GVL_RUNTIME.bSafetyInputsValid;
+MECA_SIM.SAFETY.bEStopActive := GVL_RUNTIME.bEStopActive;
+MECA_SIM.SAFETY.bSoftwareStopActive := NOT bPermit_MECA_SIM;
+GVL_SETTINGS.SET_MECA_SIM.MOTION.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
+GVL_SETTINGS.SET_MECA_SIM.SAFETY.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
+GVL_SETTINGS.SET_MECA_SIM.PM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
+GVL_SETTINGS.SET_MECA_SIM.JOG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
+GVL_SETTINGS.SET_MECA_SIM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
+GVL_SETTINGS.SET_MECA_SIM.COMM.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM;
+TOOL_MS_EMAG.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed;
+TOOL_MS_EMAG.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_MS_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1));
+TOOL_MS_EMAG.bActuationPermitted := bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bActuationPermitted AND GVL_RUNTIME.IN_MECA_SIM.bGripperIOCommissioned;
+TOOL_MS_EMAG.bGripFeedback := GVL_RUNTIME.IN_MECA_SIM.bGripFeedback;
+TOOL_MS_EMAG.bReleaseFeedback := GVL_RUNTIME.IN_MECA_SIM.bReleaseFeedback;
+TOOL_MS_EMAG.bActuatorStopped := GVL_RUNTIME.IN_MECA_SIM.bActuatorStopped;
+TOOL_MS_EMAG.bOutputMappingEnabled := GVL_RUNTIME.IN_MECA_SIM.bGripperIOCommissioned AND bHardware_MECA_SIM;
+TOOL_MS_EMAG.bInitialOutputValid := GVL_RUNTIME.IN_MECA_SIM.bInitialOutputValid;
+TOOL_MS_EMAG.bInitialOutputLevel := GVL_RUNTIME.IN_MECA_SIM.bInitialOutputLevel;
+TOOL_MS_SENS.bTCPConfirmed := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed;
+TOOL_MS_SENS.bToolFeedbackValid := (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_SIM.bToolFeedbackValid;
+GVL_SETTINGS.SET_TOOL_MS_SENS.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2));
+IF MECA_SIM.GetState() = COMMON.E_ComponentState.READY THEN
+    CASE GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot OF
+        1: MECA_SIM.TOOL := TOOL_MS_EMAG;
+        2: MECA_SIM.TOOL := TOOL_MS_SENS;
+        ELSE MECA_SIM.TOOL := 0;
+    END_CASE
+END_IF
+MECA_SIM.bPhysicalToolConfirmed := GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND ((MECA_SIM.GetState() = COMMON.E_ComponentState.READY) OR (((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1) AND (MECA_SIM.GetActiveToolId() = 710)) OR ((GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2) AND (MECA_SIM.GetActiveToolId() = 711))));
+S_A_Drop.bPartFeedbackValid := GVL_RUNTIME.IN_UR_ALPHA.bPartFeedbackValid; S_A_Drop.bPartHeld := GVL_RUNTIME.IN_UR_ALPHA.bPartHeld;
+S_A_Drop.Param := GVL_SETTINGS.PARAM_S_A_Drop;
+S_A_Drop.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+GVL_SETTINGS.SET_S_A_Drop.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+S_A_P.bHmiPalletVerifiedEmpty := GVL_RUNTIME.bPalletVerifiedEmpty_S_A_P;
+GVL_SETTINGS.SET_S_A_P.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA;
+S_A_Pick.bRequireObjectFeedback := TRUE; S_A_Pick.bObjectEvidenceValid := GVL_RUNTIME.IN_UR_ALPHA.bPartFeedbackValid; S_A_Pick.bObjectConfirmed := GVL_RUNTIME.IN_UR_ALPHA.bPartHeld;
+S_A_Pick.Param := GVL_SETTINGS.PARAM_S_A_Pick;
+S_A_Pick.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+GVL_SETTINGS.SET_S_A_Pick.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+S_A_PP.bPartFeedbackValid := GVL_RUNTIME.IN_UR_ALPHA.bPartFeedbackValid; S_A_PP.bPartHeld := GVL_RUNTIME.IN_UR_ALPHA.bPartHeld;
+S_A_PP.Param := GVL_SETTINGS.PARAM_S_A_PP;
+S_A_PP.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+GVL_SETTINGS.SET_S_A_PP.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+S_A_PB.bConditionFeedbackValid := GVL_RUNTIME.IN_UR_ALPHA.bButtonFeedbackValid; S_A_PB.bPressed := GVL_RUNTIME.IN_UR_ALPHA.bButtonPressed; S_A_PB.bRetractPermitted := GVL_RUNTIME.IN_UR_ALPHA.bRetractPermitted;
+S_A_PB.Param := GVL_SETTINGS.PARAM_S_A_PB;
+S_A_PB.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_ALPHA.bPressGeometryConfirmed;
+GVL_SETTINGS.SET_S_A_PB.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_ALPHA.bPressGeometryConfirmed;
+S_A_Place.bPartFeedbackValid := GVL_RUNTIME.IN_UR_ALPHA.bPartFeedbackValid; S_A_Place.bPartHeld := GVL_RUNTIME.IN_UR_ALPHA.bPartHeld;
+S_A_Place.Param := GVL_SETTINGS.PARAM_S_A_Place;
+S_A_Place.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+GVL_SETTINGS.SET_S_A_Place.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+S_A_GoTo.sPoint := GVL_SETTINGS.POINT_S_A_GoTo; S_A_GoTo.fVelocity := GVL_SETTINGS.VELOCITY_S_A_GoTo; S_A_GoTo.fAcceleration := GVL_SETTINGS.ACCEL_S_A_GoTo;
+S_A_GoTo.bJointMove := TRUE;
+S_A_GoTo.bUseJoints := TRUE;
+S_A_GoTo.bJointTargetValid := GVL_RUNTIME.bJointTargetValid_S_A_GoTo; S_A_GoTo.stJointTarget := GVL_RUNTIME.stJointTarget_S_A_GoTo;
+S_A_GoTo.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed;
+GVL_SETTINGS.SET_S_A_GoTo.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed;
+S_GRIP_GIMATIC.bGrip := GVL_SETTINGS.bGrip_S_GRIP_GIMATIC;
+S_GRIP_GIMATIC.bApplicationPermit := bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+GVL_SETTINGS.SET_S_GRIP_GIMATIC.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110);
+S_C_Drop.bPartFeedbackValid := GVL_RUNTIME.IN_MECA_CHARLIE.bPartFeedbackValid; S_C_Drop.bPartHeld := GVL_RUNTIME.IN_MECA_CHARLIE.bPartHeld;
+S_C_Drop.Param := GVL_SETTINGS.PARAM_S_C_Drop;
+S_C_Drop.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+GVL_SETTINGS.SET_S_C_Drop.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+S_C_FZ.bSearchSensorValid := GVL_RUNTIME.IN_MECA_CHARLIE.bSearchSensorValid; S_C_FZ.bObjectDetected := GVL_RUNTIME.IN_MECA_CHARLIE.bObjectDetected; S_C_FZ.bSearchRetractPermitted := GVL_RUNTIME.IN_MECA_CHARLIE.bSearchRetractPermitted;
+S_C_FZ.Param := GVL_SETTINGS.PARAM_S_C_FZ;
+S_C_FZ.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetActiveToolId() = 211);
+GVL_SETTINGS.SET_S_C_FZ.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetActiveToolId() = 211);
+S_C_Pick.bRequireObjectFeedback := TRUE; S_C_Pick.bObjectEvidenceValid := GVL_RUNTIME.IN_MECA_CHARLIE.bPartFeedbackValid; S_C_Pick.bObjectConfirmed := GVL_RUNTIME.IN_MECA_CHARLIE.bPartHeld;
+S_C_Pick.Param := GVL_SETTINGS.PARAM_S_C_Pick;
+S_C_Pick.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+GVL_SETTINGS.SET_S_C_Pick.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+S_C_PP.bPartFeedbackValid := GVL_RUNTIME.IN_MECA_CHARLIE.bPartFeedbackValid; S_C_PP.bPartHeld := GVL_RUNTIME.IN_MECA_CHARLIE.bPartHeld;
+S_C_PP.Param := GVL_SETTINGS.PARAM_S_C_PP;
+S_C_PP.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+GVL_SETTINGS.SET_S_C_PP.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+S_C_PB.bConditionFeedbackValid := GVL_RUNTIME.IN_MECA_CHARLIE.bButtonFeedbackValid; S_C_PB.bPressed := GVL_RUNTIME.IN_MECA_CHARLIE.bButtonPressed; S_C_PB.bRetractPermitted := GVL_RUNTIME.IN_MECA_CHARLIE.bRetractPermitted;
+S_C_PB.Param := GVL_SETTINGS.PARAM_S_C_PB;
+S_C_PB.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bPressGeometryConfirmed;
+GVL_SETTINGS.SET_S_C_PB.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bPressGeometryConfirmed;
+S_C_US.bSearchSensorValid := GVL_RUNTIME.IN_MECA_CHARLIE.bSearchSensorValid; S_C_US.bObjectDetected := GVL_RUNTIME.IN_MECA_CHARLIE.bObjectDetected; S_C_US.bSearchRetractPermitted := GVL_RUNTIME.IN_MECA_CHARLIE.bSearchRetractPermitted;
+S_C_US.Param := GVL_SETTINGS.PARAM_S_C_US;
+S_C_US.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetActiveToolId() = 211);
+GVL_SETTINGS.SET_S_C_US.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetActiveToolId() = 211);
+S_C_Place.bPartFeedbackValid := GVL_RUNTIME.IN_MECA_CHARLIE.bPartFeedbackValid; S_C_Place.bPartHeld := GVL_RUNTIME.IN_MECA_CHARLIE.bPartHeld;
+S_C_Place.Param := GVL_SETTINGS.PARAM_S_C_Place;
+S_C_Place.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+GVL_SETTINGS.SET_S_C_Place.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+S_C_GoTo.sPoint := GVL_SETTINGS.POINT_S_C_GoTo; S_C_GoTo.fVelocity := GVL_SETTINGS.VELOCITY_S_C_GoTo; S_C_GoTo.fAcceleration := GVL_SETTINGS.ACCEL_S_C_GoTo;
+S_C_GoTo.bJointMove := TRUE;
+S_C_GoTo.bUseJoints := FALSE;
+S_C_GoTo.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed;
+GVL_SETTINGS.SET_S_C_GoTo.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed;
+S_GRIP_EMAG.bGrip := GVL_SETTINGS.bGrip_S_GRIP_EMAG;
+S_GRIP_EMAG.bApplicationPermit := bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+GVL_SETTINGS.SET_S_GRIP_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210);
+S_D_MT.sPoint := GVL_SETTINGS.POINT_S_D_MT; S_D_MT.fVelocity := GVL_SETTINGS.VELOCITY_S_D_MT; S_D_MT.fAcceleration := GVL_SETTINGS.ACCEL_S_D_MT;
+S_D_MT.bJointMove := FALSE;
+S_D_MT.bUseJoints := FALSE;
+S_D_MT.bApplicationPermit := bPermit_AXIS_DELTA AND GVL_RUNTIME.IN_AXIS_DELTA.bSkillPermit AND GVL_RUNTIME.IN_AXIS_DELTA.bParametersConfirmed AND (AXIS_DELTA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+GVL_SETTINGS.SET_S_D_MT.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_DELTA AND GVL_RUNTIME.IN_AXIS_DELTA.bSkillPermit AND GVL_RUNTIME.IN_AXIS_DELTA.bParametersConfirmed AND (AXIS_DELTA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+S_F_MT.sPoint := GVL_SETTINGS.POINT_S_F_MT; S_F_MT.fVelocity := GVL_SETTINGS.VELOCITY_S_F_MT; S_F_MT.fAcceleration := GVL_SETTINGS.ACCEL_S_F_MT;
+S_F_MT.bJointMove := FALSE;
+S_F_MT.bUseJoints := FALSE;
+S_F_MT.bApplicationPermit := bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bSkillPermit AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bParametersConfirmed AND (AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+GVL_SETTINGS.SET_S_F_MT.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bSkillPermit AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bParametersConfirmed AND (AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+S_V_DetectDiscType.Param := GVL_SETTINGS.PARAM_S_V_DetectDiscType;
+S_V_DetectDiscType.nClassificationExecutionId := GVL_RUNTIME.nClassificationExecutionId; S_V_DetectDiscType.bClassificationValid := GVL_RUNTIME.bClassificationValid; S_V_DetectDiscType.eClassifiedColor := GVL_RUNTIME.eClassifiedColor;
+S_V_DetectDiscType.bApplicationPermit := bPermit_CAMERA_VERISENS AND GVL_RUNTIME.IN_CAMERA_VERISENS.bSkillPermit AND GVL_RUNTIME.IN_CAMERA_VERISENS.bParametersConfirmed AND (CAMERA_VERISENS.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+GVL_SETTINGS.SET_S_V_DetectDiscType.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_CAMERA_VERISENS AND GVL_RUNTIME.IN_CAMERA_VERISENS.bSkillPermit AND GVL_RUNTIME.IN_CAMERA_VERISENS.bParametersConfirmed AND (CAMERA_VERISENS.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed;
+S_SIM_Drop.bPartFeedbackValid := GVL_RUNTIME.IN_UR_SIM.bPartFeedbackValid; S_SIM_Drop.bPartHeld := GVL_RUNTIME.IN_UR_SIM.bPartHeld;
+S_SIM_Drop.Param := GVL_SETTINGS.PARAM_S_SIM_Drop;
+S_SIM_Drop.bApplicationPermit := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+GVL_SETTINGS.SET_S_SIM_Drop.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+S_SIM_P.bHmiPalletVerifiedEmpty := GVL_RUNTIME.bPalletVerifiedEmpty_S_SIM_P;
+GVL_SETTINGS.SET_S_SIM_P.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM;
+S_SIM_Pick.bRequireObjectFeedback := TRUE; S_SIM_Pick.bObjectEvidenceValid := GVL_RUNTIME.IN_UR_SIM.bPartFeedbackValid; S_SIM_Pick.bObjectConfirmed := GVL_RUNTIME.IN_UR_SIM.bPartHeld;
+S_SIM_Pick.Param := GVL_SETTINGS.PARAM_S_SIM_Pick;
+S_SIM_Pick.bApplicationPermit := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+GVL_SETTINGS.SET_S_SIM_Pick.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+S_SIM_PP.bPartFeedbackValid := GVL_RUNTIME.IN_UR_SIM.bPartFeedbackValid; S_SIM_PP.bPartHeld := GVL_RUNTIME.IN_UR_SIM.bPartHeld;
+S_SIM_PP.Param := GVL_SETTINGS.PARAM_S_SIM_PP;
+S_SIM_PP.bApplicationPermit := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+GVL_SETTINGS.SET_S_SIM_PP.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+S_SIM_PB.bConditionFeedbackValid := GVL_RUNTIME.IN_UR_SIM.bButtonFeedbackValid; S_SIM_PB.bPressed := GVL_RUNTIME.IN_UR_SIM.bButtonPressed; S_SIM_PB.bRetractPermitted := GVL_RUNTIME.IN_UR_SIM.bRetractPermitted;
+S_SIM_PB.Param := GVL_SETTINGS.PARAM_S_SIM_PB;
+S_SIM_PB.bApplicationPermit := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_SIM.bPressGeometryConfirmed;
+GVL_SETTINGS.SET_S_SIM_PB.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_SIM.bPressGeometryConfirmed;
+S_SIM_Place.bPartFeedbackValid := GVL_RUNTIME.IN_UR_SIM.bPartFeedbackValid; S_SIM_Place.bPartHeld := GVL_RUNTIME.IN_UR_SIM.bPartHeld;
+S_SIM_Place.Param := GVL_SETTINGS.PARAM_S_SIM_Place;
+S_SIM_Place.bApplicationPermit := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+GVL_SETTINGS.SET_S_SIM_Place.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+S_GRIP_SIM_GIMATIC.bGrip := GVL_SETTINGS.bGrip_S_GRIP_SIM_GIMATIC;
+S_GRIP_SIM_GIMATIC.bApplicationPermit := bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+GVL_SETTINGS.SET_S_GRIP_SIM_GIMATIC.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610);
+S_MS_Drop.bPartFeedbackValid := GVL_RUNTIME.IN_MECA_SIM.bPartFeedbackValid; S_MS_Drop.bPartHeld := GVL_RUNTIME.IN_MECA_SIM.bPartHeld;
+S_MS_Drop.Param := GVL_SETTINGS.PARAM_S_MS_Drop;
+S_MS_Drop.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+GVL_SETTINGS.SET_S_MS_Drop.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+S_MS_FZ.bSearchSensorValid := GVL_RUNTIME.IN_MECA_SIM.bSearchSensorValid; S_MS_FZ.bObjectDetected := GVL_RUNTIME.IN_MECA_SIM.bObjectDetected; S_MS_FZ.bSearchRetractPermitted := GVL_RUNTIME.IN_MECA_SIM.bSearchRetractPermitted;
+S_MS_FZ.Param := GVL_SETTINGS.PARAM_S_MS_FZ;
+S_MS_FZ.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (MECA_SIM.GetActiveToolId() = 711);
+GVL_SETTINGS.SET_S_MS_FZ.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (MECA_SIM.GetActiveToolId() = 711);
+S_MS_Pick.bRequireObjectFeedback := TRUE; S_MS_Pick.bObjectEvidenceValid := GVL_RUNTIME.IN_MECA_SIM.bPartFeedbackValid; S_MS_Pick.bObjectConfirmed := GVL_RUNTIME.IN_MECA_SIM.bPartHeld;
+S_MS_Pick.Param := GVL_SETTINGS.PARAM_S_MS_Pick;
+S_MS_Pick.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+GVL_SETTINGS.SET_S_MS_Pick.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+S_MS_PP.bPartFeedbackValid := GVL_RUNTIME.IN_MECA_SIM.bPartFeedbackValid; S_MS_PP.bPartHeld := GVL_RUNTIME.IN_MECA_SIM.bPartHeld;
+S_MS_PP.Param := GVL_SETTINGS.PARAM_S_MS_PP;
+S_MS_PP.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+GVL_SETTINGS.SET_S_MS_PP.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+S_MS_PB.bConditionFeedbackValid := GVL_RUNTIME.IN_MECA_SIM.bButtonFeedbackValid; S_MS_PB.bPressed := GVL_RUNTIME.IN_MECA_SIM.bButtonPressed; S_MS_PB.bRetractPermitted := GVL_RUNTIME.IN_MECA_SIM.bRetractPermitted;
+S_MS_PB.Param := GVL_SETTINGS.PARAM_S_MS_PB;
+S_MS_PB.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bPressGeometryConfirmed;
+GVL_SETTINGS.SET_S_MS_PB.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bPressGeometryConfirmed;
+S_MS_US.bSearchSensorValid := GVL_RUNTIME.IN_MECA_SIM.bSearchSensorValid; S_MS_US.bObjectDetected := GVL_RUNTIME.IN_MECA_SIM.bObjectDetected; S_MS_US.bSearchRetractPermitted := GVL_RUNTIME.IN_MECA_SIM.bSearchRetractPermitted;
+S_MS_US.Param := GVL_SETTINGS.PARAM_S_MS_US;
+S_MS_US.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (MECA_SIM.GetActiveToolId() = 711);
+GVL_SETTINGS.SET_S_MS_US.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (MECA_SIM.GetActiveToolId() = 711);
+S_MS_Place.bPartFeedbackValid := GVL_RUNTIME.IN_MECA_SIM.bPartFeedbackValid; S_MS_Place.bPartHeld := GVL_RUNTIME.IN_MECA_SIM.bPartHeld;
+S_MS_Place.Param := GVL_SETTINGS.PARAM_S_MS_Place;
+S_MS_Place.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+GVL_SETTINGS.SET_S_MS_Place.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+S_GRIP_MS_EMAG.bGrip := GVL_SETTINGS.bGrip_S_GRIP_MS_EMAG;
+S_GRIP_MS_EMAG.bApplicationPermit := bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
+GVL_SETTINGS.SET_S_GRIP_MS_EMAG.bHmiControlEnabled := GVL_RUNTIME.bHmiControlPermitted AND bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710);
 ]]></ST></Implementation>
     </Method>
-    <Method Name="ServiceLifecycle" Id="{3071c1bb-e6f8-a46c-912b-3083f82854fc}">
+    <Method Name="CycleDevices" Id="{71b6ac9b-e529-5c11-b7e1-22663f09e040}">
+      <Declaration><![CDATA[METHOD PRIVATE CycleDevices
+]]></Declaration>
+      <Implementation><ST><![CDATA[stCycle.nHostId := 100; UR_ALPHA.ServiceCycle(stCycle);
+stCycle.nHostId := 110; TOOL_GIMATIC.ServiceCycle(stCycle);
+rtStop_TOOL_GIMATIC(CLK := TOOL_GIMATIC.bRobotStopRequired); IF rtStop_TOOL_GIMATIC.Q THEN RecordReceipt(UR_ALPHA.StopMotion(NewLifecycleRequest()), 'TOOL_GIMATIC requested stop'); END_IF
+stCycle.nHostId := 111; TOOL_TeachTool.ServiceCycle(stCycle);
+stCycle.nHostId := 112; TOOL_CAMERA.ServiceCycle(stCycle);
+TRANSPORT_MECA_CHARLIE(stRequest := COMM_MECA_CHARLIE.stNativeOut);
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutDeactivate := TRANSPORT_MECA_CHARLIE.bOutDeactivate;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutActivate := TRANSPORT_MECA_CHARLIE.bOutActivate;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutHome := TRANSPORT_MECA_CHARLIE.bOutHome;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutResetError := TRANSPORT_MECA_CHARLIE.bOutResetError;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutReservedControlBit := TRANSPORT_MECA_CHARLIE.bOutReservedControlBit;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutRecoveryMode := TRANSPORT_MECA_CHARLIE.bOutRecoveryMode;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutDisableEtherCAT := TRANSPORT_MECA_CHARLIE.bOutDisableEtherCAT;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.nOutMoveId := TRANSPORT_MECA_CHARLIE.nOutMoveId;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutSetPoint := TRANSPORT_MECA_CHARLIE.bOutSetPoint;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutPause := TRANSPORT_MECA_CHARLIE.bOutPause;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutClearMove := TRANSPORT_MECA_CHARLIE.bOutClearMove;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutResume := TRANSPORT_MECA_CHARLIE.bOutResume;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutUseVariables := TRANSPORT_MECA_CHARLIE.bOutUseVariables;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.nOutMotionCommand := TRANSPORT_MECA_CHARLIE.nOutMotionCommand;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.rOutArgument1 := TRANSPORT_MECA_CHARLIE.rOutArgument1;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.rOutArgument2 := TRANSPORT_MECA_CHARLIE.rOutArgument2;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.rOutArgument3 := TRANSPORT_MECA_CHARLIE.rOutArgument3;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.rOutArgument4 := TRANSPORT_MECA_CHARLIE.rOutArgument4;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.rOutArgument5 := TRANSPORT_MECA_CHARLIE.rOutArgument5;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.rOutArgument6 := TRANSPORT_MECA_CHARLIE.rOutArgument6;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.nOutHostTime := TRANSPORT_MECA_CHARLIE.nOutHostTime;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutBrakesControlAllowed := TRANSPORT_MECA_CHARLIE.bOutBrakesControlAllowed;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.bOutBrakesEngaged := TRANSPORT_MECA_CHARLIE.bOutBrakesEngaged;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.nOutDynamicType0 := TRANSPORT_MECA_CHARLIE.nOutDynamicType0;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.nOutDynamicType1 := TRANSPORT_MECA_CHARLIE.nOutDynamicType1;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.nOutDynamicType2 := TRANSPORT_MECA_CHARLIE.nOutDynamicType2;
+GVL_RUNTIME.NATIVE_OUT_MECA_CHARLIE.nOutDynamicType3 := TRANSPORT_MECA_CHARLIE.nOutDynamicType3;
+COMM_MECA_CHARLIE.stNativeIn := TRANSPORT_MECA_CHARLIE.stFeedback;
+stCycle.nHostId := 201; COMM_MECA_CHARLIE.ServiceCycle(stCycle);
+stCycle.nHostId := 200; MECA_CHARLIE.ServiceCycle(stCycle);
+stCycle.nHostId := 210; TOOL_EMAG.ServiceCycle(stCycle);
+GVL_RUNTIME.bOutputValid_TOOL_EMAG := TOOL_EMAG.bPhysicalOutputValid; GVL_RUNTIME.bOutput_TOOL_EMAG := TOOL_EMAG.bPhysicalOutput;
+stCycle.nHostId := 211; TOOL_SENS.ServiceCycle(stCycle);
+TRANSPORT_AXIS_DELTA(stRequest := COMM_AXIS_DELTA.stNativeOut, Axis := GVL_RUNTIME.NATIVE_AXIS_DELTA);
+COMM_AXIS_DELTA.stNativeIn := TRANSPORT_AXIS_DELTA.stFeedback;
+stCycle.nHostId := 301; COMM_AXIS_DELTA.ServiceCycle(stCycle);
+stCycle.nHostId := 300; AXIS_DELTA.ServiceCycle(stCycle);
+TRANSPORT_AXIS_FOXTROTT(stRequest := COMM_AXIS_FOXTROTT.stNativeOut, Init := GVL_RUNTIME.NATIVE_AXIS_FOXTROTT);
+COMM_AXIS_FOXTROTT.stNativeIn := TRANSPORT_AXIS_FOXTROTT.stFeedback;
+stCycle.nHostId := 401; COMM_AXIS_FOXTROTT.ServiceCycle(stCycle);
+stCycle.nHostId := 400; AXIS_FOXTROTT.ServiceCycle(stCycle);
+TRANSPORT_CAMERA_VERISENS(stRequest := COMM_CAMERA_VERISENS.stNativeOut);
+CAMERA_VERISENS.stNativeResponse := TRANSPORT_CAMERA_VERISENS.stFeedback.stCamera;
+COMM_CAMERA_VERISENS.stNativeIn := TRANSPORT_CAMERA_VERISENS.stFeedback;
+stCycle.nHostId := 501; COMM_CAMERA_VERISENS.ServiceCycle(stCycle);
+stCycle.nHostId := 500; CAMERA_VERISENS.ServiceCycle(stCycle);
+stCycle.nHostId := 600; UR_SIM.ServiceCycle(stCycle);
+stCycle.nHostId := 610; TOOL_SIM_GIMATIC.ServiceCycle(stCycle);
+rtStop_TOOL_SIM_GIMATIC(CLK := TOOL_SIM_GIMATIC.bRobotStopRequired); IF rtStop_TOOL_SIM_GIMATIC.Q THEN RecordReceipt(UR_SIM.StopMotion(NewLifecycleRequest()), 'TOOL_SIM_GIMATIC requested stop'); END_IF
+stCycle.nHostId := 611; TOOL_SIM_TeachTool.ServiceCycle(stCycle);
+stCycle.nHostId := 612; TOOL_SIM_CAMERA.ServiceCycle(stCycle);
+TRANSPORT_MECA_SIM(stRequest := COMM_MECA_SIM.stNativeOut);
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutDeactivate := TRANSPORT_MECA_SIM.bOutDeactivate;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutActivate := TRANSPORT_MECA_SIM.bOutActivate;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutHome := TRANSPORT_MECA_SIM.bOutHome;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutResetError := TRANSPORT_MECA_SIM.bOutResetError;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutReservedControlBit := TRANSPORT_MECA_SIM.bOutReservedControlBit;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutRecoveryMode := TRANSPORT_MECA_SIM.bOutRecoveryMode;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutDisableEtherCAT := TRANSPORT_MECA_SIM.bOutDisableEtherCAT;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.nOutMoveId := TRANSPORT_MECA_SIM.nOutMoveId;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutSetPoint := TRANSPORT_MECA_SIM.bOutSetPoint;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutPause := TRANSPORT_MECA_SIM.bOutPause;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutClearMove := TRANSPORT_MECA_SIM.bOutClearMove;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutResume := TRANSPORT_MECA_SIM.bOutResume;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutUseVariables := TRANSPORT_MECA_SIM.bOutUseVariables;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.nOutMotionCommand := TRANSPORT_MECA_SIM.nOutMotionCommand;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.rOutArgument1 := TRANSPORT_MECA_SIM.rOutArgument1;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.rOutArgument2 := TRANSPORT_MECA_SIM.rOutArgument2;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.rOutArgument3 := TRANSPORT_MECA_SIM.rOutArgument3;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.rOutArgument4 := TRANSPORT_MECA_SIM.rOutArgument4;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.rOutArgument5 := TRANSPORT_MECA_SIM.rOutArgument5;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.rOutArgument6 := TRANSPORT_MECA_SIM.rOutArgument6;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.nOutHostTime := TRANSPORT_MECA_SIM.nOutHostTime;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutBrakesControlAllowed := TRANSPORT_MECA_SIM.bOutBrakesControlAllowed;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.bOutBrakesEngaged := TRANSPORT_MECA_SIM.bOutBrakesEngaged;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.nOutDynamicType0 := TRANSPORT_MECA_SIM.nOutDynamicType0;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.nOutDynamicType1 := TRANSPORT_MECA_SIM.nOutDynamicType1;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.nOutDynamicType2 := TRANSPORT_MECA_SIM.nOutDynamicType2;
+GVL_RUNTIME.NATIVE_OUT_MECA_SIM.nOutDynamicType3 := TRANSPORT_MECA_SIM.nOutDynamicType3;
+COMM_MECA_SIM.stNativeIn := TRANSPORT_MECA_SIM.stFeedback;
+stCycle.nHostId := 701; COMM_MECA_SIM.ServiceCycle(stCycle);
+stCycle.nHostId := 700; MECA_SIM.ServiceCycle(stCycle);
+stCycle.nHostId := 710; TOOL_MS_EMAG.ServiceCycle(stCycle);
+GVL_RUNTIME.bOutputValid_TOOL_MS_EMAG := TOOL_MS_EMAG.bPhysicalOutputValid; GVL_RUNTIME.bOutput_TOOL_MS_EMAG := TOOL_MS_EMAG.bPhysicalOutput;
+stCycle.nHostId := 711; TOOL_MS_SENS.ServiceCycle(stCycle);
+]]></ST></Implementation>
+    </Method>
+    <Method Name="ServiceLifecycle" Id="{abae9cf2-0345-5c86-ab32-f3251a7d2b13}">
       <Declaration><![CDATA[METHOD PRIVATE ServiceLifecycle
-VAR
-    req : COMMON.ST_Request;
-    receipt : COMMON.ST_RequestReceipt;
-END_VAR
 ]]></Declaration>
-      <Implementation><ST><![CDATA[IF GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
-
-// Communication and features must run before the robot can become READY.
-IF GVL_RUNTIME.bHardwareEnabled AND NOT bConnectIssued
-    AND (UR_ALPHA.UR_COMM.GetState() = COMMON.E_ComponentState.READY) THEN
-    bConnectIssued := TRUE;
-    req := NewLifecycleRequest();
-    receipt := UR_ALPHA.UR_COMM.Connect(req);
-    RecordLifecycleReceipt(receipt, 'UR Connect rejected');
+      <Implementation><ST><![CDATA[IF GVL_RUNTIME.bLifecycleRequestFailed THEN RETURN; END_IF
+IF bHardware_UR_ALPHA AND NOT bConnected_UR_ALPHA AND (UR_ALPHA.UR_COMM.GetState() = COMMON.E_ComponentState.READY) THEN
+    bConnected_UR_ALPHA := TRUE; RecordReceipt(UR_ALPHA.UR_COMM.Connect(NewLifecycleRequest()), 'UR_ALPHA Connect');
 END_IF
-
-IF NOT bMachinePermit OR GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
-IF NOT bCommStartIssued
-    AND (UR_ALPHA.UR_COMM.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.UR_COMM.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
-    bCommStartIssued := TRUE;
-    req := NewLifecycleRequest();
-    receipt := UR_ALPHA.UR_COMM.Start(req);
-    RecordLifecycleReceipt(receipt, 'UR communication Start rejected');
+IF bHardware_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bRemoteAuthority AND NOT bStarted_UR_ALPHA_UR_COMM AND (UR_ALPHA.UR_COMM.GetState() = COMMON.E_ComponentState.READY) AND (UR_ALPHA.UR_COMM.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bStarted_UR_ALPHA_UR_COMM := TRUE; RecordReceipt(UR_ALPHA.UR_COMM.Start(NewLifecycleRequest()), 'UR_ALPHA communication Start');
 END_IF
-
-IF NOT bFeaturesIssued
-    AND (UR_ALPHA.MOTION.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.SAFETY.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.PM.GetState() = COMMON.E_ComponentState.READY)
-    AND (UR_ALPHA.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
-    bFeaturesIssued := TRUE;
-    req := NewLifecycleRequest();
-    IF NOT UR_ALPHA.StartFeatures(req) THEN
-        GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed := TRUE;
-        GVL_RUNTIME.HMI_RUNTIME_S.sLifecycleError := 'UR feature Start rejected';
-        MESSENGER.SetFault(GVL_SETTINGS.nApplicationId, 9102, 'UR feature Start rejected');
+IF bPermit_UR_ALPHA AND NOT bFeatures_UR_ALPHA AND (UR_ALPHA.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (UR_ALPHA.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (UR_ALPHA.PM.GetState() = COMMON.E_ComponentState.READY) AND (UR_ALPHA.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+    bFeatures_UR_ALPHA := TRUE; IF NOT UR_ALPHA.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'UR_ALPHA feature Start rejected'; END_IF
+END_IF
+IF bPermit_UR_ALPHA AND (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_GIMATIC THEN
+    bStarted_TOOL_GIMATIC := TRUE; RecordReceipt(TOOL_GIMATIC.Start(NewLifecycleRequest()), 'TOOL_GIMATIC Start');
+END_IF
+IF bPermit_UR_ALPHA AND (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed AND (TOOL_TeachTool.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_TeachTool THEN
+    bStarted_TOOL_TeachTool := TRUE; RecordReceipt(TOOL_TeachTool.Start(NewLifecycleRequest()), 'TOOL_TeachTool Start');
+END_IF
+IF bPermit_UR_ALPHA AND (GVL_RUNTIME.IN_UR_ALPHA.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_ALPHA.nMountedToolSlot = 3)) AND GVL_RUNTIME.IN_UR_ALPHA.bTCPConfirmed AND (TOOL_CAMERA.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_CAMERA THEN
+    bStarted_TOOL_CAMERA := TRUE; RecordReceipt(TOOL_CAMERA.Start(NewLifecycleRequest()), 'TOOL_CAMERA Start');
+END_IF
+IF bPermit_UR_ALPHA AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.READY) AND UR_ALPHA.bPhysicalToolConfirmed AND NOT UR_ALPHA.TCPIsSynchronized() THEN
+    UR_ALPHA.SelectTool();
+END_IF
+IF bPermit_UR_ALPHA AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_UR_ALPHA THEN
+    bStarted_UR_ALPHA := TRUE; RecordReceipt(UR_ALPHA.Start(NewLifecycleRequest()), 'UR_ALPHA Start');
+END_IF
+IF bHardware_MECA_CHARLIE AND NOT bConnected_MECA_CHARLIE AND (COMM_MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) THEN
+    bConnected_MECA_CHARLIE := TRUE; RecordReceipt(COMM_MECA_CHARLIE.Connect(NewLifecycleRequest()), 'MECA_CHARLIE Connect');
+END_IF
+IF bHardware_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bRemoteAuthority AND NOT bStarted_COMM_MECA_CHARLIE AND (COMM_MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND (COMM_MECA_CHARLIE.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bStarted_COMM_MECA_CHARLIE := TRUE; RecordReceipt(COMM_MECA_CHARLIE.Start(NewLifecycleRequest()), 'MECA_CHARLIE communication Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND NOT bFeatures_MECA_CHARLIE AND (MECA_CHARLIE.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.PM.GetState() = COMMON.E_ComponentState.READY) AND (MECA_CHARLIE.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+    bFeatures_MECA_CHARLIE := TRUE; IF NOT MECA_CHARLIE.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'MECA_CHARLIE feature Start rejected'; END_IF
+END_IF
+IF bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_EMAG THEN
+    bStarted_TOOL_EMAG := TRUE; RecordReceipt(TOOL_EMAG.Start(NewLifecycleRequest()), 'TOOL_EMAG Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND (GVL_RUNTIME.IN_MECA_CHARLIE.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_CHARLIE.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_CHARLIE.bTCPConfirmed AND (TOOL_SENS.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_SENS THEN
+    bStarted_TOOL_SENS := TRUE; RecordReceipt(TOOL_SENS.Start(NewLifecycleRequest()), 'TOOL_SENS Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND MECA_CHARLIE.bPhysicalToolConfirmed AND NOT MECA_CHARLIE.TCPIsSynchronized() THEN
+    MECA_CHARLIE.SelectTool();
+END_IF
+IF bPermit_MECA_CHARLIE AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_MECA_CHARLIE THEN
+    bStarted_MECA_CHARLIE := TRUE; RecordReceipt(MECA_CHARLIE.Start(NewLifecycleRequest()), 'MECA_CHARLIE Start');
+END_IF
+IF bHardware_AXIS_DELTA AND NOT bConnected_AXIS_DELTA AND (COMM_AXIS_DELTA.GetState() = COMMON.E_ComponentState.READY) THEN
+    bConnected_AXIS_DELTA := TRUE; RecordReceipt(COMM_AXIS_DELTA.Connect(NewLifecycleRequest()), 'AXIS_DELTA Connect');
+END_IF
+IF bHardware_AXIS_DELTA AND GVL_RUNTIME.IN_AXIS_DELTA.bRemoteAuthority AND NOT bStarted_COMM_AXIS_DELTA AND (COMM_AXIS_DELTA.GetState() = COMMON.E_ComponentState.READY) AND (COMM_AXIS_DELTA.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bStarted_COMM_AXIS_DELTA := TRUE; RecordReceipt(COMM_AXIS_DELTA.Start(NewLifecycleRequest()), 'AXIS_DELTA communication Start');
+END_IF
+IF bPermit_AXIS_DELTA AND NOT bFeatures_AXIS_DELTA AND (AXIS_DELTA.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_DELTA.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_DELTA.PM.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_DELTA.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+    bFeatures_AXIS_DELTA := TRUE; IF NOT AXIS_DELTA.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'AXIS_DELTA feature Start rejected'; END_IF
+END_IF
+IF bPermit_AXIS_DELTA AND GVL_RUNTIME.IN_AXIS_DELTA.bHomedFeedback AND (AXIS_DELTA.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_AXIS_DELTA THEN
+    bStarted_AXIS_DELTA := TRUE; RecordReceipt(AXIS_DELTA.Start(NewLifecycleRequest()), 'AXIS_DELTA Start');
+END_IF
+IF bHardware_AXIS_FOXTROTT AND NOT bConnected_AXIS_FOXTROTT AND (COMM_AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.READY) THEN
+    bConnected_AXIS_FOXTROTT := TRUE; RecordReceipt(COMM_AXIS_FOXTROTT.Connect(NewLifecycleRequest()), 'AXIS_FOXTROTT Connect');
+END_IF
+IF bHardware_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bRemoteAuthority AND NOT bStarted_COMM_AXIS_FOXTROTT AND (COMM_AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.READY) AND (COMM_AXIS_FOXTROTT.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bStarted_COMM_AXIS_FOXTROTT := TRUE; RecordReceipt(COMM_AXIS_FOXTROTT.Start(NewLifecycleRequest()), 'AXIS_FOXTROTT communication Start');
+END_IF
+IF bPermit_AXIS_FOXTROTT AND NOT bFeatures_AXIS_FOXTROTT AND (AXIS_FOXTROTT.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.PM.GetState() = COMMON.E_ComponentState.READY) AND (AXIS_FOXTROTT.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+    bFeatures_AXIS_FOXTROTT := TRUE; IF NOT AXIS_FOXTROTT.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'AXIS_FOXTROTT feature Start rejected'; END_IF
+END_IF
+IF bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bHomedFeedback AND (AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_AXIS_FOXTROTT THEN
+    bStarted_AXIS_FOXTROTT := TRUE; RecordReceipt(AXIS_FOXTROTT.Start(NewLifecycleRequest()), 'AXIS_FOXTROTT Start');
+END_IF
+IF bHardware_CAMERA_VERISENS AND NOT bConnected_CAMERA_VERISENS AND (COMM_CAMERA_VERISENS.GetState() = COMMON.E_ComponentState.READY) THEN
+    bConnected_CAMERA_VERISENS := TRUE; RecordReceipt(COMM_CAMERA_VERISENS.Connect(NewLifecycleRequest()), 'CAMERA_VERISENS Connect');
+END_IF
+IF bHardware_CAMERA_VERISENS AND GVL_RUNTIME.IN_CAMERA_VERISENS.bRemoteAuthority AND NOT bStarted_COMM_CAMERA_VERISENS AND (COMM_CAMERA_VERISENS.GetState() = COMMON.E_ComponentState.READY) AND (COMM_CAMERA_VERISENS.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bStarted_COMM_CAMERA_VERISENS := TRUE; RecordReceipt(COMM_CAMERA_VERISENS.Start(NewLifecycleRequest()), 'CAMERA_VERISENS communication Start');
+END_IF
+IF bPermit_CAMERA_VERISENS AND (CAMERA_VERISENS.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_CAMERA_VERISENS THEN
+    bStarted_CAMERA_VERISENS := TRUE; RecordReceipt(CAMERA_VERISENS.Start(NewLifecycleRequest()), 'CAMERA_VERISENS Start');
+END_IF
+IF bHardware_UR_SIM AND NOT bConnected_UR_SIM AND (UR_SIM.UR_COMM.GetState() = COMMON.E_ComponentState.READY) THEN
+    bConnected_UR_SIM := TRUE; RecordReceipt(UR_SIM.UR_COMM.Connect(NewLifecycleRequest()), 'UR_SIM Connect');
+END_IF
+IF bHardware_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bRemoteAuthority AND NOT bStarted_UR_SIM_UR_COMM AND (UR_SIM.UR_COMM.GetState() = COMMON.E_ComponentState.READY) AND (UR_SIM.UR_COMM.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bStarted_UR_SIM_UR_COMM := TRUE; RecordReceipt(UR_SIM.UR_COMM.Start(NewLifecycleRequest()), 'UR_SIM communication Start');
+END_IF
+IF bPermit_UR_SIM AND NOT bFeatures_UR_SIM AND (UR_SIM.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (UR_SIM.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (UR_SIM.PM.GetState() = COMMON.E_ComponentState.READY) AND (UR_SIM.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+    bFeatures_UR_SIM := TRUE; IF NOT UR_SIM.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'UR_SIM feature Start rejected'; END_IF
+END_IF
+IF bPermit_UR_SIM AND (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_UR_SIM.bTCPConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_SIM_GIMATIC THEN
+    bStarted_TOOL_SIM_GIMATIC := TRUE; RecordReceipt(TOOL_SIM_GIMATIC.Start(NewLifecycleRequest()), 'TOOL_SIM_GIMATIC Start');
+END_IF
+IF bPermit_UR_SIM AND (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_UR_SIM.bTCPConfirmed AND (TOOL_SIM_TeachTool.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_SIM_TeachTool THEN
+    bStarted_TOOL_SIM_TeachTool := TRUE; RecordReceipt(TOOL_SIM_TeachTool.Start(NewLifecycleRequest()), 'TOOL_SIM_TeachTool Start');
+END_IF
+IF bPermit_UR_SIM AND (GVL_RUNTIME.IN_UR_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_UR_SIM.nMountedToolSlot = 3)) AND GVL_RUNTIME.IN_UR_SIM.bTCPConfirmed AND (TOOL_SIM_CAMERA.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_SIM_CAMERA THEN
+    bStarted_TOOL_SIM_CAMERA := TRUE; RecordReceipt(TOOL_SIM_CAMERA.Start(NewLifecycleRequest()), 'TOOL_SIM_CAMERA Start');
+END_IF
+IF bPermit_UR_SIM AND (UR_SIM.GetState() = COMMON.E_ComponentState.READY) AND UR_SIM.bPhysicalToolConfirmed AND NOT UR_SIM.TCPIsSynchronized() THEN
+    UR_SIM.SelectTool();
+END_IF
+IF bPermit_UR_SIM AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_UR_SIM THEN
+    bStarted_UR_SIM := TRUE; RecordReceipt(UR_SIM.Start(NewLifecycleRequest()), 'UR_SIM Start');
+END_IF
+IF bHardware_MECA_SIM AND NOT bConnected_MECA_SIM AND (COMM_MECA_SIM.GetState() = COMMON.E_ComponentState.READY) THEN
+    bConnected_MECA_SIM := TRUE; RecordReceipt(COMM_MECA_SIM.Connect(NewLifecycleRequest()), 'MECA_SIM Connect');
+END_IF
+IF bHardware_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bRemoteAuthority AND NOT bStarted_COMM_MECA_SIM AND (COMM_MECA_SIM.GetState() = COMMON.E_ComponentState.READY) AND (COMM_MECA_SIM.GetConnectionState() = COMMON.E_CommState.eConnected) THEN
+    bStarted_COMM_MECA_SIM := TRUE; RecordReceipt(COMM_MECA_SIM.Start(NewLifecycleRequest()), 'MECA_SIM communication Start');
+END_IF
+IF bPermit_MECA_SIM AND NOT bFeatures_MECA_SIM AND (MECA_SIM.MOTION.GetState() = COMMON.E_ComponentState.READY) AND (MECA_SIM.SAFETY.GetState() = COMMON.E_ComponentState.READY) AND (MECA_SIM.PM.GetState() = COMMON.E_ComponentState.READY) AND (MECA_SIM.JOG.GetState() = COMMON.E_ComponentState.READY) THEN
+    bFeatures_MECA_SIM := TRUE; IF NOT MECA_SIM.StartFeatures(NewLifecycleRequest()) THEN GVL_RUNTIME.bLifecycleRequestFailed := TRUE; GVL_RUNTIME.sLifecycleError := 'MECA_SIM feature Start rejected'; END_IF
+END_IF
+IF bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 1)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_MS_EMAG THEN
+    bStarted_TOOL_MS_EMAG := TRUE; RecordReceipt(TOOL_MS_EMAG.Start(NewLifecycleRequest()), 'TOOL_MS_EMAG Start');
+END_IF
+IF bPermit_MECA_SIM AND (GVL_RUNTIME.IN_MECA_SIM.bPhysicalToolConfirmed AND (GVL_RUNTIME.IN_MECA_SIM.nMountedToolSlot = 2)) AND GVL_RUNTIME.IN_MECA_SIM.bTCPConfirmed AND (TOOL_MS_SENS.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_TOOL_MS_SENS THEN
+    bStarted_TOOL_MS_SENS := TRUE; RecordReceipt(TOOL_MS_SENS.Start(NewLifecycleRequest()), 'TOOL_MS_SENS Start');
+END_IF
+IF bPermit_MECA_SIM AND (MECA_SIM.GetState() = COMMON.E_ComponentState.READY) AND MECA_SIM.bPhysicalToolConfirmed AND NOT MECA_SIM.TCPIsSynchronized() THEN
+    MECA_SIM.SelectTool();
+END_IF
+IF bPermit_MECA_SIM AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_MECA_SIM THEN
+    bStarted_MECA_SIM := TRUE; RecordReceipt(MECA_SIM.Start(NewLifecycleRequest()), 'MECA_SIM Start');
+END_IF
+IF bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110) AND (S_A_Drop.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_A_Drop THEN
+    bStarted_S_A_Drop := TRUE; RecordReceipt(S_A_Drop.Start(NewLifecycleRequest()), 'S_A_Drop Start');
+END_IF
+IF NOT bPalletConfigured_S_A_P AND (S_A_P.GetState() <> COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.PM.GetState() = COMMON.E_ComponentState.EXECUTING) THEN
+    palletDraft_S_A_P := GVL_SETTINGS.PARAM_S_A_P;
+    IF UR_ALPHA.LoadSkillPoint('PAL1', stTarget => palletDraft_S_A_P.stStart) = COMMON.E_Result.SUCCESS THEN
+        GVL_SETTINGS.SET_S_A_P.Param := palletDraft_S_A_P;
+        bPalletConfigured_S_A_P := S_A_P.ConfigurePallet(palletDraft_S_A_P);
     END_IF
 END_IF
-
-IF GVL_RUNTIME.HMI_RUNTIME_S.bLifecycleRequestFailed THEN RETURN; END_IF
-IF bToolPermit AND NOT bGripperStartIssued AND (GRIPPER.GetState() = COMMON.E_ComponentState.READY) THEN
-    bGripperStartIssued := TRUE;
-    receipt := GRIPPER.Start(NewLifecycleRequest());
-    RecordLifecycleReceipt(receipt, 'Gripper Start rejected');
+IF bPermit_UR_ALPHA AND bPalletConfigured_S_A_P AND (S_A_P.GetState() <> COMMON.E_ComponentState.EXECUTING) AND NOT bStarted_S_A_P THEN
+    bStarted_S_A_P := TRUE; RecordReceipt(S_A_P.Start(NewLifecycleRequest()), 'S_A_P Start');
 END_IF
-
-// Use only independently confirmed mounted tool and TCP. Never synthesize feedback.
-IF bToolPermit AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.READY)
-    AND GRIPPER.TCPReady() AND NOT UR_ALPHA.TCPIsSynchronized() THEN
-    IF UR_ALPHA.SelectTool() THEN
-        GVL_RUNTIME.HMI_RUNTIME_S.bToolSelected := TRUE;
+IF bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110) AND (S_A_Pick.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_A_Pick THEN
+    bStarted_S_A_Pick := TRUE; RecordReceipt(S_A_Pick.Start(NewLifecycleRequest()), 'S_A_Pick Start');
+END_IF
+IF bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110) AND (S_A_PP.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_A_PP THEN
+    bStarted_S_A_PP := TRUE; RecordReceipt(S_A_PP.Start(NewLifecycleRequest()), 'S_A_PP Start');
+END_IF
+IF bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_ALPHA.bPressGeometryConfirmed AND (S_A_PB.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_A_PB THEN
+    bStarted_S_A_PB := TRUE; RecordReceipt(S_A_PB.Start(NewLifecycleRequest()), 'S_A_PB Start');
+END_IF
+IF bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110) AND (S_A_Place.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_A_Place THEN
+    bStarted_S_A_Place := TRUE; RecordReceipt(S_A_Place.Start(NewLifecycleRequest()), 'S_A_Place Start');
+END_IF
+IF bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (S_A_GoTo.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_A_GoTo THEN
+    bStarted_S_A_GoTo := TRUE; RecordReceipt(S_A_GoTo.Start(NewLifecycleRequest()), 'S_A_GoTo Start');
+END_IF
+IF bPermit_UR_ALPHA AND GVL_RUNTIME.IN_UR_ALPHA.bSkillPermit AND GVL_RUNTIME.IN_UR_ALPHA.bParametersConfirmed AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_ALPHA.TCPIsSynchronized() AND UR_ALPHA.bPhysicalToolConfirmed AND (TOOL_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_ALPHA.GetActiveToolId() = 110) AND (S_GRIP_GIMATIC.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_GRIP_GIMATIC THEN
+    bStarted_S_GRIP_GIMATIC := TRUE; RecordReceipt(S_GRIP_GIMATIC.Start(NewLifecycleRequest()), 'S_GRIP_GIMATIC Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210) AND (S_C_Drop.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_Drop THEN
+    bStarted_S_C_Drop := TRUE; RecordReceipt(S_C_Drop.Start(NewLifecycleRequest()), 'S_C_Drop Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetActiveToolId() = 211) AND (S_C_FZ.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_FZ THEN
+    bStarted_S_C_FZ := TRUE; RecordReceipt(S_C_FZ.Start(NewLifecycleRequest()), 'S_C_FZ Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210) AND (S_C_Pick.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_Pick THEN
+    bStarted_S_C_Pick := TRUE; RecordReceipt(S_C_Pick.Start(NewLifecycleRequest()), 'S_C_Pick Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210) AND (S_C_PP.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_PP THEN
+    bStarted_S_C_PP := TRUE; RecordReceipt(S_C_PP.Start(NewLifecycleRequest()), 'S_C_PP Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_CHARLIE.bPressGeometryConfirmed AND (S_C_PB.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_PB THEN
+    bStarted_S_C_PB := TRUE; RecordReceipt(S_C_PB.Start(NewLifecycleRequest()), 'S_C_PB Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (MECA_CHARLIE.GetActiveToolId() = 211) AND (S_C_US.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_US THEN
+    bStarted_S_C_US := TRUE; RecordReceipt(S_C_US.Start(NewLifecycleRequest()), 'S_C_US Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210) AND (S_C_Place.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_Place THEN
+    bStarted_S_C_Place := TRUE; RecordReceipt(S_C_Place.Start(NewLifecycleRequest()), 'S_C_Place Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (S_C_GoTo.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_C_GoTo THEN
+    bStarted_S_C_GoTo := TRUE; RecordReceipt(S_C_GoTo.Start(NewLifecycleRequest()), 'S_C_GoTo Start');
+END_IF
+IF bPermit_MECA_CHARLIE AND GVL_RUNTIME.IN_MECA_CHARLIE.bSkillPermit AND GVL_RUNTIME.IN_MECA_CHARLIE.bParametersConfirmed AND (MECA_CHARLIE.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_CHARLIE.TCPIsSynchronized() AND MECA_CHARLIE.bPhysicalToolConfirmed AND (TOOL_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_CHARLIE.GetActiveToolId() = 210) AND (S_GRIP_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_GRIP_EMAG THEN
+    bStarted_S_GRIP_EMAG := TRUE; RecordReceipt(S_GRIP_EMAG.Start(NewLifecycleRequest()), 'S_GRIP_EMAG Start');
+END_IF
+IF bPermit_AXIS_DELTA AND GVL_RUNTIME.IN_AXIS_DELTA.bSkillPermit AND GVL_RUNTIME.IN_AXIS_DELTA.bParametersConfirmed AND (AXIS_DELTA.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND (S_D_MT.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_D_MT THEN
+    bStarted_S_D_MT := TRUE; RecordReceipt(S_D_MT.Start(NewLifecycleRequest()), 'S_D_MT Start');
+END_IF
+IF bPermit_AXIS_FOXTROTT AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bSkillPermit AND GVL_RUNTIME.IN_AXIS_FOXTROTT.bParametersConfirmed AND (AXIS_FOXTROTT.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND (S_F_MT.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_F_MT THEN
+    bStarted_S_F_MT := TRUE; RecordReceipt(S_F_MT.Start(NewLifecycleRequest()), 'S_F_MT Start');
+END_IF
+IF bPermit_CAMERA_VERISENS AND GVL_RUNTIME.IN_CAMERA_VERISENS.bSkillPermit AND GVL_RUNTIME.IN_CAMERA_VERISENS.bParametersConfirmed AND (CAMERA_VERISENS.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND (S_V_DetectDiscType.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_V_DetectDiscType THEN
+    bStarted_S_V_DetectDiscType := TRUE; RecordReceipt(S_V_DetectDiscType.Start(NewLifecycleRequest()), 'S_V_DetectDiscType Start');
+END_IF
+IF bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610) AND (S_SIM_Drop.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_SIM_Drop THEN
+    bStarted_S_SIM_Drop := TRUE; RecordReceipt(S_SIM_Drop.Start(NewLifecycleRequest()), 'S_SIM_Drop Start');
+END_IF
+IF NOT bPalletConfigured_S_SIM_P AND (S_SIM_P.GetState() <> COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.PM.GetState() = COMMON.E_ComponentState.EXECUTING) THEN
+    palletDraft_S_SIM_P := GVL_SETTINGS.PARAM_S_SIM_P;
+    IF UR_SIM.LoadSkillPoint('PAL1', stTarget => palletDraft_S_SIM_P.stStart) = COMMON.E_Result.SUCCESS THEN
+        GVL_SETTINGS.SET_S_SIM_P.Param := palletDraft_S_SIM_P;
+        bPalletConfigured_S_SIM_P := S_SIM_P.ConfigurePallet(palletDraft_S_SIM_P);
     END_IF
 END_IF
-
-IF NOT bRobotStartIssued AND bToolPermit AND UR_ALPHA.TCPIsSynchronized()
-    AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.READY) THEN
-    bRobotStartIssued := TRUE;
-    receipt := UR_ALPHA.Start(NewLifecycleRequest());
-    RecordLifecycleReceipt(receipt, 'Robot Start rejected');
+IF bPermit_UR_SIM AND bPalletConfigured_S_SIM_P AND (S_SIM_P.GetState() <> COMMON.E_ComponentState.EXECUTING) AND NOT bStarted_S_SIM_P THEN
+    bStarted_S_SIM_P := TRUE; RecordReceipt(S_SIM_P.Start(NewLifecycleRequest()), 'S_SIM_P Start');
 END_IF
-
-IF NOT bPickStartIssued AND (UR_ALPHA.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (GRIPPER.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND UR_ALPHA.TCPIsSynchronized() AND (PICK.GetState() = COMMON.E_ComponentState.READY) THEN
-    bPickStartIssued := TRUE;
-    receipt := PICK.Start(NewLifecycleRequest());
-    RecordLifecycleReceipt(receipt, 'PICK component Start rejected');
+IF bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610) AND (S_SIM_Pick.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_SIM_Pick THEN
+    bStarted_S_SIM_Pick := TRUE; RecordReceipt(S_SIM_Pick.Start(NewLifecycleRequest()), 'S_SIM_Pick Start');
+END_IF
+IF bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610) AND (S_SIM_PP.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_SIM_PP THEN
+    bStarted_S_SIM_PP := TRUE; RecordReceipt(S_SIM_PP.Start(NewLifecycleRequest()), 'S_SIM_PP Start');
+END_IF
+IF bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_UR_SIM.bPressGeometryConfirmed AND (S_SIM_PB.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_SIM_PB THEN
+    bStarted_S_SIM_PB := TRUE; RecordReceipt(S_SIM_PB.Start(NewLifecycleRequest()), 'S_SIM_PB Start');
+END_IF
+IF bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610) AND (S_SIM_Place.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_SIM_Place THEN
+    bStarted_S_SIM_Place := TRUE; RecordReceipt(S_SIM_Place.Start(NewLifecycleRequest()), 'S_SIM_Place Start');
+END_IF
+IF bPermit_UR_SIM AND GVL_RUNTIME.IN_UR_SIM.bSkillPermit AND GVL_RUNTIME.IN_UR_SIM.bParametersConfirmed AND (UR_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND UR_SIM.TCPIsSynchronized() AND UR_SIM.bPhysicalToolConfirmed AND (TOOL_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.EXECUTING) AND (UR_SIM.GetActiveToolId() = 610) AND (S_GRIP_SIM_GIMATIC.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_GRIP_SIM_GIMATIC THEN
+    bStarted_S_GRIP_SIM_GIMATIC := TRUE; RecordReceipt(S_GRIP_SIM_GIMATIC.Start(NewLifecycleRequest()), 'S_GRIP_SIM_GIMATIC Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710) AND (S_MS_Drop.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_MS_Drop THEN
+    bStarted_S_MS_Drop := TRUE; RecordReceipt(S_MS_Drop.Start(NewLifecycleRequest()), 'S_MS_Drop Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (MECA_SIM.GetActiveToolId() = 711) AND (S_MS_FZ.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_MS_FZ THEN
+    bStarted_S_MS_FZ := TRUE; RecordReceipt(S_MS_FZ.Start(NewLifecycleRequest()), 'S_MS_FZ Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710) AND (S_MS_Pick.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_MS_Pick THEN
+    bStarted_S_MS_Pick := TRUE; RecordReceipt(S_MS_Pick.Start(NewLifecycleRequest()), 'S_MS_Pick Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710) AND (S_MS_PP.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_MS_PP THEN
+    bStarted_S_MS_PP := TRUE; RecordReceipt(S_MS_PP.Start(NewLifecycleRequest()), 'S_MS_PP Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND GVL_RUNTIME.IN_MECA_SIM.bPressGeometryConfirmed AND (S_MS_PB.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_MS_PB THEN
+    bStarted_S_MS_PB := TRUE; RecordReceipt(S_MS_PB.Start(NewLifecycleRequest()), 'S_MS_PB Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (MECA_SIM.GetActiveToolId() = 711) AND (S_MS_US.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_MS_US THEN
+    bStarted_S_MS_US := TRUE; RecordReceipt(S_MS_US.Start(NewLifecycleRequest()), 'S_MS_US Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710) AND (S_MS_Place.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_MS_Place THEN
+    bStarted_S_MS_Place := TRUE; RecordReceipt(S_MS_Place.Start(NewLifecycleRequest()), 'S_MS_Place Start');
+END_IF
+IF bPermit_MECA_SIM AND GVL_RUNTIME.IN_MECA_SIM.bSkillPermit AND GVL_RUNTIME.IN_MECA_SIM.bParametersConfirmed AND (MECA_SIM.GetState() = COMMON.E_ComponentState.EXECUTING) AND NOT GVL_RUNTIME.bLifecycleRequestFailed AND MECA_SIM.TCPIsSynchronized() AND MECA_SIM.bPhysicalToolConfirmed AND (TOOL_MS_EMAG.GetState() = COMMON.E_ComponentState.EXECUTING) AND (MECA_SIM.GetActiveToolId() = 710) AND (S_GRIP_MS_EMAG.GetState() = COMMON.E_ComponentState.READY) AND NOT bStarted_S_GRIP_MS_EMAG THEN
+    bStarted_S_GRIP_MS_EMAG := TRUE; RecordReceipt(S_GRIP_MS_EMAG.Start(NewLifecycleRequest()), 'S_GRIP_MS_EMAG Start');
 END_IF
 ]]></ST></Implementation>
     </Method>
-    <Method Name="ServiceGripperStop" Id="{83c5cd79-461b-7ce5-f68e-2edd6b624648}">
-      <Declaration><![CDATA[METHOD PRIVATE ServiceGripperStop
-VAR
-    receipt : COMMON.ST_RequestReceipt;
-END_VAR
+    <Method Name="CycleSkills" Id="{487c87b2-f42c-5f82-b093-fdc117a4f3a8}">
+      <Declaration><![CDATA[METHOD PRIVATE CycleSkills
 ]]></Declaration>
-      <Implementation><ST><![CDATA[rtGripperStop(CLK := GRIPPER.bRobotStopRequired);
-IF rtGripperStop.Q THEN
-    receipt := UR_ALPHA.StopMotion(NewLifecycleRequest());
-    GVL_RUNTIME.HMI_RUNTIME_S.stGripperStopReceipt := receipt;
-    RecordLifecycleReceipt(receipt, 'Gripper requested robot functional stop; request rejected');
-END_IF
+      <Implementation><ST><![CDATA[stCycle.nHostId := 121; S_A_Drop.Cyclic(stCycle);
+stCycle.nHostId := 122; S_A_LM.Cyclic(stCycle);
+stCycle.nHostId := 123; S_A_P.Cyclic(stCycle);
+stCycle.nHostId := 124; S_A_Pick.Cyclic(stCycle);
+stCycle.nHostId := 125; S_A_MVLM.Cyclic(stCycle);
+stCycle.nHostId := 126; S_A_PP.Cyclic(stCycle);
+stCycle.nHostId := 127; S_A_PB.Cyclic(stCycle);
+stCycle.nHostId := 128; S_A_Place.Cyclic(stCycle);
+stCycle.nHostId := 129; S_A_GoTo.Cyclic(stCycle);
+stCycle.nHostId := 130; S_A_3Points.Cyclic(stCycle);
+stCycle.nHostId := 135; S_GRIP_GIMATIC.Cyclic(stCycle);
+stCycle.nHostId := 221; S_C_CT.Cyclic(stCycle);
+stCycle.nHostId := 222; S_C_Drop.Cyclic(stCycle);
+stCycle.nHostId := 223; S_C_FZ.Cyclic(stCycle);
+stCycle.nHostId := 224; S_C_Pick.Cyclic(stCycle);
+stCycle.nHostId := 225; S_C_PP.Cyclic(stCycle);
+stCycle.nHostId := 226; S_C_PB.Cyclic(stCycle);
+stCycle.nHostId := 227; S_C_US.Cyclic(stCycle);
+stCycle.nHostId := 228; S_C_Place.Cyclic(stCycle);
+stCycle.nHostId := 229; S_C_GoTo.Cyclic(stCycle);
+stCycle.nHostId := 235; S_GRIP_EMAG.Cyclic(stCycle);
+stCycle.nHostId := 321; S_D_MT.Cyclic(stCycle);
+stCycle.nHostId := 421; S_F_MT.Cyclic(stCycle);
+stCycle.nHostId := 521; S_V_DetectDiscType.Cyclic(stCycle);
+stCycle.nHostId := 621; S_SIM_Drop.Cyclic(stCycle);
+stCycle.nHostId := 622; S_SIM_LM.Cyclic(stCycle);
+stCycle.nHostId := 623; S_SIM_P.Cyclic(stCycle);
+stCycle.nHostId := 624; S_SIM_Pick.Cyclic(stCycle);
+stCycle.nHostId := 626; S_SIM_PP.Cyclic(stCycle);
+stCycle.nHostId := 627; S_SIM_PB.Cyclic(stCycle);
+stCycle.nHostId := 628; S_SIM_Place.Cyclic(stCycle);
+stCycle.nHostId := 635; S_GRIP_SIM_GIMATIC.Cyclic(stCycle);
+stCycle.nHostId := 721; S_MS_CT.Cyclic(stCycle);
+stCycle.nHostId := 722; S_MS_Drop.Cyclic(stCycle);
+stCycle.nHostId := 723; S_MS_FZ.Cyclic(stCycle);
+stCycle.nHostId := 724; S_MS_Pick.Cyclic(stCycle);
+stCycle.nHostId := 725; S_MS_PP.Cyclic(stCycle);
+stCycle.nHostId := 726; S_MS_PB.Cyclic(stCycle);
+stCycle.nHostId := 727; S_MS_US.Cyclic(stCycle);
+stCycle.nHostId := 728; S_MS_Place.Cyclic(stCycle);
+stCycle.nHostId := 735; S_GRIP_MS_EMAG.Cyclic(stCycle);
+stCycle.nHostId := 800; P_DEMO.Cyclic(stCycle);
 ]]></ST></Implementation>
     </Method>
-    <Method Name="ServicePickRequests" Id="{ee0c199b-3faf-bbfc-5565-dbad54f4fadc}">
-      <Declaration><![CDATA[METHOD PRIVATE ServicePickRequests
-VAR
-    req : COMMON.ST_ExecutionRequest;
-    ctrl : COMMON.ST_ExecutionControlRequest;
-    receipt : COMMON.ST_ExecutionReceipt;
-    active : COMMON.ST_ExecutionControlStatus;
-    intent : COMMON.E_ExecutionControl;
-END_VAR
-]]></Declaration>
-      <Implementation><ST><![CDATA[rtExecute(CLK := GVL_RUNTIME.bExecutePick);
-rtPause(CLK := GVL_RUNTIME.bPausePick);
-rtResume(CLK := GVL_RUNTIME.bResumePick);
-rtAbort(CLK := GVL_RUNTIME.bAbortPick);
-rtApprove(CLK := GVL_RUNTIME.bApprovePausedMotion);
-active := PICK.HMI_EXECUTABLE_V2_S.stExecution;
-
-IF rtApprove.Q THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.bContinuationApproved := FALSE;
-    IF bExecutionPermit AND active.bValid AND (active.eState = COMMON.E_ExecutionState.PAUSED) THEN
-        GVL_RUNTIME.HMI_RUNTIME_S.bContinuationApproved := PICK.ApprovePausedMotion(TRUE);
-    END_IF
-END_IF
-
-// Abort has priority, then pause, resume and execute. No repeated submissions.
-intent := COMMON.E_ExecutionControl.NONE;
-IF rtAbort.Q THEN intent := COMMON.E_ExecutionControl.ABORT;
-ELSIF rtPause.Q THEN intent := COMMON.E_ExecutionControl.PAUSE;
-ELSIF rtResume.Q THEN intent := COMMON.E_ExecutionControl.RESUME;
-END_IF
-
-IF intent <> COMMON.E_ExecutionControl.NONE THEN
-    IF nPickRequest = 16#FFFFFFFFFFFFFFFF THEN RETURN; END_IF
-    nPickRequest := nPickRequest + 1;
-    ctrl.nRequestId := nPickRequest;
-    ctrl.nCallerId := GVL_SETTINGS.nApplicationId;
-    ctrl.nExecutionId := nLocalPickId; // Never take ownership of an HMI run.
-    ctrl.eControl := intent;
-    receipt := PICK.Control(ctrl);
-    GVL_RUNTIME.HMI_RUNTIME_S.stPickReceipt := receipt;
-ELSIF rtExecute.Q THEN
-    IF nPickRequest = 16#FFFFFFFFFFFFFFFF THEN RETURN; END_IF
-    nPickRequest := nPickRequest + 1;
-    req.nRequestId := nPickRequest;
-    req.nCallerId := GVL_SETTINGS.nApplicationId;
-    receipt := PICK.StartExecution(req);
-    GVL_RUNTIME.HMI_RUNTIME_S.stPickReceipt := receipt;
-    IF receipt.bAccepted THEN nLocalPickId := receipt.nExecutionId; END_IF
-END_IF
-]]></ST></Implementation>
-    </Method>
-    <Method Name="UpdateStatus" Id="{869dccb6-d519-a5a5-9935-d185a7a39be6}">
+    <Method Name="UpdateStatus" Id="{3f5c9142-4fea-54dd-86bf-c74ca14c6454}">
       <Declaration><![CDATA[METHOD PRIVATE UpdateStatus
-VAR
-    robotStatus, commStatus, gripStatus, pickStatus : COMMON.ST_ComponentStatus;
-    execStatus : COMMON.ST_ExecutionControlStatus;
-END_VAR
 ]]></Declaration>
-      <Implementation><ST><![CDATA[robotStatus := UR_ALPHA.GetStatus();
-commStatus := UR_ALPHA.UR_COMM.GetStatus();
-gripStatus := GRIPPER.GetStatus();
-pickStatus := PICK.GetStatus();
-
-GVL_RUNTIME.HMI_RUNTIME_S.bConfigured := robotStatus.bConfigValid AND commStatus.bConfigValid
-    AND gripStatus.bConfigValid AND pickStatus.bConfigValid;
-GVL_RUNTIME.HMI_RUNTIME_S.bConnectionRequested := bConnectIssued;
-GVL_RUNTIME.HMI_RUNTIME_S.bCommunicationStarted := commStatus.eState = COMMON.E_ComponentState.EXECUTING;
-GVL_RUNTIME.HMI_RUNTIME_S.bFeaturesStarted := (UR_ALPHA.MOTION.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (UR_ALPHA.SAFETY.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (UR_ALPHA.PM.GetState() = COMMON.E_ComponentState.EXECUTING)
-    AND (UR_ALPHA.JOG.GetState() = COMMON.E_ComponentState.EXECUTING);
-GVL_RUNTIME.HMI_RUNTIME_S.bGripperStarted := gripStatus.eState = COMMON.E_ComponentState.EXECUTING;
-GVL_RUNTIME.HMI_RUNTIME_S.bToolSelected := UR_ALPHA.TCPIsSynchronized();
-GVL_RUNTIME.HMI_RUNTIME_S.bRobotStarted := robotStatus.eState = COMMON.E_ComponentState.EXECUTING;
-GVL_RUNTIME.HMI_RUNTIME_S.bPickStarted := pickStatus.eState = COMMON.E_ComponentState.EXECUTING;
-execStatus := PICK.HMI_EXECUTABLE_V2_S.stExecution;
-GVL_RUNTIME.HMI_RUNTIME_S.stPickExecution := execStatus;
-IF execStatus.bValid AND ((execStatus.eState = COMMON.E_ExecutionState.COMPLETED)
-    OR (execStatus.eState = COMMON.E_ExecutionState.ABORTED)
-    OR (execStatus.eState = COMMON.E_ExecutionState.FAILED)) THEN
-    GVL_RUNTIME.HMI_RUNTIME_S.stPickResult := PICK.GetExecutionResultById(execStatus.nExecutionId);
-END_IF
+      <Implementation><ST><![CDATA[GVL_RUNTIME.STATUS_UR_ALPHA := UR_ALPHA.GetStatus();
+GVL_RUNTIME.STATUS_MECA_CHARLIE := MECA_CHARLIE.GetStatus();
+GVL_RUNTIME.STATUS_AXIS_DELTA := AXIS_DELTA.GetStatus();
+GVL_RUNTIME.STATUS_AXIS_FOXTROTT := AXIS_FOXTROTT.GetStatus();
+GVL_RUNTIME.STATUS_CAMERA_VERISENS := CAMERA_VERISENS.GetStatus();
+GVL_RUNTIME.STATUS_UR_SIM := UR_SIM.GetStatus();
+GVL_RUNTIME.STATUS_MECA_SIM := MECA_SIM.GetStatus();
+GVL_RUNTIME.STATUS_S_A_Drop := S_A_Drop.GetStatus();
+GVL_RUNTIME.STATUS_S_A_LM := S_A_LM.GetStatus();
+GVL_RUNTIME.STATUS_S_A_Pick := S_A_Pick.GetStatus();
+GVL_RUNTIME.STATUS_S_A_MVLM := S_A_MVLM.GetStatus();
+GVL_RUNTIME.STATUS_S_A_PP := S_A_PP.GetStatus();
+GVL_RUNTIME.STATUS_S_A_PB := S_A_PB.GetStatus();
+GVL_RUNTIME.STATUS_S_A_Place := S_A_Place.GetStatus();
+GVL_RUNTIME.STATUS_S_A_GoTo := S_A_GoTo.GetStatus();
+GVL_RUNTIME.STATUS_S_A_3Points := S_A_3Points.GetStatus();
+GVL_RUNTIME.STATUS_S_GRIP_GIMATIC := S_GRIP_GIMATIC.GetStatus();
+GVL_RUNTIME.STATUS_S_C_CT := S_C_CT.GetStatus();
+GVL_RUNTIME.STATUS_S_C_Drop := S_C_Drop.GetStatus();
+GVL_RUNTIME.STATUS_S_C_FZ := S_C_FZ.GetStatus();
+GVL_RUNTIME.STATUS_S_C_Pick := S_C_Pick.GetStatus();
+GVL_RUNTIME.STATUS_S_C_PP := S_C_PP.GetStatus();
+GVL_RUNTIME.STATUS_S_C_PB := S_C_PB.GetStatus();
+GVL_RUNTIME.STATUS_S_C_US := S_C_US.GetStatus();
+GVL_RUNTIME.STATUS_S_C_Place := S_C_Place.GetStatus();
+GVL_RUNTIME.STATUS_S_C_GoTo := S_C_GoTo.GetStatus();
+GVL_RUNTIME.STATUS_S_GRIP_EMAG := S_GRIP_EMAG.GetStatus();
+GVL_RUNTIME.STATUS_S_D_MT := S_D_MT.GetStatus();
+GVL_RUNTIME.STATUS_S_F_MT := S_F_MT.GetStatus();
+GVL_RUNTIME.STATUS_S_V_DetectDiscType := S_V_DetectDiscType.GetStatus();
+GVL_RUNTIME.STATUS_S_SIM_Drop := S_SIM_Drop.GetStatus();
+GVL_RUNTIME.STATUS_S_SIM_LM := S_SIM_LM.GetStatus();
+GVL_RUNTIME.STATUS_S_SIM_Pick := S_SIM_Pick.GetStatus();
+GVL_RUNTIME.STATUS_S_SIM_PP := S_SIM_PP.GetStatus();
+GVL_RUNTIME.STATUS_S_SIM_PB := S_SIM_PB.GetStatus();
+GVL_RUNTIME.STATUS_S_SIM_Place := S_SIM_Place.GetStatus();
+GVL_RUNTIME.STATUS_S_GRIP_SIM_GIMATIC := S_GRIP_SIM_GIMATIC.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_CT := S_MS_CT.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_Drop := S_MS_Drop.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_FZ := S_MS_FZ.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_Pick := S_MS_Pick.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_PP := S_MS_PP.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_PB := S_MS_PB.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_US := S_MS_US.GetStatus();
+GVL_RUNTIME.STATUS_S_MS_Place := S_MS_Place.GetStatus();
+GVL_RUNTIME.STATUS_S_GRIP_MS_EMAG := S_GRIP_MS_EMAG.GetStatus();
 ]]></ST></Implementation>
     </Method>
-    <Method Name="ServiceDiagnostics" Id="{be1bc971-364f-4187-a4e9-91494bbab2d9}">
+    <Method Name="ServiceDiagnostics" Id="{9a4e6ecd-65eb-58c1-b755-5230a6aad067}">
       <Declaration><![CDATA[METHOD PRIVATE ServiceDiagnostics
 VAR
     ack : COMMON.ST_HMI_MESSENGER_C;
 END_VAR
+
 ]]></Declaration>
       <Implementation><ST><![CDATA[ack := GVL_RUNTIME.HMI_MESSENGER_C;
 GVL_RUNTIME.HMI_MESSENGER_C.bAcknowledge := FALSE;
@@ -409,6 +2057,28 @@ END_IF
 GVL_RUNTIME.HMI_MESSENGER_S := MESSENGER.GetHmiStatus();
 GVL_RUNTIME.HMI_MESSENGER_S.nLastAckRequestId := nDiagnosticAckId;
 GVL_RUNTIME.HMI_MESSENGER_S.bLastAckAccepted := bDiagnosticAckAccepted;
+
+]]></ST></Implementation>
+    </Method>
+    <Method Name="ReadStopEvidence" Id="{921e5d3b-81a9-4fc7-a7a5-e2322df93470}">
+      <Declaration><![CDATA[METHOD PRIVATE ReadStopEvidence
+VAR
+    stop : COMMON.ST_StopStatus;
+    lease : COMMON.ST_MotionLease;
+END_VAR
+]]></Declaration>
+      <Implementation><ST><![CDATA[stop := UR_ALPHA.GetStopStatus(); lease := UR_ALPHA.GetMotionLease();
+bStopped_UR_ALPHA := stop.bFeedbackValid AND stop.bStandstillVerified AND (stop.eProgress = COMMON.E_Progress.FINALIZED) AND NOT lease.bLocked;
+stop := MECA_CHARLIE.GetStopStatus(); lease := MECA_CHARLIE.GetMotionLease();
+bStopped_MECA_CHARLIE := stop.bFeedbackValid AND stop.bStandstillVerified AND (stop.eProgress = COMMON.E_Progress.FINALIZED) AND NOT lease.bLocked;
+stop := AXIS_DELTA.GetStopStatus(); lease := AXIS_DELTA.GetMotionLease();
+bStopped_AXIS_DELTA := stop.bFeedbackValid AND stop.bStandstillVerified AND (stop.eProgress = COMMON.E_Progress.FINALIZED) AND NOT lease.bLocked;
+stop := AXIS_FOXTROTT.GetStopStatus(); lease := AXIS_FOXTROTT.GetMotionLease();
+bStopped_AXIS_FOXTROTT := stop.bFeedbackValid AND stop.bStandstillVerified AND (stop.eProgress = COMMON.E_Progress.FINALIZED) AND NOT lease.bLocked;
+stop := UR_SIM.GetStopStatus(); lease := UR_SIM.GetMotionLease();
+bStopped_UR_SIM := stop.bFeedbackValid AND stop.bStandstillVerified AND (stop.eProgress = COMMON.E_Progress.FINALIZED) AND NOT lease.bLocked;
+stop := MECA_SIM.GetStopStatus(); lease := MECA_SIM.GetMotionLease();
+bStopped_MECA_SIM := stop.bFeedbackValid AND stop.bStandstillVerified AND (stop.eProgress = COMMON.E_Progress.FINALIZED) AND NOT lease.bLocked;
 ]]></ST></Implementation>
     </Method>
   </POU>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+  <POU Name="FB_MigrationBlockedProcess" Id="{ac29ce3f-4f8e-50bb-b9c9-000ced8d0a1f}">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_MigrationBlockedProcess EXTENDS EXECUTION.FB_E3_Process
+VAR_INPUT
+    sMigrationBlocker : STRING(255);
+END_VAR
+]]></Declaration>
+    <Implementation><ST><![CDATA[
+]]></ST></Implementation>
+    <Method Name="OnValidateExecution" Id="{da3733da-566a-50a7-9122-7d28dc01b8ea}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+
+]]></Declaration>
+      <Implementation><ST><![CDATA[OnValidateExecution := FALSE;
+]]></ST></Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
