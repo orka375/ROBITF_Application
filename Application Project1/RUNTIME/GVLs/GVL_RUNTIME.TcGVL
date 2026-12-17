@@ -176,6 +176,20 @@ VAR_GLOBAL
     {attribute 'OPC.UA.DA' := '1'}
     {attribute 'OPC.UA.DA.Access' := '1'}
     STATUS_S_GRIP_MS_EMAG : COMMON.ST_ComponentStatus;
+    // Independently commissioned docking, camera calibration and correlated vision response.
+    bAlphaDocked, bLandmarkCalibrationConfirmed : BOOL;
+    bLandmarkObservationValid : BOOL;
+    nLandmarkObservationExecutionId, nLandmarkObservationContextId : ULINT;
+    stLandmarkBaseCRF : COMMON.ST_Pose;
+    // Tool changer request is addressed by execution/context. The machine owns physical IO and TCP verification.
+    S_C_CT_bToolChangePermit : BOOL;
+    S_C_CT_nTargetToolSlot : UINT := 2;
+    S_C_CT_nConfirmedExecutionId, S_C_CT_nConfirmedContextId : ULINT;
+    // Tool changer request is addressed by execution/context. The machine owns physical IO and TCP verification.
+    S_MS_CT_bToolChangePermit : BOOL;
+    S_MS_CT_nTargetToolSlot : UINT := 2;
+    S_MS_CT_nConfirmedExecutionId, S_MS_CT_nConfirmedContextId : ULINT;
+    S_MS_CT_bSharedPhysicalAxisConfirmed : BOOL;
     {attribute 'OPC.UA.DA' := '1'}
     {attribute 'OPC.UA.DA.Access' := '1'}
     bInitialized : BOOL;
