@@ -1,0 +1,214 @@
+{
+  "brief": "../thesis-chapter-02-image-placeholders.md",
+  "scope": "C2-01 through C2-38; C2-01 and C2-02 approved earlier, C2-03 through C2-38 created in this production pass",
+  "style": "A: light fills, family colors, outline icons, short English labels; no added figure titles",
+  "editable_sources": "SVG; regenerate C2-03 through C2-38 with generate-chapter02-rest.py",
+  "previews": "PNG at 2x SVG dimensions, rendered with render-chapter02.ps1",
+  "evidence": "Conceptual and explanatory drawings based on source inspection; no build, runtime capture, hardware measurement or commissioned geometry",
+  "insertion": "C2-01 through C2-38 are embedded in thesis chapter 2 as normal figures; captions and labels retained; portable PNG/SVG copies are in thesis/figures/chapter02",
+  "source_checks": [
+    "DOCUMENTATION chapters 01 through 09 and 11 through 13",
+    "RUNTIME MAIN: bindings of PICK to robot/gripper, cyclic order and live permission",
+    "FB_0_Component.Cyclic and FB_U_StateMachine.IsLegal: base lifecycle, reset/recovery, readiness and stop checks",
+    "FB_A4_Robot_UR.BindSettings/ServiceCycle and FB_D2_MotionDevice.BindSettings: contained instances, settings addresses and service order",
+    "ST_StoredPoint and ST_Point: Cartesian fields; no taught-joint fields in stored points",
+    "FB_F2_Jog.ServiceCycle: 500 ms HMI heartbeat freshness",
+    "FB_D4_Manipulator.SelectTool: physical/TCP acknowledgement distinct from native SetTCP",
+    "FB_E4_PickAt.OnExecute: steps 0, 10, 20, 25, 30 and 40",
+    "FB_E4_PickPlace.OnExecute: joint approach/retract/transfer, linear target moves, optional middle point",
+    "FB_E4_ChangeTool.OnExecute: external permissions/mounting evidence, native TCP confirmation, new-tool lifecycle",
+    "FB_1_Cell.CanStart/DriveStart/GetEffectiveSpeedOverride: application cycle ownership, conditional service start, run dispatch, minimum override"
+  ],
+  "assets": [
+    {
+      "id": "C2-01",
+      "svg": "chapter02-01-system-overview.svg",
+      "png": "chapter02-01-system-overview.png"
+    },
+    {
+      "id": "C2-02",
+      "svg": "chapter02-02-alpha-features.svg",
+      "png": "chapter02-02-alpha-features.png"
+    },
+    {
+      "id": "C2-03",
+      "svg": "chapter02-03-robot-connections.svg",
+      "png": "chapter02-03-robot-connections.png"
+    },
+    {
+      "id": "C2-04",
+      "svg": "chapter02-04-component-states.svg",
+      "png": "chapter02-04-component-states.png"
+    },
+    {
+      "id": "C2-05",
+      "svg": "chapter02-05-active-skill-and-pickups.svg",
+      "png": "chapter02-05-active-skill-and-pickups.png"
+    },
+    {
+      "id": "C2-06",
+      "svg": "chapter02-06-plc-cycle.svg",
+      "png": "chapter02-06-plc-cycle.png"
+    },
+    {
+      "id": "C2-07",
+      "svg": "chapter02-07-settings-connections.svg",
+      "png": "chapter02-07-settings-connections.png"
+    },
+    {
+      "id": "C2-08",
+      "svg": "chapter02-08-parameter-editing.svg",
+      "png": "chapter02-08-parameter-editing.png"
+    },
+    {
+      "id": "C2-09",
+      "svg": "chapter02-09-request-ids.svg",
+      "png": "chapter02-09-request-ids.png"
+    },
+    {
+      "id": "C2-10",
+      "svg": "chapter02-10-request-to-result.svg",
+      "png": "chapter02-10-request-to-result.png"
+    },
+    {
+      "id": "C2-11",
+      "svg": "chapter02-11-command-feedback.svg",
+      "png": "chapter02-11-command-feedback.png"
+    },
+    {
+      "id": "C2-12",
+      "svg": "chapter02-12-ur-channels.svg",
+      "png": "chapter02-12-ur-channels.png"
+    },
+    {
+      "id": "C2-13",
+      "svg": "chapter02-13-feedback-states.svg",
+      "png": "chapter02-13-feedback-states.png"
+    },
+    {
+      "id": "C2-14",
+      "svg": "chapter02-14-reference-frames.svg",
+      "png": "chapter02-14-reference-frames.png"
+    },
+    {
+      "id": "C2-15",
+      "svg": "chapter02-15-relative-frames.svg",
+      "png": "chapter02-15-relative-frames.png"
+    },
+    {
+      "id": "C2-16",
+      "svg": "chapter02-16-movement-forms.svg",
+      "png": "chapter02-16-movement-forms.png"
+    },
+    {
+      "id": "C2-17",
+      "svg": "chapter02-17-motion-limits.svg",
+      "png": "chapter02-17-motion-limits.png"
+    },
+    {
+      "id": "C2-18",
+      "svg": "chapter02-18-motion-access.svg",
+      "png": "chapter02-18-motion-access.png"
+    },
+    {
+      "id": "C2-19",
+      "svg": "chapter02-19-tool-tcp.svg",
+      "png": "chapter02-19-tool-tcp.png"
+    },
+    {
+      "id": "C2-20",
+      "svg": "chapter02-20-gripper-object.svg",
+      "png": "chapter02-20-gripper-object.png"
+    },
+    {
+      "id": "C2-21",
+      "svg": "chapter02-21-point-workflow.svg",
+      "png": "chapter02-21-point-workflow.png"
+    },
+    {
+      "id": "C2-22",
+      "svg": "chapter02-22-jog-timing.svg",
+      "png": "chapter02-22-jog-timing.png"
+    },
+    {
+      "id": "C2-23",
+      "svg": "chapter02-23-pallet-positions.svg",
+      "png": "chapter02-23-pallet-positions.png"
+    },
+    {
+      "id": "C2-24",
+      "svg": "chapter02-24-task-execution.svg",
+      "png": "chapter02-24-task-execution.png"
+    },
+    {
+      "id": "C2-25",
+      "svg": "chapter02-25-sequence-wait.svg",
+      "png": "chapter02-25-sequence-wait.png"
+    },
+    {
+      "id": "C2-26",
+      "svg": "chapter02-26-task-resources.svg",
+      "png": "chapter02-26-task-resources.png"
+    },
+    {
+      "id": "C2-27",
+      "svg": "chapter02-27-sequence-patterns.svg",
+      "png": "chapter02-27-sequence-patterns.png"
+    },
+    {
+      "id": "C2-28",
+      "svg": "chapter02-28-pickat-path.svg",
+      "png": "chapter02-28-pickat-path.png"
+    },
+    {
+      "id": "C2-29",
+      "svg": "chapter02-29-pickplace-path.svg",
+      "png": "chapter02-29-pickplace-path.png"
+    },
+    {
+      "id": "C2-30",
+      "svg": "chapter02-30-pressbutton-signals.svg",
+      "png": "chapter02-30-pressbutton-signals.png"
+    },
+    {
+      "id": "C2-31",
+      "svg": "chapter02-31-search-sequence.svg",
+      "png": "chapter02-31-search-sequence.png"
+    },
+    {
+      "id": "C2-32",
+      "svg": "chapter02-32-camera-result.svg",
+      "png": "chapter02-32-camera-result.png"
+    },
+    {
+      "id": "C2-33",
+      "svg": "chapter02-33-tool-change.svg",
+      "png": "chapter02-33-tool-change.png"
+    },
+    {
+      "id": "C2-34",
+      "svg": "chapter02-34-cell-connections.svg",
+      "png": "chapter02-34-cell-connections.png"
+    },
+    {
+      "id": "C2-35",
+      "svg": "chapter02-35-cell-selection.svg",
+      "png": "chapter02-35-cell-selection.png"
+    },
+    {
+      "id": "C2-36",
+      "svg": "chapter02-36-cell-start.svg",
+      "png": "chapter02-36-cell-start.png"
+    },
+    {
+      "id": "C2-37",
+      "svg": "chapter02-37-cell-stop-mode.svg",
+      "png": "chapter02-37-cell-stop-mode.png"
+    },
+    {
+      "id": "C2-38",
+      "svg": "chapter02-38-cell-speed.svg",
+      "png": "chapter02-38-cell-speed.png"
+    }
+  ]
+}

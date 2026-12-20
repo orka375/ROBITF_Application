@@ -1,0 +1,331 @@
+{
+  "scope": "Current source and text-only checks for thesis sections 2.10-2.13",
+  "compilation_performed": false,
+  "pdf_generation_performed": false,
+  "runtime_tests_performed": false,
+  "library_export_or_installation_performed": false,
+  "chapters": {
+    "10_application.tex": {
+      "words_including_markup": 1189,
+      "placeholders": 5,
+      "references": [
+        "sec:architecture_v2_settings_and_requests",
+        "lst:architecture_application_bindings",
+        "sec:architecture_v2_tools_and_features",
+        "lst:architecture_application_pick_request",
+        "sec:architecture_v2_skill_capabilities"
+      ],
+      "balanced_environments": true,
+      "balanced_braces": true
+    },
+    "11_diagnostics_and_recovery.tex": {
+      "words_including_markup": 1076,
+      "placeholders": 5,
+      "references": [
+        "tab:architecture_recovery_actions"
+      ],
+      "balanced_environments": true,
+      "balanced_braces": true
+    },
+    "12_hmi_and_clients.tex": {
+      "words_including_markup": 1116,
+      "placeholders": 5,
+      "references": [
+        "sec:architecture_v2_diagnostics_and_recovery"
+      ],
+      "balanced_environments": true,
+      "balanced_braces": true
+    },
+    "13_simulation_and_extension.tex": {
+      "words_including_markup": 1320,
+      "placeholders": 5,
+      "references": [
+        "sec:architecture_v2_tools_and_features"
+      ],
+      "balanced_environments": true,
+      "balanced_braces": true
+    }
+  },
+  "total_chapter_2_figure_positions": 58,
+  "existing_image_inclusions": 38,
+  "new_image_placeholders": 20,
+  "source_files": [
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/POUs/MAIN.TcPOU",
+      "sha256": "0d7dca7b2706bf9d27a5d91582e98cb0f9abd885194e011bc9db100ed85aa789",
+      "methods": [
+        "InitializeApplication",
+        "ApplyInputs",
+        "TrackLifecycle",
+        "MonitorLifecycleRequests",
+        "ServiceLifecycle",
+        "StartReadyComponent",
+        "ServiceLifecycleRearm",
+        "ServicePickRequests",
+        "ServicePermitLoss",
+        "ServiceDiagnostics",
+        "UpdateStatus",
+        "ReadStopEvidence",
+        "CycleDevices",
+        "CycleSkills",
+        "CanRearmComponent"
+      ]
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_SETTINGS.TcGVL",
+      "sha256": "1e9ed71e76c2750701f4fda3dc0d417617b9ad643ebbb316a3f1d44e668e1d1a"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_RUNTIME.TcGVL",
+      "sha256": "d76acf1d32a7d8c64f1b858639159023129cc0e0da28d847d279f8f28b67d099"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/DUTs/ST_RUNTIME_STATUS.TcDUT",
+      "sha256": "185915761a47060d3862baa0008df0943d63f46037157106b82a367401993c6e"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/DUTs/ST_CELL_DEVICE_INPUT.TcDUT",
+      "sha256": "841fe89b7e40ca264a62ceb5074268d7f39c43327a799bf787a4ad5869a046e2"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/PlcTask.TcTTO",
+      "sha256": "9504f6fcadd8cc0398646c8918b98e58d5a10cd11bb7f091b5ffe747ba3c37a1"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/RUNTIME.plcproj",
+      "sha256": "00c0fe40d7fcdba35b861068d07bf69e1c585b84fb60389d38f5cc6adb838d02"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU",
+      "sha256": "909e6d8c9a48243391516e51f619cca91cfe15bed95208137b80277c266c1490",
+      "methods": [
+        "ReportDiagnostic",
+        "ReportDetailedDiagnostic",
+        "HMI_ReadControl",
+        "HMI_NewRequest",
+        "Reset",
+        "Recover",
+        "ConfirmRecovered"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Diagnostics/FB_U_Messenger.TcPOU",
+      "sha256": "ea4433b67620312b95dc77aeecf2a03b13fca0ed616c1198d30e4ceb6c2e9383",
+      "methods": [
+        "Error",
+        "WriteLog",
+        "RaiseDetailed",
+        "Acknowledge",
+        "AcknowledgeInstance",
+        "ResolveEntry",
+        "GetHmiStatus"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU",
+      "sha256": "e5ee10a84acee17d6736a8b59295f779c4a950cdcac68e4db32959aeb0dbea7d",
+      "methods": [
+        "PollStop",
+        "ServiceCycle"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU",
+      "sha256": "ce2503fc6b3c5a153110676e2713a6c16bfd8a113a93ee53f56fa5d4c7ba54cb",
+      "methods": [
+        "HMI_ReadControl",
+        "HMI_OwnsExecution",
+        "HMI_ExecutionRequestFloor",
+        "StartExecution",
+        "AcquireResources",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E2_Sequence.TcPOU",
+      "sha256": "257a4a9d88507ed2d70850a7e3de244284b7ec4e1906b4079d67972bddff75d2",
+      "methods": [
+        "RegisterExecution",
+        "WaitForExecution"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU",
+      "sha256": "84a49bf7c294b9273353f51459244acac7ab7d631358eb9efbcff71eb2fdad8f",
+      "methods": [
+        "ServiceCycle",
+        "HMI_ReadControl"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU",
+      "sha256": "6d6d72d9008c6388d45d4d5c16a4f8ccea2f571abd04e50d78102715d7d563cd",
+      "methods": [
+        "ApprovePausedMotion"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU",
+      "sha256": "e35a19a3235d186d236910d20021e4c95ead05f8505a04c9635887a066dacada",
+      "methods": [
+        "LoadAllFromFile",
+        "ParseLoadBuffer",
+        "SaveAllToFile"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU",
+      "sha256": "29a8de7e24c5697d41fd5f0212c03c5264cfcb2b265c7f22c17dbf9479c9a237",
+      "methods": [
+        "ProcessFeedbackFreshness",
+        "SupportsCommand",
+        "SubmitCommand",
+        "ProcessCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A5_Comm_UR.TcPOU",
+      "sha256": "55016dff86e2470c62b32399d67e5d7f3560f87a3bd6129acabf457d800255db",
+      "methods": [
+        "Encode",
+        "HW_SupportsCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Component/ST_HMI_COMPONENT_C.TcDUT",
+      "sha256": "f08b8327a5bcdf1f9f21b13829549c8cbe4ffefc38b43a77ffa8692ccfc18a68"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Execution/ST_HMI_EXECUTABLE_V2_C.TcDUT",
+      "sha256": "d1ec7d7475e0b49ce920f09da46e06740cbb2b3461c13d6842962ffac09d1756"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Execution/ST_HMI_EXECUTABLE_V2_S.TcDUT",
+      "sha256": "415aaded1e8ad25525043e71720dd2208abf67bb421105506b27200475d50edf"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Diagnostics/ST_HMI_MESSENGER_C.TcDUT",
+      "sha256": "bed2f1e8f539304a3b7d17941a99f321abea0e511ba57fed9e2123dcf63344f1"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Features/Jog/ST_HMI_JOG_C.TcDUT",
+      "sha256": "45a46ec07afe100ce20ceb685cf5550def7bef3c40fea78dacf5d4c088621891"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Geometry/ST_StoredPoint.TcDUT",
+      "sha256": "a5d3d4c23272c2aa040f72f4184b9c0f93f4a93681971efa312cb7fa183ea14a"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Geometry/ST_Target.TcDUT",
+      "sha256": "4acb77ba51028d79d1219c797ce12c6d6811ec1b6f3125d5cc7252e1bea07728"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/sim.py",
+      "sha256": "b39480000eba7c89130a3fed50c760873ce5715265b597f08d78043619d4f12a",
+      "functions": [
+        "parse_script",
+        "sample",
+        "main"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/runtime_ads.py",
+      "sha256": "9fc761ebc059b35510b8651095943feaa0b1d5b829196b9652516a5aa77ef050",
+      "functions": [
+        "snapshot",
+        "write_feedback"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/meca_ads.py",
+      "sha256": "845bcb99fffa0992c6544023d24c9e07f0bde24e45d5bf248ff6eb33f320c9a1",
+      "functions": [
+        "_command"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/point_sync.py",
+      "sha256": "abda1bfe762179f362debd5020c3bf54cfc35b650e55ae8e169bf1633288215a",
+      "functions": [
+        "export"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/point_store.py",
+      "sha256": "5936ac197f87204cea2eb115c1f779a9c277810a0a569228552b07c1e5740f19",
+      "functions": [
+        "validate",
+        "atomic_write"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/plc_pose.py",
+      "sha256": "411c4a9536a58b3b3600ed0d60d3d311d40546cb4344bcdd3aa86f7d369f7fa2",
+      "functions": [
+        "plc_pose_to_mat",
+        "mat_to_plc_pose"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/frame_ads.py",
+      "sha256": "29305ad2bd3b5d9f533bb598f6fbcf4bccb818c2032882aa87774abcb5a9d0c9",
+      "functions": [
+        "read_geometry"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/tool_sync.py",
+      "sha256": "db5c01e211a60b11f49796c5979f533d974e380cb5405e41f17507006f84c492"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/config.yaml",
+      "sha256": "0bffdc0eb0d94cd8ff17f0cc478e573eb79daf7a4740c4a872422ea959e81e02"
+    },
+    {
+      "path": "ROBITF_Library/Update-ROBLIB-v3.ps1",
+      "sha256": "238dbd82a5e8cfdd66d819b7a7812146c2213b28bb0805f779848fd32ee8482a"
+    },
+    {
+      "path": "ROBITF_Library/docs/library-update.md",
+      "sha256": "654401e98bc083d6a24d8f6d4dd0d4ca5ee267fc1e5b030861516ce977022eae"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/RequestManager.js",
+      "sha256": "cacc1992e76359a12c03ef8321424caba8b8f2f0446996613ff8d078d40e3b70",
+      "functions": [
+        "publish",
+        "executionId",
+        "execution",
+        "acknowledgeDiagnostic"
+      ]
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DraftManager.js",
+      "sha256": "d58067a89cc89275ad91b078f0cfec95f9dc95d6b2707a424436f4dc7ffdcd8e"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/ExecutionManager.js",
+      "sha256": "d1c86fc3fd4c1812897a767eb263f437e173a82985706c51357b9fcc5136eef5"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DiagnosticsManager.js",
+      "sha256": "80f71f3e8d5908a29e7519249ba5c713dd61badd084fffcb4d73a3139d23cc45"
+    }
+  ],
+  "checks": {
+    "two_st_excerpts_match_application_source": true,
+    "new_references_resolve_in_chapter_2": true,
+    "all_58_figures_have_briefs": true,
+    "existing_image_paths_resolve": true,
+    "placeholder_command_defined_in_chapter_wrapper": true,
+    "chapter_inputs_resolve": true,
+    "new_sections_without_visible_version_comparisons_or_inspection_prose": true
+  },
+  "limits": [
+    "Source behavior and text structure only; no build, layout preview or commissioning.",
+    "The small example is a subset of the expanded application, not a complete cell walkthrough.",
+    "The runtime ADS helper flat feedback names need mapping to the grouped application inputs.",
+    "Point exporter joint-field compatibility is limited and is not described as a lossless round trip.",
+    "Earlier saved-joint discussion in sections 2.5/2.6 should be reconciled with the newer point types during final review."
+  ]
+}

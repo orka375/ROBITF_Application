@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="640" viewBox="0 0 1900 640" role="img" aria-labelledby="title desc">
+<title id="title">Application, PickAt, robot, communication, controller and movement</title>
+<desc id="desc">The application requests PickAt. PickAt requests robot movement and gripper actions. The robot passes movement and tool commands through communication and the native controller to the equipment. Dashed arrows return feedback and results to the robot, skill and application. The gripper sends tool commands through the same robot path.</desc>
+<defs>
+ <marker id="request" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#536174" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <marker id="feedback" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#008477" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <style>text{font-family:Arial,Helvetica,sans-serif;fill:#243145}.name{font-size:25px;font-weight:600}.detail{font-size:20px;fill:#657185}.small{font-size:18px;fill:#657185}.card{stroke-width:1.5}.icon{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.request{fill:none;stroke:#536174;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#request)}.feedback{fill:none;stroke:#008477;stroke-width:1.8;stroke-dasharray:6 5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#feedback)}</style>
+</defs>
+<rect width="1900" height="640" fill="white"/>
+
+<!-- The main request chain. -->
+<path class="request" d="M280 165H325"/>
+<path class="request" d="M580 165H625"/>
+<path class="request" d="M880 165H925"/>
+<path class="request" d="M1180 165H1225"/>
+<path class="request" d="M1480 165H1525"/>
+
+<!-- One return path, with explicit observation branches. -->
+<path class="feedback" d="M1690 245V325H155V245"/>
+<path class="feedback" d="M535 325V245"/>
+<path class="feedback" d="M835 325V245"/>
+<text x="1100" y="310" font-size="19" fill="#008477" text-anchor="middle">Feedback and results</text>
+
+<rect class="card" x="30" y="85" width="250" height="160" rx="12" fill="#F1EBF9" stroke="#7855AB"/>
+<g class="icon" stroke="#7855AB" transform="translate(52 108)"><rect width="34" height="34" rx="3"/><path d="M0 9H34M12 15L24 23L12 31Z"/></g>
+<text class="name" x="101" y="134">Application</text>
+<text class="detail" x="52" y="186">When to pick</text>
+
+<rect class="card" x="330" y="85" width="250" height="160" rx="12" fill="#FFF4D8" stroke="#A66B00"/>
+<g class="icon" stroke="#A66B00" transform="translate(351 107)"><rect x="3" y="0" width="28" height="37" rx="3"/><path d="M9 12L14 17L24 7M9 26H25"/></g>
+<text class="name" x="400" y="134">PickAt</text>
+<text class="detail" x="352" y="186">Approach, grip,</text>
+<text class="detail" x="352" y="213">withdraw</text>
+
+<rect class="card" x="630" y="85" width="250" height="160" rx="12" fill="#EAF2FC" stroke="#2463AA"/>
+<g class="icon" stroke="#2463AA" transform="translate(651 106)"><path d="M1 37H36M8 37V28L18 18L10 10L18 2L29 13L24 21L34 27M6 6L12 0L18 4M34 27L39 22L43 26M34 27L33 34"/></g>
+<text class="name" x="706" y="134">Robot</text>
+<text class="detail" x="652" y="186">Movement and</text>
+<text class="detail" x="652" y="213">tool commands</text>
+
+<rect class="card" x="930" y="85" width="250" height="160" rx="12" fill="#E6F5F1" stroke="#008477"/>
+<g class="icon" stroke="#008477" transform="translate(952 108)"><path d="M0 9H33M25 1L33 9L25 17M34 28H1M9 20L1 28L9 36"/></g>
+<text x="1002" y="121" font-size="21" font-weight="600">Communication</text>
+<text x="1002" y="148" font-size="21" font-weight="600">/ adapter</text>
+<text class="detail" x="952" y="191">Native command</text>
+<text class="detail" x="952" y="218">exchange</text>
+
+<rect class="card" x="1230" y="85" width="250" height="160" rx="12" fill="#EEF1F5" stroke="#536174"/>
+<g class="icon" stroke="#536174" transform="translate(1252 105)"><rect x="1" width="32" height="40" rx="3"/><path d="M1 13H33M1 27H33M8 6H9M8 20H9M8 34H9M24 6H27M24 20H27M24 34H27"/></g>
+<text x="1301" y="121" font-size="22" font-weight="600">Robot</text>
+<text x="1301" y="148" font-size="22" font-weight="600">controller</text>
+<text class="detail" x="1252" y="191">Carry out</text>
+<text class="detail" x="1252" y="218">movement</text>
+
+<rect class="card" x="1530" y="85" width="320" height="160" rx="12" fill="#EAF2FC" stroke="#2463AA"/>
+<g class="icon" stroke="#2463AA" transform="translate(1556 108) scale(1.8)"><path d="M0 48H48M8 48V37L22 23L12 13L24 1L38 15L31 26L44 34M8 6L15 -1L24 3M44 34L51 27L57 32M44 34L43 43"/><circle cx="22" cy="23" r="3"/><circle cx="31" cy="26" r="3"/><path d="M52 39V47L57 52M62 39V47L57 52"/></g>
+<text x="1694" y="149" font-size="23" font-weight="600">Physical</text>
+<text x="1694" y="180" font-size="23" font-weight="600">movement</text>
+
+<!-- A second skill action shares the robot's native command path. White underlay marks the crossing as unconnected. -->
+<path d="M425 245V405H630" fill="none" stroke="white" stroke-width="9"/>
+<path class="request" d="M425 245V405H630"/>
+<rect x="447" y="375" width="143" height="25" fill="white"/>
+<text class="small" x="515" y="394" text-anchor="middle">Grip / release</text>
+<rect class="card" x="630" y="365" width="250" height="145" rx="12" fill="#F1EBF9" stroke="#7855AB"/>
+<g class="icon" stroke="#7855AB" transform="translate(652 388)"><path d="M17 0V16M3 9H31M3 9V27L10 34M31 9V27L24 34"/></g>
+<text class="name" x="705" y="415">Gripper</text>
+<text class="detail" x="652" y="468">Grip and confirm</text>
+<path d="M705 365V245" fill="none" stroke="white" stroke-width="9"/>
+<path class="request" d="M705 365V245"/>
+<rect x="648" y="292" width="114" height="27" fill="white"/>
+<text class="small" x="705" y="312" text-anchor="middle">Tool I/O</text>
+<path d="M630 470H365V245" fill="none" stroke="white" stroke-width="9"/>
+<path class="feedback" d="M630 470H365V245"/>
+<text x="492" y="498" font-size="18" fill="#008477" text-anchor="middle">Gripper feedback</text>
+
+<path class="request" d="M44 582H103"/><text class="small" x="119" y="588">Request / command</text>
+<path class="feedback" d="M439 582H380"/><text class="small" x="455" y="588">Feedback / result</text>
+</svg>

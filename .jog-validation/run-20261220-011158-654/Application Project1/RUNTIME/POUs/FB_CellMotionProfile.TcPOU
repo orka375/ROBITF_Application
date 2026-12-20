@@ -1,0 +1,50 @@
+<?xml version="1.0" ?><TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24"><POU Name="FB_CellMotionProfile" Id="{f5c0834a-d672-5e88-b214-e21fb0f1ae20}"><Declaration><![CDATA[FUNCTION_BLOCK FB_CellMotionProfile
+VAR_INPUT
+    MOTION : COMMON.I_OperationMotion;
+    SET : POINTER TO ST_CellMotionProfile;
+    bAxis : BOOL;
+    sSafePoint : STRING(80);
+END_VAR
+VAR_OUTPUT
+    bStandstill, bAtSafePosition, bPositioningAllowed : BOOL;
+    nHmiIndex : UINT;
+    fHomingVelocity : LREAL;
+END_VAR
+VAR
+    motionStatus : COMMON.ST_MotionStatus;
+    unit : COMMON.ST_UnitStatus;
+    safe : COMMON.ST_Target;
+    joints : COMMON.ST_Joint6;
+    linearSpeed, angularSpeed : LREAL;
+END_VAR
+]]></Declaration><Implementation><ST><![CDATA[bStandstill := FALSE; bAtSafePosition := FALSE; bPositioningAllowed := FALSE;
+IF (MOTION = 0) OR (SET = 0) THEN RETURN; END_IF
+nHmiIndex := SET^.nHmiIndex;
+fHomingVelocity := SET^.fHomingVelocity;
+motionStatus := MOTION.GetMotionStatus();
+unit := MOTION.GetUnitStatus();
+bPositioningAllowed := NOT SET^.bRequireHomedForPositioning OR unit.bHomed;
+IF NOT motionStatus.bFeedbackValid THEN RETURN; END_IF
+linearSpeed := SQRT(motionStatus.stTCPVelocity.x*motionStatus.stTCPVelocity.x + motionStatus.stTCPVelocity.y*motionStatus.stTCPVelocity.y + motionStatus.stTCPVelocity.z*motionStatus.stTCPVelocity.z);
+angularSpeed := MAX(ABS(motionStatus.stJointVelocity.joint1), MAX(ABS(motionStatus.stJointVelocity.joint2), MAX(ABS(motionStatus.stJointVelocity.joint3), MAX(ABS(motionStatus.stJointVelocity.joint4), MAX(ABS(motionStatus.stJointVelocity.joint5), ABS(motionStatus.stJointVelocity.joint6))))));
+IF bAxis THEN
+    linearSpeed := ABS(motionStatus.stJointVelocity.joint1);
+    angularSpeed := 0.0;
+END_IF
+bStandstill := motionStatus.bMotionStopped AND (linearSpeed <= SET^.fLinearStandStillLimit)
+    AND (angularSpeed <= SET^.fAngularStandStillLimit);
+IF NOT motionStatus.bJointFeedbackValid AND NOT bAxis THEN RETURN; END_IF
+joints := SET^.stManualSecurePosition;
+IF MOTION.LoadSkillPoint(sSafePoint, stTarget => safe) = COMMON.E_Result.SUCCESS THEN
+    IF safe.bJointsValid THEN joints := safe.stJoints; END_IF
+END_IF
+bAtSafePosition := bStandstill AND (ABS(motionStatus.stJointPosition.joint1-joints.joint1) <= SET^.fSafePositionTolerance);
+IF NOT bAxis THEN
+    bAtSafePosition := bAtSafePosition
+        AND (ABS(motionStatus.stJointPosition.joint2-joints.joint2) <= SET^.fSafePositionTolerance)
+        AND (ABS(motionStatus.stJointPosition.joint3-joints.joint3) <= SET^.fSafePositionTolerance)
+        AND (ABS(motionStatus.stJointPosition.joint4-joints.joint4) <= SET^.fSafePositionTolerance)
+        AND (ABS(motionStatus.stJointPosition.joint5-joints.joint5) <= SET^.fSafePositionTolerance)
+        AND (ABS(motionStatus.stJointPosition.joint6-joints.joint6) <= SET^.fSafePositionTolerance);
+END_IF
+]]></ST></Implementation></POU></TcPlcObject>

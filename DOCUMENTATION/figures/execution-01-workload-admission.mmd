@@ -1,0 +1,8 @@
+flowchart LR
+    R[Request] --> V[Validate and snapshot]
+    V --> A[ACCEPTED]
+    A --> G[Define and acquire resources]
+    G --> S[OnStart]
+    S --> E[EXECUTING]
+    E --> C[Completion and cleanup]
+    C --> T[Retained terminal result]

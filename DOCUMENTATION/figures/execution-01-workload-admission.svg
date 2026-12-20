@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="320" viewBox="0 0 1920 320" role="img" aria-labelledby="title desc">
+<title id="title">Workload admission and execution</title>
+<desc id="desc">Request, validate and snapshot, accepted, define and acquire resources, OnStart, executing, completion and cleanup, retained terminal result.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#798597" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <style>text{font-family:Arial,Helvetica,sans-serif;fill:#243145;text-anchor:middle;font-size:22px;font-weight:600}.edge{fill:none;stroke:#798597;stroke-width:1.8;marker-end:url(#arrow)}.node{fill:#FFF4D8;stroke:#A66B00;stroke-width:1.5}.icon{fill:none;stroke:#A66B00;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}</style>
+</defs>
+<rect width="1920" height="320" fill="white"/>
+<path class="edge" d="M190 120H290"/>
+<path class="edge" d="M430 120H530"/>
+<path class="edge" d="M670 120H770"/>
+<path class="edge" d="M910 120H1010"/>
+<path class="edge" d="M1150 120H1250"/>
+<path class="edge" d="M1390 120H1490"/>
+<path class="edge" d="M1630 120H1730"/>
+
+<circle cx="120" cy="120" r="56" fill="#EEF1F5" stroke="#536174" stroke-width="1.5"/>
+<g class="icon" style="stroke:#536174" transform="translate(120 120)"><path d="M-20 -27H10L23 -14V27H-20ZM10 -27V-14H23M-11 -5H12M-11 5H12M-11 15H3"/></g>
+<text x="120" y="217">Request</text>
+
+<circle class="node" cx="360" cy="120" r="56"/>
+<g class="icon" transform="translate(360 120)"><rect x="-25" y="-25" width="37" height="42" rx="3"/><path d="M-17 -11L-11 -5L0 -17M-17 5H2"/><rect x="-12" y="-12" width="37" height="39" rx="3" fill="#FFF4D8"/><path d="M-3 1H15M-3 10H15M-3 19H8"/></g>
+<text x="360" y="217">Validate and</text><text x="360" y="246">snapshot</text>
+
+<circle class="node" cx="600" cy="120" r="56"/>
+<g class="icon" transform="translate(600 120)"><rect x="-23" y="-27" width="46" height="54" rx="4"/><path d="M-13 -2L-3 8L15 -12"/></g>
+<text x="600" y="217">ACCEPTED</text>
+
+<circle class="node" cx="840" cy="120" r="56"/>
+<g class="icon" transform="translate(840 120)"><path d="M-27 -16L-11 -24L5 -16L-11 -8ZM-27 -16V4L-11 12L5 4V-16M-11 -8V12"/><rect x="3" y="4" width="26" height="24" rx="3" fill="#FFF4D8"/><path d="M9 4V-2C9 -13 23 -13 23 -2V4M16 13V20"/></g>
+<text x="840" y="217">Define and acquire</text><text x="840" y="246">resources</text>
+
+<circle class="node" cx="1080" cy="120" r="56"/>
+<g class="icon" transform="translate(1080 120)"><path d="M-7 -20L17 -4L-7 12ZM-25 -4H-12M-18 -11L-11 -4L-18 3M-14 24H24"/></g>
+<text x="1080" y="217">OnStart</text>
+
+<circle class="node" cx="1320" cy="120" r="56"/>
+<g class="icon" transform="translate(1320 120)"><rect x="-25" y="-25" width="50" height="50" rx="4"/><path d="M-8 -15L14 0L-8 15Z"/></g>
+<text x="1320" y="217">EXECUTING</text>
+
+<circle class="node" cx="1560" cy="120" r="56"/>
+<g class="icon" transform="translate(1560 120)"><path d="M-26 -9L-17 0L-3 -15M9 -23L24 -8M17 -15L-4 7M-4 7L-17 11L-3 25L2 12ZM5 24H26"/></g>
+<text x="1560" y="217">Completion and</text><text x="1560" y="246">cleanup</text>
+
+<circle class="node" cx="1800" cy="120" r="56"/>
+<g class="icon" transform="translate(1800 120)"><path d="M-24 -18H24V26H-24ZM-28 -27H28V-18H-28ZM-8 -6H8M-9 10L-2 17L11 3"/></g>
+<text x="1800" y="217">Retained terminal</text><text x="1800" y="246">result</text>
+</svg>

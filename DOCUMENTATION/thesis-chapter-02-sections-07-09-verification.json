@@ -1,0 +1,235 @@
+{
+  "scope": "Source checks and text-only LaTeX structure checks for thesis sections 2.7-2.9",
+  "compilation_performed": false,
+  "pdf_generation_performed": false,
+  "runtime_tests_performed": false,
+  "chapters": {
+    "07_execution.tex": {
+      "words_including_markup": 1029,
+      "placeholders": 4,
+      "references": [
+        "sec:architecture_v2_component_runtime",
+        "lst:architecture_task_resources",
+        "sec:architecture_v2_motion_and_geometry"
+      ],
+      "balanced_environments": true,
+      "balanced_braces": true
+    },
+    "08_skill_capabilities.tex": {
+      "words_including_markup": 1228,
+      "placeholders": 6,
+      "references": [
+        "tab:architecture_pickat_steps"
+      ],
+      "balanced_environments": true,
+      "balanced_braces": true
+    },
+    "09_cell_coordination.tex": {
+      "words_including_markup": 1036,
+      "placeholders": 5,
+      "references": [],
+      "balanced_environments": true,
+      "balanced_braces": true
+    }
+  },
+  "total_chapter_2_image_placeholders": 38,
+  "new_image_placeholders": 15,
+  "source_files": [
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU",
+      "sha256": "ce2503fc6b3c5a153110676e2713a6c16bfd8a113a93ee53f56fa5d4c7ba54cb",
+      "methods": [
+        "StartExecution",
+        "AcquireResources",
+        "ReleaseResources",
+        "OnLifecycleObserved"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E2_Sequence.TcPOU",
+      "sha256": "257a4a9d88507ed2d70850a7e3de244284b7ec4e1906b4079d67972bddff75d2",
+      "methods": [
+        "RegisterExecution",
+        "WaitForExecution",
+        "WaitForAll",
+        "SetStep",
+        "OnPauseExecution",
+        "ConfirmExecutionPaused",
+        "OnResumeExecution"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Resource/FB_U_Resource.TcPOU",
+      "sha256": "55c3df25149d4f3041a7702121ce62e875e91a76ac7f44b7d2952f9002b0ae46",
+      "methods": [
+        "DelegateResource",
+        "ReleaseResource"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E3_Skill.TcPOU",
+      "sha256": "5f88883f3c27ed43f2da7b52caca4983aa308a4beb4d463e3d5382b9824a6f41",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Procedures/FB_E3_Procedure.TcPOU",
+      "sha256": "a4dd7cf1c737a920b9faf14e86a7c6efb019f8eba5340bca9ab8e5c31727e31b",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Processes/FB_E3_Process.TcPOU",
+      "sha256": "1b41b9f6d619984cc9a92674734d7c76bb391249d9783e658ccd4fbe5408efb3",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU",
+      "sha256": "c3df2adaefc1bc5e429a231817fc46ab19a6fb7f5f2fd6e914eac65ab8eced2a",
+      "methods": [
+        "OnDefineResources",
+        "BuildTargets",
+        "OnAcceptParameters",
+        "OnStart",
+        "SubmitMove",
+        "OnExecute",
+        "ApprovePausedMotion"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PlaceAt.TcPOU",
+      "sha256": "a39a1dbf3db0e4a9b6b893f42ac065378649e65804d8b66ec8a06dc0d9acbec5",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DropAt.TcPOU",
+      "sha256": "a5fb502b2c46d55fc4030b15877c2ff0d765d148796079b83acfb67b15c1e74b",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickPlace.TcPOU",
+      "sha256": "4239cf9ef26650ec7e0cef5def17ae6ea2ff12b0067c7459d645bfffcf600288",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU",
+      "sha256": "6b641bb5bd944e6de7a96ca6dad93d214c24c2f5a2e329b72042211c95bbd1ec",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_FindObjectZ.TcPOU",
+      "sha256": "bc516e7b72b5afad3a815193184bc9d481f272337e51332fffa655c6e9b680ad",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute",
+        "SearchStep"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Unstack.TcPOU",
+      "sha256": "9454ba1ecbad45787397c7fda8ef8253ef093c1d15d72bc8b6c09095aa426827",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute",
+        "SearchStep"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DetectColor.TcPOU",
+      "sha256": "aa66a3b687d37e0d38206f73653c0671d882b6616e6b60d155204338cd27acd9",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Landmark.TcPOU",
+      "sha256": "7b4f5db68b851b6694662c84393e58c848d0436fcac33804d0bf3839d725605f",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute",
+        "ComputeFrame"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU",
+      "sha256": "4f373d58cde2c6ed2080edce47db8d34abcdcbd544a9fe3bc3c7915f84c987f2",
+      "methods": [
+        "OnDefineResources",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU",
+      "sha256": "6a00a51dc3ed95913fded14183eb070b6ea873316b5da77d2a93c238fb6ec128",
+      "methods": [
+        "RegisterDevice",
+        "RegisterProcess",
+        "CanStart",
+        "RequestStart",
+        "DriveStart",
+        "SetMode",
+        "RequestStop",
+        "DriveStop",
+        "RequestReset",
+        "DriveReset",
+        "RequestContinue",
+        "GetEffectiveSpeedOverride",
+        "PollCellRequest",
+        "Cyclic",
+        "PollComponents"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/DUTs/ST_Settings_Cell.TcDUT",
+      "sha256": "203ae30d481b6a5e03f45d7712a03ec1286b4ec4a5a519bb115a112592a48c0e",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/DUTs/E_CellMode.TcDUT",
+      "sha256": "42649a9af605329ac1df6dfea24cca96b5891cf41857c331971ce64b51399a3b",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/POUs/MAIN.TcPOU",
+      "sha256": "7a9ca930df57c348ee509b668210cc5ebfaeec2ba1e863ad5c90748592d67ace",
+      "methods": [
+        "InitializeApplication",
+        "ApplyInputs",
+        "ServicePickRequests",
+        "ServicePickPermitLoss"
+      ]
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_SETTINGS.TcGVL",
+      "sha256": "8c130ef96f41858a275346b1cfd7031501a856cd023ac71cf0570342c7a3dee6",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_RUNTIME.TcGVL",
+      "sha256": "e5ac2eca23a062c5390a14d73c3b704f70a8907d4f6741c44323abfbb8840922",
+      "methods": []
+    }
+  ],
+  "checks": {
+    "pickat_resource_listing_matches_source": true,
+    "new_references_resolve_in_chapter_2": true,
+    "all_38_placeholders_have_image_briefs": true,
+    "new_sections_without_visible_version_comparisons_or_inspection_prose": true
+  },
+  "limits": [
+    "Checks concern source behavior, not commissioning or a successful build.",
+    "The complete cell wiring is not claimed as implemented in MAIN.",
+    "The saved-joint capability discussed earlier remains a planned addition, not a skill prerequisite."
+  ]
+}

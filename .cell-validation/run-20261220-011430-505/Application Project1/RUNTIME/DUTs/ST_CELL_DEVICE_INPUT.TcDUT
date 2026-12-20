@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+  <DUT Name="ST_CELL_DEVICE_INPUT" Id="{bfec1226-fd2d-51cf-8f0d-3fa5ed9f91ea}">
+    <Declaration><![CDATA[TYPE ST_CELL_DEVICE_INPUT :
+STRUCT
+    bEnabled, bMotionPermitted, bRemoteAuthority, bExclusiveProgramControl : BOOL;
+    bPowerEnable, bPowerOnRequest, bBrakeReleaseRequest, bPowerOffRequest : BOOL;
+    bResetPermitted, bActivateRequest, bDeactivateRequest : BOOL;
+    bNativeFeedbackValid, bHomedFeedback, bControllerDisabledConfirmed : BOOL;
+    nNativeSampleSequence, nDriveErrorCode, nDriveErrorSubCode : UDINT;
+    bPhysicalToolConfirmed, bTCPConfirmed, bToolFeedbackValid : BOOL;
+    nMountedToolSlot : UINT;
+    bGripLevelConfirmed, bGripperIOCommissioned, bActuationPermitted : BOOL;
+    bGripFeedback, bReleaseFeedback, bActuatorStopped : BOOL;
+    bInitialOutputValid, bInitialOutputLevel : BOOL;
+    bPartFeedbackValid, bPartHeld : BOOL;
+    bButtonFeedbackValid, bButtonPressed, bRetractPermitted, bPressGeometryConfirmed : BOOL;
+    bSearchSensorValid, bObjectDetected, bSearchRetractPermitted : BOOL;
+    bSkillPermit, bParametersConfirmed : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

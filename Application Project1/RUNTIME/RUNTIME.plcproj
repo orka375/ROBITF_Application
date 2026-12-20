@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version="1.0"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
   <PropertyGroup>
     <FileVersion>1.0.0.0</FileVersion>
     <SchemaVersion>2.0</SchemaVersion>
@@ -33,6 +33,42 @@
     <Compile Include="POUs\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="DUTs\ST_CELL_DEVICE_INPUT.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\ST_MECA_NATIVE_IN.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\ST_MECA_NATIVE_OUT.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\ST_CellMotionProfile.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_CellMoveTo.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_CellGripRelease.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_CellThreePoints.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_CellPressButton.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <PlaceholderReference Include="Tc2_MC2">
+      <DefaultResolution>Tc2_MC2, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_MC2</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="JSC_MC_Lib">
+      <DefaultResolution>JSC_MC_Lib, * (Jenny Science AG)</DefaultResolution>
+      <Namespace>Jenny_Science_Motion_Control_Library_TwinCAT3</Namespace>
+    </PlaceholderReference>
+    <Compile Include="POUs\FB_CellMotionProfile.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_CellRobotUR.TcPOU" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="DUTs" />
@@ -84,11 +120,31 @@
       <SubType>Content</SubType>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <PlaceholderResolution Include="ADAPTER">
+      <Resolution>ADAPTER, 0.1.0.11 (Robitf)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="COMMON">
+      <Resolution>COMMON, 0.1.0.11 (Robitf)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="CORE">
+      <Resolution>CORE, 0.1.0.11 (Robitf)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="DEVICES">
+      <Resolution>DEVICES, 0.1.0.11 (Robitf)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="EXECUTION">
+      <Resolution>EXECUTION, 0.1.0.11 (Robitf)</Resolution>
+    </PlaceholderResolution>
+    <PlaceholderResolution Include="FEATURES">
+      <Resolution>FEATURES, 0.1.0.11 (Robitf)</Resolution>
+    </PlaceholderResolution>
+  </ItemGroup>
   <ProjectExtensions>
     <PlcProjectOptions>
       <XmlArchive>
-  <Data>
-    <o xml:space="preserve" t="OptionKey">
+        <Data>
+          <o xml:space="preserve" t="OptionKey">
       <v n="Name">"&lt;ProjectRoot&gt;"</v>
       <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
         <v>{192FAD59-8248-4824-A8DE-9177C94C195A}</v>
@@ -161,14 +217,14 @@
       </d>
       <d n="Values" t="Hashtable" />
     </o>
-  </Data>
-  <TypeList>
-    <Type n="Boolean">System.Boolean</Type>
-    <Type n="Hashtable">System.Collections.Hashtable</Type>
-    <Type n="OptionKey">{54dd0eac-a6d8-46f2-8c27-2f43c7e49861}</Type>
-    <Type n="String">System.String</Type>
-  </TypeList>
-</XmlArchive>
+        </Data>
+        <TypeList>
+          <Type n="Boolean">System.Boolean</Type>
+          <Type n="Hashtable">System.Collections.Hashtable</Type>
+          <Type n="OptionKey">{54dd0eac-a6d8-46f2-8c27-2f43c7e49861}</Type>
+          <Type n="String">System.String</Type>
+        </TypeList>
+      </XmlArchive>
     </PlcProjectOptions>
   </ProjectExtensions>
 </Project>

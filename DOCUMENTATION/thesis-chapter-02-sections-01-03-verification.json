@@ -1,0 +1,152 @@
+{
+  "scope": "Thesis sections 2.1-2.3: source inspection and literal listing checks; no PLC build or runtime validation",
+  "listing_checks": [
+    {
+      "chapter": "01_architecture.tex",
+      "listing_matches_MAIN_InitializeApplication": true
+    },
+    {
+      "chapter": "03_settings_and_requests.tex",
+      "listing_matches_MAIN_InitializeApplication": true
+    }
+  ],
+  "files": [
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU",
+      "sha256": "909e6d8c9a48243391516e51f619cca91cfe15bed95208137b80277c266c1490"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/StateMachine/FB_U_TransitionManager.TcPOU",
+      "sha256": "73c4c25df588aabcaae60edb174ad18d916c8f8d30bd0ebcc01de58817803720"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Request/FB_U_RequestManager.TcPOU",
+      "sha256": "2d63405ce9a0859c3afcab2990f478b30c3a2eff67bf6172495598a2671c2f40"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU",
+      "sha256": "ce2503fc6b3c5a153110676e2713a6c16bfd8a113a93ee53f56fa5d4c7ba54cb"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E2_Sequence.TcPOU",
+      "sha256": "257a4a9d88507ed2d70850a7e3de244284b7ec4e1906b4079d67972bddff75d2"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E3_Skill.TcPOU",
+      "sha256": "5f88883f3c27ed43f2da7b52caca4983aa308a4beb4d463e3d5382b9824a6f41"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Procedures/FB_E3_Procedure.TcPOU",
+      "sha256": "a4dd7cf1c737a920b9faf14e86a7c6efb019f8eba5340bca9ab8e5c31727e31b"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Processes/FB_E3_Process.TcPOU",
+      "sha256": "1b41b9f6d619984cc9a92674734d7c76bb391249d9783e658ccd4fbe5408efb3"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU",
+      "sha256": "c3df2adaefc1bc5e429a231817fc46ab19a6fb7f5f2fd6e914eac65ab8eced2a"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A4_Robot_UR.TcPOU",
+      "sha256": "d963ee98111f6067efd2f21739586d7bb3cfb94b63d4c3c10fd8aff3a19d289f"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU",
+      "sha256": "ddb2d24dab490e17bd5aca30912cc55c7a5c1696c8a57c64c8d3bb6c134afbb8"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Robot.TcPOU",
+      "sha256": "e28be0488a17b73d5e0b77543e174d907976cf16195b0ca20cc4d4a395e80eee"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/ADAPTER.plcproj",
+      "sha256": "09e10c7433b63731e6a5cbba4cd5d95da1ba15dee8cff6bd8a7b1f650c9274b1"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/CELL.plcproj",
+      "sha256": "ad42151ea0ecc3725463f1ca1ce1ad0aafc0ceaa6afc4e21582cc4db029afb7b"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/COMMON.plcproj",
+      "sha256": "174a4ec9507b302ed2b21c663bea53e2f40b7d53174231a67cdd72ff79cc3ef4"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/CORE.plcproj",
+      "sha256": "445a763807231fc320f8fe7e968519aac20a2aa8a714f7bf47de95f1f9aa1b7b"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/DEVICES.plcproj",
+      "sha256": "f483f22978811d7495bab29ef253d1c9afd559412dd42c36b2a3155fe40924e6"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/EXECUTION.plcproj",
+      "sha256": "f6c2fb95edd47809ac3d913b4111fae505043df94ef264b578c3d347a094fd87"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/FEATURES.plcproj",
+      "sha256": "75a1c1ee6ed610828e7f69a0d67ef586180ffa8c3b80251ad5e3006ce632f277"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/POUs/MAIN.TcPOU",
+      "sha256": "7a9ca930df57c348ee509b668210cc5ebfaeec2ba1e863ad5c90748592d67ace"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_SETTINGS.TcGVL",
+      "sha256": "8c130ef96f41858a275346b1cfd7031501a856cd023ac71cf0570342c7a3dee6"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_RUNTIME.TcGVL",
+      "sha256": "e5ac2eca23a062c5390a14d73c3b704f70a8907d4f6741c44323abfbb8840922"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/PlcTask.TcTTO",
+      "sha256": "9504f6fcadd8cc0398646c8918b98e58d5a10cd11bb7f091b5ffe747ba3c37a1"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_UR.TcDUT",
+      "sha256": "17757c43399a9dfa3d8b14d1a3876d80e22c3b4a6d5c2e3666200c298bebad63"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Robot.TcDUT",
+      "sha256": "d22644ef210174a9f4b87175404a84a5f480f9d5ea17691144e5b3362443975c"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_MotionDevice.TcDUT",
+      "sha256": "6593aa5384c9a5fe7df4e723f1b519720848ccdf59d4e75b07d85eb27a888f8d"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Request/ST_Request.TcDUT",
+      "sha256": "98b2f195ba816e548963b64086006b97cb26d38014db25f8152a5844220e8ed8"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Execution/ST_ExecutionRequest.TcDUT",
+      "sha256": "178946f105bfa7a37f8db16634f3db6b879c26eed32141aedf4cf7bcf1b00814"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Execution/ST_ExecutionReceipt.TcDUT",
+      "sha256": "6283a1186ad3d0376b260cc98f2a40b75694a19733605bf394041e0e94be3644"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Component/ST_SetupContext.TcDUT",
+      "sha256": "331bf587e29699e91c1a5432a450c6952e5970858517429ede0b043d7d0d8e45"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/StateMachine/ST_CycleContext.TcDUT",
+      "sha256": "380081d2734d1db666ca055091aa52adebbb94978dd3646b25b7e7b6b371257f"
+    }
+  ],
+  "editorial_scope": "Plain-English revision; demonstrator context, two short illustrative source excerpts, ten image placeholders; full application setup remains in progress",
+  "placeholder_labels": [
+    "fig:architecture_system_overview",
+    "fig:architecture_robot_features",
+    "fig:architecture_robot_connections",
+    "fig:architecture_component_states",
+    "fig:architecture_skill_activity",
+    "fig:architecture_cycle_order",
+    "fig:architecture_settings_connections",
+    "fig:architecture_parameter_snapshot",
+    "fig:architecture_request_ids",
+    "fig:architecture_request_completion"
+  ]
+}

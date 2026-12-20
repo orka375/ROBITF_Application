@@ -1,35 +1,192 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<?xml version="1.0" ?><TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
   <GVL Name="GVL_RUNTIME" Id="{6c75be1f-14f9-a985-4335-e20fc1f4d155}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 VAR_GLOBAL
-    // Inputs supplied by the application / commissioned IO; not OPC UA command tags.
-    bHardwareEnabled : BOOL;
-    bActivate : BOOL;
-    bMotionPermitted : BOOL;
-    bExclusiveProgramControl : BOOL;
-    bSafetyInputsValid : BOOL;
+    // All permissions and native evidence are supplied by commissioned application IO, never OPC writes.
+    bHardwareEnabled, bActivate, bSafetyInputsValid, bDoorClosed, bCellReady : BOOL;
     bEStopActive : BOOL := TRUE;
-    bSoftwareStopActive : BOOL;
-    bPowerOnRequest : BOOL;
-    bBrakeReleaseRequest : BOOL;
-    bPowerOffRequest : BOOL;
-
-    bPhysicalToolConfirmed : BOOL;
-    bTCPConfirmed : BOOL; // Independent confirmation of actual UR controller TCP vs configured offset.
-    bGripperIOCommissioned : BOOL;
-    bGripperActuationPermitted : BOOL;
-    bGripperFeedbackValid : BOOL;
-    bGripFeedback : BOOL;
-    bReleaseFeedback : BOOL;
-    bActuatorStopped : BOOL;
-    bObjectEvidenceValid : BOOL;
-    bObjectConfirmed : BOOL;
-
-    bPickParametersConfirmed : BOOL;
-    bApplicationPickPermit : BOOL;
-    bHmiControlPermitted : BOOL;
-
+    bSoftwareStopActive, bHmiControlPermitted : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    bSoftwareStopLatched : BOOL;
+    bAlphaSafeButton, bCharlieSafeButton : BOOL;
+    bCharlieInterlockValid, bCharlieZoneGranted, bFoxtrottZoneGranted, bCellResetActive : BOOL;
+    bSoftwareStopResetRequest : BOOL;
+    bEnableSimulation : BOOL;
+    IN_UR_ALPHA : ST_CELL_DEVICE_INPUT;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_UR_ALPHA : COMMON.ST_ComponentStatus;
+    IN_MECA_CHARLIE : ST_CELL_DEVICE_INPUT;
+    NATIVE_IN_MECA_CHARLIE : ST_MECA_NATIVE_IN;
+    NATIVE_OUT_MECA_CHARLIE : ST_MECA_NATIVE_OUT;
+    bOutputValid_TOOL_EMAG : BOOL;
+    bOutput_TOOL_EMAG : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_MECA_CHARLIE : COMMON.ST_ComponentStatus;
+    IN_AXIS_DELTA : ST_CELL_DEVICE_INPUT;
+    NATIVE_AXIS_DELTA : Tc2_MC2.AXIS_REF;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_AXIS_DELTA : COMMON.ST_ComponentStatus;
+    IN_AXIS_FOXTROTT : ST_CELL_DEVICE_INPUT;
+    NATIVE_AXIS_FOXTROTT : Jenny_Science_Motion_Control_Library_TwinCAT3.JS_MC_Init;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_AXIS_FOXTROTT : COMMON.ST_ComponentStatus;
+    IN_CAMERA_VERISENS : ST_CELL_DEVICE_INPUT;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_CAMERA_VERISENS : COMMON.ST_ComponentStatus;
+    IN_UR_SIM : ST_CELL_DEVICE_INPUT;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_UR_SIM : COMMON.ST_ComponentStatus;
+    IN_MECA_SIM : ST_CELL_DEVICE_INPUT;
+    NATIVE_IN_MECA_SIM : ST_MECA_NATIVE_IN;
+    NATIVE_OUT_MECA_SIM : ST_MECA_NATIVE_OUT;
+    bOutputValid_TOOL_MS_EMAG : BOOL;
+    bOutput_TOOL_MS_EMAG : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_MECA_SIM : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_Drop : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_LM : COMMON.ST_ComponentStatus;
+    bPalletVerifiedEmpty_S_A_P : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_Pick : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_PP : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_PB : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_Place : COMMON.ST_ComponentStatus;
+    bJointTargetValid_S_A_GoTo : BOOL;
+    stJointTarget_S_A_GoTo : COMMON.ST_Joint6;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_GoTo : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_A_3Points : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_GRIP_GIMATIC : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_CT : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_Drop : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_FZ : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_Pick : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_PP : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_PB : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_US : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_Place : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_C_GoTo : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_GRIP_EMAG : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_D_MT : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_F_MT : COMMON.ST_ComponentStatus;
+    nClassificationExecutionId : ULINT;
+    bClassificationValid : BOOL;
+    eClassifiedColor : COMMON.E_DiscColor;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_V_DetectDiscType : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_SIM_Drop : COMMON.ST_ComponentStatus;
+    bPalletVerifiedEmpty_S_SIM_P : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_SIM_Pick : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_SIM_PP : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_SIM_PB : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_SIM_Place : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_GRIP_SIM_GIMATIC : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_CT : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_Drop : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_FZ : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_Pick : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_PP : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_PB : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_US : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_MS_Place : COMMON.ST_ComponentStatus;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    STATUS_S_GRIP_MS_EMAG : COMMON.ST_ComponentStatus;
+    // Independently commissioned docking, camera calibration and correlated vision response.
+    bAlphaDocked, bLandmarkCalibrationConfirmed : BOOL;
+    bLandmarkApproachCommissioned : BOOL; // Optional V1 final approach only after path verification.
+    // Tool changer request is addressed by execution/context. The machine owns physical IO and TCP verification.
+    S_C_CT_bToolChangePermit : BOOL;
+    S_C_CT_nTargetToolSlot : UINT; // 0 selects the source ToolName.
+    S_C_CT_bChangerClearOfPart : BOOL; // Commissioned independent confirmation, not an HMI override.
+    // Tool changer request is addressed by execution/context. The machine owns physical IO and TCP verification.
+    S_MS_CT_bToolChangePermit : BOOL;
+    S_MS_CT_nTargetToolSlot : UINT; // 0 selects the source ToolName.
+    S_MS_CT_bChangerClearOfPart : BOOL; // Commissioned independent confirmation, not an HMI override.
+    S_MS_CT_bSharedPhysicalAxisConfirmed : BOOL;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '1'}
+    HMI_MESSENGER_S : COMMON.ST_HMI_MESSENGER_S;
+    {attribute 'OPC.UA.DA' := '1'}
+    {attribute 'OPC.UA.DA.Access' := '3'}
+    HMI_MESSENGER_C : COMMON.ST_HMI_MESSENGER_C;
     // Local PLC command edges. HMI uses the PICK V2 mailbox and its own caller ID.
     bExecutePick : BOOL;
     bPausePick : BOOL;
@@ -41,12 +198,7 @@ VAR_GLOBAL
     {attribute 'OPC.UA.DA' := '1'}
     {attribute 'OPC.UA.DA.Access' := '1'}
     HMI_RUNTIME_S : ST_RUNTIME_STATUS;
-    {attribute 'OPC.UA.DA' := '1'}
-    {attribute 'OPC.UA.DA.Access' := '1'}
-    HMI_MESSENGER_S : COMMON.ST_HMI_MESSENGER_S;
-    {attribute 'OPC.UA.DA' := '1'}
-    {attribute 'OPC.UA.DA.Access' := '3'}
-    HMI_MESSENGER_C : COMMON.ST_HMI_MESSENGER_C;
+    bStopThreePoints : BOOL;
 END_VAR
 ]]></Declaration>
   </GVL>

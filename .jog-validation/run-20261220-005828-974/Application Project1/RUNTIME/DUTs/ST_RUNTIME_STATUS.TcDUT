@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+  <DUT Name="ST_RUNTIME_STATUS" Id="{2b19b445-ae48-5008-bbc1-0e53289aa5a2}">
+    <Declaration><![CDATA[{attribute 'OPC.UA.DA.StructuredType' := '1'}
+TYPE ST_RUNTIME_STATUS :
+STRUCT
+    bInitialized : BOOL;
+    bInitializationFailed : BOOL;
+    sInitializationError : STRING(255);
+    bConfigured : BOOL;
+    bConnectionRequested : BOOL;
+    bFeaturesStarted : BOOL;
+    bCommunicationStarted : BOOL;
+    bGripperStarted : BOOL;
+    bToolSelected : BOOL;
+    bRobotStarted : BOOL;
+    bPickStarted : BOOL;
+    bPickPermitted : BOOL;
+    bLifecycleRequestFailed : BOOL;
+    sLifecycleError : STRING(255);
+    stLifecycleReceipt : COMMON.ST_RequestReceipt;
+    stLifecycleResult : COMMON.ST_RequestResult;
+    nLifecyclePending : UINT;
+    bRearmAccepted : BOOL;
+    stGripperStopReceipt : COMMON.ST_RequestReceipt;
+    stPickReceipt : COMMON.ST_ExecutionReceipt;
+    stPickStopReceipt : COMMON.ST_RequestReceipt;
+    stPickExecution : COMMON.ST_ExecutionControlStatus;
+    stPickResult : COMMON.ST_ExecutionResult;
+    bContinuationApproved : BOOL;
+    stPickSequence : COMMON.ST_SequenceContext;
+    bPickActive : BOOL;
+    bLocalPickOwnsExecution : BOOL;
+    bHmiPickOwnsExecution : BOOL;
+    bGripperOutputPending : BOOL;
+    nGripperOutputExecutionId : ULINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

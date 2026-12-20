@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.21">
+  <GVL Name="GVL_SETTINGS" Id="{11a09f9c-c026-6c1f-f074-67f256a031dc}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL CONSTANT
+    nApplicationId : UDINT := 1;
+    nHmiCallerId : UDINT := 2;
+    nRobotId : UDINT := 100; // 101..105 reserved for integrated features
+    nGripperId : UDINT := 200;
+    nPickId : UDINT := 300;
+    tCycleTime : TIME := T#10MS; // PlcTask.TcTTO = 10000 us
+END_VAR
+
+VAR_GLOBAL
+    GlobalSpeedOverride : LREAL := 100.0; // One cell-wide velocity percentage.
+    SET_UR_ALPHA : COMMON.ST_Settings_UR := (
+        bAutoConfigure := TRUE,
+        bEnabled := TRUE,
+        nMaxAutoRecoveryAttempts := 3,
+        nHmiCallerId := 2,
+        sHomePoint := 'HOME',
+        sSafePoint := 'SAFE',
+        bEnableJog := TRUE,
+        bUseInstallationPose := TRUE,
+        InstallationPose := (x := 1000.0, y := 500.0),
+        COMM := (bAutoConfigure := TRUE, nHmiCallerId := 2,
+                 sRobotIP := '192.168.250.200', tCommandExecutionTimeout := T#60S),
+        // Keep defaults inside the existing UR transport commissioning limits.
+        MOTION := (bAutoConfigure := TRUE, nHmiCallerId := 2,
+                   DefaultLinearVelocity := 25.0, DefaultLinearAcceleration := 100.0,
+                   DefaultJointVelocity := 0.1, DefaultJointAcceleration := 0.2,
+                   Limits := (bEnforceJoints := TRUE,
+                     stJointMin := (joint1 := -6.283185307180, joint2 := -6.283185307180,
+                                    joint3 := -2.792526803191, joint4 := -6.283185307180,
+                                    joint5 := -6.283185307180, joint6 := -6.283185307180),
+                     stJointMax := (joint1 := 6.283185307180, joint2 := 6.283185307180,
+                                    joint3 := 2.792526803191, joint4 := 6.283185307180,
+                                    joint5 := 6.283185307180, joint6 := 6.283185307180))),
+        SAFETY := (bAutoConfigure := TRUE, nHmiCallerId := 2),
+        PM := (bAutoConfigure := TRUE, nHmiCallerId := 2),
+        // Jog dynamics stay within COMM's commissioned UR transport limits.
+        // PLC angles are radians; the HMI displays 10 degree steps.
+        JOG := (bAutoConfigure := TRUE, nHmiCallerId := 2,
+                fLinearStep := 10.0, fAngularStep := 0.17453292519943295,
+                fJointStep := 0.17453292519943295,
+                fLinearVelocity := 25.0, fAngularVelocity := 0.1,
+                fJointVelocity := 0.1,
+                fLinearAcceleration := 100.0, fAngularAcceleration := 0.2,
+                eFrame := COMMON.E_RefFrame.BRF));
+
+    // Commission pin, polarity and measured TCP before enabling the gripper.
+    SET_GRIPPER : COMMON.ST_Settings_GripperRobot := (
+        bAutoConfigure := TRUE, bEnabled := TRUE, nHmiCallerId := 2,
+        nOutputPin := 0, bGripLevel := TRUE);
+
+    SET_PICK : COMMON.ST_Settings_Executable := (
+        bAutoConfigure := TRUE, nHmiCallerId := 2);
+
+    // Named point is taught/loaded in the robot PointManager, never an assumed zero pose.
+    PICK_PARAM : COMMON.ST_ManipulationParameters := (
+        sTargetPoint := 'PICK', bUseExplicitTarget := FALSE,
+        eApproachDirection := COMMON.E_Directions.Zplus,
+        fApproachDistance := 50.0, fFastVelocity := 25.0, fSlowVelocity := 10.0,
+        fAcceleration := 100.0, fApproachJointVelocity := 0.1,
+        fApproachJointAcceleration := 0.2, tStepTimeout := T#30S,
+        bReturnHome := FALSE);
+    bRequireObjectFeedback : BOOL := TRUE;
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

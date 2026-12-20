@@ -1,61 +1,1441 @@
-<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<?xml version="1.0" ?><TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
   <GVL Name="GVL_SETTINGS" Id="{11a09f9c-c026-6c1f-f074-67f256a031dc}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 VAR_GLOBAL CONSTANT
     nApplicationId : UDINT := 1;
     nHmiCallerId : UDINT := 2;
-    nRobotId : UDINT := 100; // 101..105 reserved for integrated features
-    nGripperId : UDINT := 200;
-    nPickId : UDINT := 300;
-    tCycleTime : TIME := T#10MS; // PlcTask.TcTTO = 10000 us
+    nRobotId : UDINT := 100;
+    nGripperId : UDINT := 110;
+    nPickId : UDINT := 124;
+    nLifecycleCapacity : UINT := 128;
+    tCycleTime : TIME := T#10MS;
 END_VAR
-
 VAR_GLOBAL
+    GlobalSpeedOverride : LREAL := 100.0;
+    // Source camera metadata. Empty parameter-file path intentionally performs no file load.
+    nCameraHmiIndex : UINT := 5;
+    bCameraUseParamFile : BOOL := TRUE;
+    sCameraParameterFile : STRING(255) := '';
+    nCameraRobotFlangeLink : UINT := 6;
+    CELL_UR_ALPHA : ST_CellMotionProfile := (
+    nHmiIndex := 1,
+    fLinearStandStillLimit := 0.5,
+    fAngularStandStillLimit := 0.002,
+    fSafePositionTolerance := 0.01745,
+    fHomingVelocity := 10.0,
+    fDefaultDeceleration := 0.0,
+    fDefaultJerk := 0.0,
+    fPositionTolerance := 0.0,
+    stManualSecurePosition := (
+        joint1 := 0.0,
+        joint2 := -1.5708,
+        joint3 := 1.5708,
+        joint4 := -1.5708,
+        joint5 := -1.5708,
+        joint6 := 0.0
+    ),
+    bRequireHomedForPositioning := FALSE
+);
     SET_UR_ALPHA : COMMON.ST_Settings_UR := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    bEnabled := TRUE,
+    nMaxAutoRecoveryAttempts := 3,
+    sHomePoint := 'HOME',
+    sSafePoint := 'SAFE',
+    bUseInstallationPose := TRUE,
+    InstallationPose := (
+        x := 1000.0,
+        y := 500.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    COMM := (
         bAutoConfigure := TRUE,
-        bEnabled := TRUE,
-        nMaxAutoRecoveryAttempts := 3,
         nHmiCallerId := 2,
-        sHomePoint := 'HOME',
-        sSafePoint := 'SAFE',
-        bEnableJog := FALSE,
-        bUseInstallationPose := TRUE,
-        InstallationPose := (x := 1000.0, y := 500.0),
-        COMM := (bAutoConfigure := TRUE, nHmiCallerId := 2,
-                 sRobotIP := '192.168.250.2', tCommandExecutionTimeout := T#60S),
-        // Keep defaults inside the existing UR transport commissioning limits.
-        MOTION := (bAutoConfigure := TRUE, nHmiCallerId := 2,
-                   DefaultLinearVelocity := 25.0, DefaultLinearAcceleration := 100.0,
-                   DefaultJointVelocity := 0.1, DefaultJointAcceleration := 0.2,
-                   Limits := (bEnforceJoints := TRUE,
-                     stJointMin := (joint1 := -6.283185307180, joint2 := -6.283185307180,
-                                    joint3 := -2.792526803191, joint4 := -6.283185307180,
-                                    joint5 := -6.283185307180, joint6 := -6.283185307180),
-                     stJointMax := (joint1 := 6.283185307180, joint2 := 6.283185307180,
-                                    joint3 := 2.792526803191, joint4 := 6.283185307180,
-                                    joint5 := 6.283185307180, joint6 := 6.283185307180))),
-        SAFETY := (bAutoConfigure := TRUE, nHmiCallerId := 2),
-        PM := (bAutoConfigure := TRUE, nHmiCallerId := 2),
-        JOG := (bAutoConfigure := TRUE, nHmiCallerId := 2));
-
-    // Commission pin, polarity and measured TCP before enabling the gripper.
+        sRobotIP := '192.168.250.2',
+        tCommandExecutionTimeout := T#60S,
+        fMaxLinearVelocity := 200/1000.0,
+        fMaxLinearAcceleration := 1000/1000.0,
+        fMaxJointVelocity := 1.6,
+        fMaxJointAcceleration := 2,
+        fStopVelocityTolerance := 0.002
+    ),
+    MOTION := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        DefaultLinearVelocity := 200,
+        DefaultLinearAcceleration := 1000,
+        DefaultJointVelocity := 1.6,
+        DefaultJointAcceleration := 2,
+        Limits := (
+            bEnforceJoints := TRUE,
+            stJointMin := (
+                joint1 := -6.283185307180,
+                joint2 := -6.283185307180,
+                joint3 := -2.792526803191,
+                joint4 := -6.283185307180,
+                joint5 := -6.283185307180,
+                joint6 := -6.283185307180
+            ),
+            stJointMax := (
+                joint1 := 6.283185307180,
+                joint2 := 6.283185307180,
+                joint3 := 2.792526803191,
+                joint4 := 6.283185307180,
+                joint5 := 6.283185307180,
+                joint6 := 6.283185307180
+            )
+        )
+    ),
+    PM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    SAFETY := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    JOG := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        fLinearStep := 10.0,
+        fAngularStep := 0.17453292519943295,
+        fJointStep := 0.17453292519943295,
+        fLinearVelocity := 25.0,
+        fAngularVelocity := 0.1,
+        fJointVelocity := 0.1,
+        fLinearAcceleration := 100.0,
+        fAngularAcceleration := 0.2,
+        eFrame := COMMON.E_RefFrame.BRF
+    ),
+    bEnableJog := TRUE
+);
     SET_GRIPPER : COMMON.ST_Settings_GripperRobot := (
-        bAutoConfigure := TRUE, bEnabled := TRUE, nHmiCallerId := 2,
-        nOutputPin := 0, bGripLevel := TRUE);
-
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 170,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 20.0/180.0*3.1415
+    ),
+    bGripLevel := FALSE,
+    nOutputPin := 0
+);
+    SET_TOOL_TeachTool : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 70,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    )
+);
+    SET_TOOL_CAMERA : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 90.0,
+        y := 25.0,
+        z := 48.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    )
+);
+    CELL_MECA_CHARLIE : ST_CellMotionProfile := (
+    nHmiIndex := 2,
+    fLinearStandStillLimit := 1.0,
+    fAngularStandStillLimit := 0.005,
+    fSafePositionTolerance := 0.02618,
+    fHomingVelocity := 50.0,
+    fDefaultDeceleration := 0.0,
+    fDefaultJerk := 0.0,
+    fPositionTolerance := 0.0,
+    stManualSecurePosition := (
+        joint1 := 0.0,
+        joint2 := -0.7854,
+        joint3 := 1.5708,
+        joint4 := 0.0,
+        joint5 := 0.7854,
+        joint6 := 0.0
+    ),
+    bRequireHomedForPositioning := FALSE
+);
+    SET_MECA_CHARLIE : COMMON.ST_Settings_Mecademic := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    bEnabled := TRUE,
+    nMaxAutoRecoveryAttempts := 2,
+    sHomePoint := 'HOME',
+    sSafePoint := 'SAFE',
+    bUseInstallationPose := TRUE,
+    InstallationPose := (
+        x := -500.0,
+        y := 750.0,
+        z := 250.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 3.14159265
+    ),
+    COMM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        fStopVelocityTolerance := 0.005,
+        fCartesianLinearLimit := 130.0,
+        fJointVelocityLimitPct := 50.0,
+        fJointAccelerationPct := 50.0,
+        fCartesianAccelerationPct := 50.0,
+        fCartesianAngularLimitDegS := 50.0
+    ),
+    MOTION := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        DefaultLinearVelocity := 130.0,
+        DefaultLinearAcceleration := 600.0,
+        DefaultJointVelocity := 3,
+        DefaultJointAcceleration := 2.0,
+        Limits := (
+            bEnforceJoints := TRUE,
+            stJointMin := (
+                joint1 := -3.054326190990,
+                joint2 := -1.221730476396,
+                joint3 := -2.356194490192,
+                joint4 := -2.967059728390,
+                joint5 := -2.007128639793,
+                joint6 := -628.318530717959
+            ),
+            stJointMax := (
+                joint1 := 3.054326190990,
+                joint2 := 1.570796326795,
+                joint3 := 1.221730476396,
+                joint4 := 2.967059728390,
+                joint5 := 2.007128639793,
+                joint6 := 628.318530717959
+            )
+        )
+    ),
+    PM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    SAFETY := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    JOG := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    )
+);
+    SET_TOOL_EMAG : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 25.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    bGripLevel := FALSE
+);
+    SET_TOOL_SENS : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := -20,
+        y := -20,
+        z := 25.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    )
+);
+    CELL_AXIS_DELTA : ST_CellMotionProfile := (
+    nHmiIndex := 3,
+    fLinearStandStillLimit := 0.5,
+    fAngularStandStillLimit := 0.001,
+    fSafePositionTolerance := 1.0,
+    fHomingVelocity := 20.0,
+    fDefaultDeceleration := 100.0,
+    fDefaultJerk := 1000.0,
+    fPositionTolerance := 0.1,
+    stManualSecurePosition := (
+        joint1 := 20.0,
+        joint2 := 0.0,
+        joint3 := 0.0,
+        joint4 := 0.0,
+        joint5 := 0.0,
+        joint6 := 0.0
+    ),
+    bRequireHomedForPositioning := FALSE
+);
+    SET_AXIS_DELTA : COMMON.ST_Settings_Beckhoff := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    bEnabled := TRUE,
+    nMaxAutoRecoveryAttempts := 3,
+    sHomePoint := 'HOME',
+    sSafePoint := 'SAFE',
+    COMM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        fStopVelocityTolerance := 0.5,
+        fStopDeceleration := 100.0
+    ),
+    MOTION := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        DefaultLinearVelocity := 50.0,
+        DefaultLinearAcceleration := 100.0,
+        DefaultJointVelocity := 50.0,
+        DefaultJointAcceleration := 100.0,
+        Limits := (
+            bAxis := TRUE,
+            bEnforceAxis := TRUE,
+            fAxisMin := 0.0,
+            fAxisMax := 400.0,
+            fMaxVelocity := 150.0,
+            fMaxAcceleration := 500.0,
+            fMaxDeceleration := 500.0,
+            fMaxJerk := 5000.0
+        )
+    ),
+    PM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    SAFETY := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    JOG := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    )
+);
+    CELL_AXIS_FOXTROTT : ST_CellMotionProfile := (
+    nHmiIndex := 4,
+    fLinearStandStillLimit := 0.5,
+    fAngularStandStillLimit := 0.001,
+    fSafePositionTolerance := 0.5,
+    fHomingVelocity := 5.0,
+    fDefaultDeceleration := 100.0,
+    fDefaultJerk := 1000.0,
+    fPositionTolerance := 0.1,
+    stManualSecurePosition := (
+        joint1 := 10.0,
+        joint2 := 0.0,
+        joint3 := 0.0,
+        joint4 := 0.0,
+        joint5 := 0.0,
+        joint6 := 0.0
+    ),
+    bRequireHomedForPositioning := TRUE
+);
+    SET_AXIS_FOXTROTT : COMMON.ST_Settings_Xenax := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    bEnabled := TRUE,
+    nMaxAutoRecoveryAttempts := 3,
+    sHomePoint := 'HOME',
+    sSafePoint := 'SAFE',
+    COMM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        fStopVelocityTolerance := 0.5,
+        nReferenceMode := Jenny_Science_Motion_Control_Library_TwinCAT3.gcJS_MC.jsmcREFERENCE_MODE_DONT_CHANGE
+    ),
+    MOTION := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        DefaultLinearVelocity := 35.0,
+        DefaultLinearAcceleration := 100.0,
+        DefaultJointVelocity := 35.0,
+        DefaultJointAcceleration := 100.0,
+        Limits := (
+            bAxis := TRUE,
+            bEnforceAxis := TRUE,
+            fAxisMin := 0.0,
+            fAxisMax := 400.0,
+            fMaxVelocity := 80.0,
+            fMaxAcceleration := 1000.0,
+            fMaxDeceleration := 1000.0,
+            fMaxJerk := 3000.0
+        )
+    ),
+    PM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    SAFETY := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    JOG := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    )
+);
+    SET_CAMERA_VERISENS : COMMON.ST_Settings_Baumer := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    tResponseTimeout := T#30S,
+    COMM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        sCameraIP := '192.168.250.40',
+        nPort := 23,
+        sTxTerminator := '$R',
+        sRxTerminator := '$R',
+        tCommandAckTimeout := T#30S,
+        tCommandStartTimeout := T#30S,
+        tCommandExecutionTimeout := T#30S,
+        tCommandTimeout := T#30S,
+        nMaxAutoRecoveryAttempts := 3
+    ),
+    nMaxAutoRecoveryAttempts := 3
+);
+    CELL_UR_SIM : ST_CellMotionProfile := (
+    nHmiIndex := 5,
+    fLinearStandStillLimit := 0.5,
+    fAngularStandStillLimit := 0.002,
+    fSafePositionTolerance := 0.01745,
+    fHomingVelocity := 150.0,
+    fDefaultDeceleration := 0.0,
+    fDefaultJerk := 0.0,
+    fPositionTolerance := 0.0,
+    stManualSecurePosition := (
+        joint1 := 0.0,
+        joint2 := -1.5708,
+        joint3 := 1.5708,
+        joint4 := -1.5708,
+        joint5 := -1.5708,
+        joint6 := 0.0
+    ),
+    bRequireHomedForPositioning := FALSE
+);
+    SET_UR_SIM : COMMON.ST_Settings_UR := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    bEnabled := TRUE,
+    nMaxAutoRecoveryAttempts := 3,
+    sHomePoint := 'HOME',
+    sSafePoint := 'SAFE',
+    bUseInstallationPose := TRUE,
+    InstallationPose := (
+        x := 1000.0,
+        y := 500.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    COMM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        sRobotIP := '192.168.250.35',
+        tCommandExecutionTimeout := T#60S,
+        fMaxLinearVelocity := 70.0/1000.0,
+        fMaxJointVelocity := 0.523598776,
+        fMaxJointAcceleration := 0.5,
+        fStopVelocityTolerance := 0.002,
+        fMaxLinearAcceleration := 0.01
+    ),
+    MOTION := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        DefaultLinearVelocity := 70.0,
+        DefaultLinearAcceleration := 10.0,
+        DefaultJointVelocity := 0.523598776,
+        DefaultJointAcceleration := 0.5,
+        Limits := (
+            bEnforceJoints := TRUE,
+            stJointMin := (
+                joint1 := -6.283185307180,
+                joint2 := -6.283185307180,
+                joint3 := -2.792526803191,
+                joint4 := -6.283185307180,
+                joint5 := -6.283185307180,
+                joint6 := -6.283185307180
+            ),
+            stJointMax := (
+                joint1 := 6.283185307180,
+                joint2 := 6.283185307180,
+                joint3 := 2.792526803191,
+                joint4 := 6.283185307180,
+                joint5 := 6.283185307180,
+                joint6 := 6.283185307180
+            )
+        )
+    ),
+    PM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    SAFETY := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    JOG := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    )
+);
+    SET_TOOL_SIM_GIMATIC : COMMON.ST_Settings_GripperRobot := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 170,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 20.0/180.0*3.1415
+    ),
+    bGripLevel := FALSE,
+    nOutputPin := 0
+);
+    SET_TOOL_SIM_TeachTool : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 70,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    )
+);
+    SET_TOOL_SIM_CAMERA : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 90.0,
+        y := 25.0,
+        z := 48.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    )
+);
+    CELL_MECA_SIM : ST_CellMotionProfile := (
+    nHmiIndex := 6,
+    fLinearStandStillLimit := 1.0,
+    fAngularStandStillLimit := 0.005,
+    fSafePositionTolerance := 0.5,
+    fHomingVelocity := 50.0,
+    fDefaultDeceleration := 0.0,
+    fDefaultJerk := 0.0,
+    fPositionTolerance := 0.0,
+    stManualSecurePosition := (
+        joint1 := 0.0,
+        joint2 := 0.0,
+        joint3 := 0.0,
+        joint4 := 0.0,
+        joint5 := 0.0,
+        joint6 := 0.0
+    ),
+    bRequireHomedForPositioning := FALSE
+);
+    SET_MECA_SIM : COMMON.ST_Settings_Mecademic := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    bEnabled := TRUE,
+    nMaxAutoRecoveryAttempts := 2,
+    sHomePoint := 'HOME',
+    sSafePoint := 'SAFE',
+    bUseInstallationPose := TRUE,
+    InstallationPose := (
+        x := 1000.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    COMM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        fStopVelocityTolerance := 0.005,
+        fCartesianLinearLimit := 70.0,
+        fJointVelocityLimitPct := 50.0,
+        fJointAccelerationPct := 50.0,
+        fCartesianAccelerationPct := 50.0,
+        fCartesianAngularLimitDegS := 50.0
+    ),
+    MOTION := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2,
+        DefaultLinearVelocity := 70.0,
+        DefaultLinearAcceleration := 10.0,
+        DefaultJointVelocity := 0.523598776,
+        DefaultJointAcceleration := 0.5,
+        Limits := (
+            bEnforceJoints := TRUE,
+            stJointMin := (
+                joint1 := -3.054326190990,
+                joint2 := -1.221730476396,
+                joint3 := -2.356194490192,
+                joint4 := -2.967059728390,
+                joint5 := -2.007128639793,
+                joint6 := -628.318530717959
+            ),
+            stJointMax := (
+                joint1 := 3.054326190990,
+                joint2 := 1.570796326795,
+                joint3 := 1.221730476396,
+                joint4 := 2.967059728390,
+                joint5 := 2.007128639793,
+                joint6 := 628.318530717959
+            )
+        )
+    ),
+    PM := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    SAFETY := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    ),
+    JOG := (
+        bAutoConfigure := TRUE,
+        nHmiCallerId := 2
+    )
+);
+    SET_TOOL_MS_EMAG : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 25.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    bGripLevel := FALSE
+);
+    SET_TOOL_MS_SENS : COMMON.ST_Settings_Tool := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    TCPOffset := (
+        x := -20,
+        y := -20,
+        z := 25.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    )
+);
+    SET_S_A_Drop : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_A_Drop : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Place',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 200,
+    fSlowVelocity := 10.0,
+    fAcceleration := 1000,
+    fApproachJointVelocity := 1.6,
+    fApproachJointAcceleration := 2,
+    bReturnHome := FALSE
+);
+    SET_S_A_LM : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    S_A_LM_fCameraDistanceMm : LREAL := 400.0;
+    S_A_LM_fLinearVelocity : LREAL := 30.0;
+    S_A_LM_fJointVelocity : LREAL := 0.0;
+    S_A_LM_sPhotoPointName : STRING(80) := 'PHOTO_STATION1';
+    S_A_LM_fTargetHeightMm : LREAL := 30.0;
+    S_A_LM_Pose_QR_CRF_yaw : LREAL := 0.0;
+    LANDMARK_QR_TO_CRF : COMMON.ST_Pose := (
+    yaw := 0.0
+);
+    PARAM_S_A_P : COMMON.ST_PalletParameters := (
+    nSizeX := 2,
+    nSizeY := 2,
+    nSizeZ := 1,
+    fOffsetX := 47.0,
+    fOffsetY := 47.0,
+    fOffsetZ := 0.0
+);
+    SET_S_A_P : COMMON.ST_Settings_PalletManager := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    Param := (
+        nSizeX := 0
+    ),
+    nMaxAutoRecoveryAttempts := 3
+);
     SET_PICK : COMMON.ST_Settings_Executable := (
-        bAutoConfigure := TRUE, nHmiCallerId := 2);
-
-    // Named point is taught/loaded in the robot PointManager, never an assumed zero pose.
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
     PICK_PARAM : COMMON.ST_ManipulationParameters := (
-        sTargetPoint := 'PICK', bUseExplicitTarget := FALSE,
-        eApproachDirection := COMMON.E_Directions.Zplus,
-        fApproachDistance := 50.0, fFastVelocity := 25.0, fSlowVelocity := 10.0,
-        fAcceleration := 100.0, fApproachJointVelocity := 0.1,
-        fApproachJointAcceleration := 0.2, tStepTimeout := T#30S,
-        bReturnHome := FALSE);
-    bRequireObjectFeedback : BOOL := TRUE;
+    sTargetPoint := 'Pick',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 200,
+    fSlowVelocity := 10.0,
+    fAcceleration := 1000,
+    fApproachJointVelocity := 1.6,
+    fApproachJointAcceleration := 2,
+    bReturnHome := FALSE
+);
+    SET_S_A_PP : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_A_PP : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Pick',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 50.0,
+    fFastVelocity := 200,
+    fSlowVelocity := 40.0,
+    fAcceleration := 1000,
+    fApproachJointVelocity := 1.6,
+    fApproachJointAcceleration := 2,
+    bReturnHome := FALSE,
+    sSecondPoint := 'Place',
+    stSecondOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eSecondApproachDirection := COMMON.E_Directions.Zplus,
+    fSecondApproachDistance := 50.0,
+    bUseMiddle := FALSE,
+    sMiddlePoint := 'Middle'
+);
+    SET_S_A_PB : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    S_A_PB_PointIsApproach : BOOL := TRUE;
+    S_A_PB_Frame : COMMON.E_RefFrame := COMMON.E_RefFrame.BRF;
+    PARAM_S_A_PB : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'BUTTON',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zminus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 200,
+    fSlowVelocity := 10.0,
+    fAcceleration := 1000,
+    fApproachJointVelocity := 1.6,
+    fApproachJointAcceleration := 2,
+    bReturnHome := FALSE
+);
+    SET_S_A_Place : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_A_Place : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Place',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 200,
+    fSlowVelocity := 10.0,
+    fAcceleration := 1000,
+    fApproachJointVelocity := 1.6,
+    fApproachJointAcceleration := 2,
+    bReturnHome := FALSE
+);
+    SET_S_A_GoTo : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 0
+);
+    POINT_S_A_GoTo : STRING(80) := 'HOME';
+    VELOCITY_S_A_GoTo : LREAL := 1.6;
+    ACCEL_S_A_GoTo : LREAL := 2;
+    SET_S_A_3Points : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 0
+);
+    SET_S_GRIP_GIMATIC : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    bGrip_S_GRIP_GIMATIC : BOOL := FALSE;
+    SET_S_C_CT : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2
+);
+    S_C_CT_ToolName : STRING(80) := 'TOOL_SENS';
+    S_C_CT_ChangePositionName : STRING(80) := 'CHANGER';
+    S_C_CT_ApproachPositionName : STRING(80) := 'CHANGER_APPROACH';
+    S_C_CT_RobotJointVelocity : LREAL := 0.0;
+    S_C_CT_AxisVelocity : LREAL := 0.0;
+    S_C_CT_AxisAcceleration : LREAL := 0.0;
+    S_C_CT_StepTimeout : TIME := T#60S;
+    SET_S_C_Drop : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_C_Drop : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'DROP',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 130.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 600.0,
+    fApproachJointVelocity := 3,
+    fApproachJointAcceleration := 2.0,
+    bReturnHome := FALSE
+);
+    SET_S_C_FZ : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_C_FZ : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'FIND_START',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 50.0,
+    fFastVelocity := 130.0,
+    fSlowVelocity := 4.0,
+    fAcceleration := 600.0,
+    fApproachJointVelocity := 3,
+    fApproachJointAcceleration := 2.0,
+    bReturnHome := FALSE,
+    eSearchDirection := COMMON.E_Directions.Zplus,
+    fSearchDistance := 0.0,
+    fSensorOffset := 0.0,
+    fRetractVelocity := 4.0,
+    sSavePointName := 'UNSTACK_FOUND',
+    nSensorToolId := 211,
+    tStepTimeout := T#60S
+);
+    SET_S_C_Pick : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_C_Pick : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'PICK',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 30.0,
+    fFastVelocity := 130.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 600.0,
+    fApproachJointVelocity := 3,
+    fApproachJointAcceleration := 2.0,
+    bReturnHome := FALSE
+);
+    SET_S_C_PP : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_C_PP : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'PICK',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 30.0,
+    fFastVelocity := 130.0,
+    fSlowVelocity := 25.0,
+    fAcceleration := 600.0,
+    fApproachJointVelocity := 3,
+    fApproachJointAcceleration := 2.0,
+    bReturnHome := FALSE,
+    sSecondPoint := 'DROP',
+    stSecondOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eSecondApproachDirection := COMMON.E_Directions.Zplus,
+    fSecondApproachDistance := 30.0,
+    bUseMiddle := TRUE,
+    sMiddlePoint := 'MIDDLE'
+);
+    SET_S_C_PB : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    S_C_PB_PointIsApproach : BOOL := TRUE;
+    S_C_PB_Frame : COMMON.E_RefFrame := COMMON.E_RefFrame.TRF;
+    PARAM_S_C_PB : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'BUTTON',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 130.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 600.0,
+    fApproachJointVelocity := 3,
+    fApproachJointAcceleration := 2.0,
+    bReturnHome := FALSE
+);
+    SET_S_C_US : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 0
+);
+    PARAM_S_C_US : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'FIND_START',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 50.0,
+    fFastVelocity := 130.0,
+    fSlowVelocity := 4.0,
+    fAcceleration := 600.0,
+    fApproachJointVelocity := 3,
+    fApproachJointAcceleration := 2.0,
+    bReturnHome := FALSE,
+    eSearchDirection := COMMON.E_Directions.Zplus,
+    fSearchDistance := 50.0,
+    fSensorOffset := 0.0,
+    fRetractVelocity := 4.0,
+    sSavePointName := 'UNSTACK_FOUND',
+    nSensorToolId := 211,
+    tStepTimeout := T#60S
+);
+    SET_S_C_Place : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_C_Place : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Place',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 130.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 600.0,
+    fApproachJointVelocity := 3,
+    fApproachJointAcceleration := 2.0,
+    bReturnHome := FALSE
+);
+    SET_S_C_GoTo : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 0
+);
+    POINT_S_C_GoTo : STRING(80) := 'HOME';
+    VELOCITY_S_C_GoTo : LREAL := 3;
+    ACCEL_S_C_GoTo : LREAL := 2.0;
+    SET_S_GRIP_EMAG : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2
+);
+    bGrip_S_GRIP_EMAG : BOOL := FALSE;
+    SET_S_D_MT : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2
+);
+    POINT_S_D_MT : STRING(80) := 'AAA';
+    VELOCITY_S_D_MT : LREAL := 20.0;
+    ACCEL_S_D_MT : LREAL := 400.0;
+    SET_S_F_MT : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2
+);
+    POINT_S_F_MT : STRING(80) := 'AAA';
+    VELOCITY_S_F_MT : LREAL := 35;
+    ACCEL_S_F_MT : LREAL := 400.0;
+    SET_S_V_DetectDiscType : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2
+);
+    PARAM_S_V_DetectDiscType : COMMON.ST_ManipulationParameters := (
+    nScene := 1
+);
+    SET_S_SIM_Drop : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_SIM_Drop : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Place',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    PARAM_S_SIM_P : COMMON.ST_PalletParameters := (
+    nSizeX := 1,
+    nSizeY := 1,
+    nSizeZ := 1,
+    fOffsetX := 0.0,
+    fOffsetY := 0.0,
+    fOffsetZ := 0.0
+);
+    SET_S_SIM_P : COMMON.ST_Settings_PalletManager := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    Param := (
+        nSizeX := 0
+    ),
+    nMaxAutoRecoveryAttempts := 3
+);
+    SET_S_SIM_Pick : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_SIM_Pick : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'PICK',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    SET_S_SIM_PP : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_SIM_PP : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'PICK',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 50.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 40.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE,
+    sSecondPoint := 'PLACE',
+    stSecondOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eSecondApproachDirection := COMMON.E_Directions.Zplus,
+    fSecondApproachDistance := 50.0,
+    bUseMiddle := TRUE,
+    sMiddlePoint := 'MIDDLE'
+);
+    SET_S_SIM_PB : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    S_SIM_PB_PointIsApproach : BOOL := FALSE;
+    S_SIM_PB_Frame : COMMON.E_RefFrame := COMMON.E_RefFrame.TRF;
+    PARAM_S_SIM_PB : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'BUTTON',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zminus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    SET_S_SIM_Place : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_SIM_Place : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Place',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    SET_S_GRIP_SIM_GIMATIC : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    bGrip_S_GRIP_SIM_GIMATIC : BOOL := FALSE;
+    SET_S_MS_CT : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    S_MS_CT_ToolName : STRING(80) := 'TOOL_MS_SENS';
+    S_MS_CT_ChangePositionName : STRING(80) := 'CHANGER';
+    S_MS_CT_ApproachPositionName : STRING(80) := 'APPROACH_CHANGER';
+    S_MS_CT_AxisVelocity : LREAL := 0.0;
+    S_MS_CT_AxisAcceleration : LREAL := 0.0;
+    S_MS_CT_StepTimeout : TIME := T#60S;
+    SET_S_MS_Drop : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_MS_Drop : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Place',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    SET_S_MS_FZ : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_MS_FZ : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'FIND_START',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 50.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 4.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE,
+    eSearchDirection := COMMON.E_Directions.Zplus,
+    fSearchDistance := 0.0,
+    fSensorOffset := 0.0,
+    fRetractVelocity := 4.0,
+    sSavePointName := 'UNSTACK_FOUND',
+    nSensorToolId := 711,
+    tStepTimeout := T#60S
+);
+    SET_S_MS_Pick : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_MS_Pick : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Pick',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    SET_S_MS_PP : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    PARAM_S_MS_PP : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Pick',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 30.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 25.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE,
+    sSecondPoint := 'Place',
+    stSecondOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eSecondApproachDirection := COMMON.E_Directions.Zplus,
+    fSecondApproachDistance := 30.0,
+    bUseMiddle := TRUE,
+    sMiddlePoint := 'Middle'
+);
+    SET_S_MS_PB : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 2
+);
+    S_MS_PB_PointIsApproach : BOOL := FALSE;
+    S_MS_PB_Frame : COMMON.E_RefFrame := COMMON.E_RefFrame.TRF;
+    PARAM_S_MS_PB : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'BUTTON',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zminus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    SET_S_MS_US : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 0
+);
+    PARAM_S_MS_US : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'FIND_START',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 50.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 4.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE,
+    eSearchDirection := COMMON.E_Directions.Zplus,
+    fSearchDistance := 50.0,
+    fSensorOffset := 0.0,
+    fRetractVelocity := 4.0,
+    sSavePointName := 'UNSTACK_FOUND',
+    nSensorToolId := 711,
+    tStepTimeout := T#60S
+);
+    SET_S_MS_Place : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2,
+    nMaxAutoRecoveryAttempts := 3
+);
+    PARAM_S_MS_Place : COMMON.ST_ManipulationParameters := (
+    sTargetPoint := 'Place',
+    stOffset := (
+        x := 0.0,
+        y := 0.0,
+        z := 0.0,
+        roll := 0.0,
+        pitch := 0.0,
+        yaw := 0.0
+    ),
+    eApproachDirection := COMMON.E_Directions.Zplus,
+    fApproachDistance := 10.0,
+    fFastVelocity := 70.0,
+    fSlowVelocity := 10.0,
+    fAcceleration := 10.0,
+    fApproachJointVelocity := 0.523598776,
+    fApproachJointAcceleration := 0.5,
+    bReturnHome := FALSE
+);
+    SET_S_GRIP_MS_EMAG : COMMON.ST_Settings_Executable := (
+    bAutoConfigure := TRUE,
+    nHmiCallerId := 2
+);
+    bGrip_S_GRIP_MS_EMAG : BOOL := FALSE;
 END_VAR
 ]]></Declaration>
   </GVL>

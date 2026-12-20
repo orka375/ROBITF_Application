@@ -1,0 +1,9 @@
+flowchart LR
+    H[HMI or external client] <-->|Status and requests| A[Application]
+    A --> E[Skills, procedures, processes]
+    A --> D[Devices]
+    E -->|Capability interfaces| D
+    D --> F[Composed features]
+    D --> C[Communication adapter]
+    C <--> T[Native transport]
+    T <--> R[Controller or simulated endpoint]

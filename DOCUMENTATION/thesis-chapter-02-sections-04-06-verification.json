@@ -1,0 +1,216 @@
+{
+  "scope": "Source checks and text-only LaTeX structure checks for thesis sections 2.4-2.6",
+  "compilation_performed": false,
+  "pdf_generation_performed": false,
+  "chapters": {
+    "04_communication_and_adapters.tex": {
+      "words_including_markup": 880,
+      "placeholders": 3
+    },
+    "05_motion_and_geometry.tex": {
+      "words_including_markup": 1082,
+      "placeholders": 5
+    },
+    "06_tools_and_features.tex": {
+      "words_including_markup": 1182,
+      "placeholders": 5
+    }
+  },
+  "total_chapter_2_image_placeholders": 23,
+  "source_files": [
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU",
+      "sha256": "29a8de7e24c5697d41fd5f0212c03c5264cfcb2b265c7f22c17dbf9479c9a237",
+      "methods": [
+        "SubmitCommand",
+        "ServiceCycle",
+        "ProcessCommand",
+        "ProcessFeedbackFreshness",
+        "SupportsCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F3_UnitCommunication.TcPOU",
+      "sha256": "5d1f32b93b4825801589e373513ddbe8fdfdb5234751822b350632a815842cf7",
+      "methods": [
+        "CommandCompletionConfirmed"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A5_Comm_UR.TcPOU",
+      "sha256": "fe5d6150f25d11a90981dfb9a7bbdba481303970569c3f143efd2a1de695a5b7",
+      "methods": [
+        "HW_SupportsCommand",
+        "Encode"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A5_Comm_Mecademic.TcPOU",
+      "sha256": "4d374a06a27d4b364662cfb5ec5d4669371947a2feaee1aa9d4bd536a9bcec26",
+      "methods": [
+        "HW_SupportsCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A5_Comm_Beckhoff.TcPOU",
+      "sha256": "9f7e8db0d60f2a29a61857ef243f76b2f4540625aab8e9db9dd3de3d1c8838a3",
+      "methods": [
+        "HW_SupportsCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A6_Comm_Xenax.TcPOU",
+      "sha256": "976731ba5dcbe6ab26a07cdfe5647a0c6a7828e32a57c1e63b7c377c6d081872",
+      "methods": [
+        "HW_SupportsCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Camera/FB_A4_Comm_Baumer.TcPOU",
+      "sha256": "36f3a1efc538c69186fc3755fe32658ac1ab1e9e127cc5b5155212a6c3411319",
+      "methods": [
+        "HW_SupportsCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Axis.TcPOU",
+      "sha256": "a259136c2dee0c00e2c25f44ed139dbfa44f5ab03b3294583cb0e3942f6b1dae",
+      "methods": [
+        "ValidateCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_U_FrameManager.TcPOU",
+      "sha256": "9cc59981003938cbbdc8caa7303bafd9314e9db9544dcc1448b379990b5c652e",
+      "methods": [
+        "FrameInBase",
+        "ResolveRelativeTarget"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU",
+      "sha256": "ddb2d24dab490e17bd5aca30912cc55c7a5c1696c8a57c64c8d3bb6c134afbb8",
+      "methods": [
+        "ResolveCommand",
+        "CheckMotionParameters",
+        "ResolveRelativeTarget",
+        "ResolveAbsoluteTarget",
+        "TouchupEditedPoint",
+        "MoveToEditedPoint"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Motion/FB_F2_MotionManager.TcPOU",
+      "sha256": "f24ccf4eecf19938b887e5ad49678b034cc32b6c08fbb501f0fcccfe9f7e1b50",
+      "methods": [
+        "AcquireMotion",
+        "ReleaseMotion"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU",
+      "sha256": "48e99b96ab7d405a382478dcba3cb7e9f0dceb941e8fbcd1de165624b980d93d",
+      "methods": [
+        "SelectTool",
+        "TCPIsSynchronized",
+        "SynchronizeTCP",
+        "ServiceCycle",
+        "ValidateCommand",
+        "SetToolTCPCommand"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU",
+      "sha256": "ca919d707375a5a50b7d09dab2208c6e321bbdb4222859c5cfecc39f5464555f",
+      "methods": [
+        "BeginEdit",
+        "Save",
+        "SaveEditedPoint",
+        "LoadAllFromFile",
+        "ParseLoadBuffer",
+        "ServiceFiles"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU",
+      "sha256": "84a49bf7c294b9273353f51459244acac7ab7d631358eb9efbcff71eb2fdad8f",
+      "methods": [
+        "PrepareCartesianStep",
+        "PrepareJointStep",
+        "ServiceCycle"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU",
+      "sha256": "b7621b03d52967e849c278a33b2df32c8fc4812a3c0b719189659ac96928b7bf",
+      "methods": [
+        "Update",
+        "AddCondition"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PalletManager.TcPOU",
+      "sha256": "94e71fd3972d60f1df4c9f1b5be1b53040efe6b8df8eeb69dc6a1daede29cd13",
+      "methods": [
+        "ReservePosition",
+        "ConfirmPlacement",
+        "NextPosition"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU",
+      "sha256": "c3df2adaefc1bc5e429a231817fc46ab19a6fb7f5f2fd6e914eac65ab8eced2a",
+      "methods": [
+        "ObjectConfirmed",
+        "OnExecute"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU",
+      "sha256": "e2aab604bb3d5505090fd59b48f378d43ee135d73847c4990fbf6a5796d0982b",
+      "methods": [
+        "BuildScript"
+      ]
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU",
+      "sha256": "c8bfb3a0396b54f993421a0c7313fddb58676f1c918a2b700f2d57e6196fc09a",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Script.TcPOU",
+      "sha256": "61b9ca2946b4a6c27a9a979276165a62c2dfdaab097fb95e0c98d0ca31713924",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU",
+      "sha256": "731a7ae9af71b665f38acdab605e1253908bf15067039739c174fdd6e163c8b2",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/POUs/Geometry/F_PoseToTransform.TcPOU",
+      "sha256": "511548a5fa097c972fd1146ea894bc5c198cccf6fe4c28df45a3583b8590cfac",
+      "methods": []
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Comm_UR.TcDUT",
+      "sha256": "9b749390bfbd488c8cd8df1914c67b3877800885acc8e5b8d9117ae0f11ab297",
+      "check": "Declaration"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Motion.TcDUT",
+      "sha256": "5dc78feb1d6f2b88598282eac81c20591eb234809c4b5eea3bd995c6c581101d",
+      "check": "Declaration"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Geometry/ST_StoredPoint.TcDUT",
+      "sha256": "734f86d29823ff6ea22e73ebe5ea5cfc0e5e04bf9ba4c94c15da6bb4ea3b4b7e",
+      "check": "Declaration"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Geometry/ST_Target.TcDUT",
+      "sha256": "73b719ca758b642a6da9d4d51b5da7ad5dba7ac3336d67f23a25921c38b78f18",
+      "check": "Declaration"
+    }
+  ]
+}
