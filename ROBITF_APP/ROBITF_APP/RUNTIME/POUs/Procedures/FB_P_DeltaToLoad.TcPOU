@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_P_DeltaToLoad" Id="{9f7ab198-9a93-52a8-8412-90cb689ff99a}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_P_DeltaToLoad EXTENDS FB_P_DemoBase
+VAR_INPUT
+    Param : ST_P_DeltaToLoad;
+END_VAR
+VAR
+    _param : ST_P_DeltaToLoad;
+
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Explicit Cyclic() service inherited from V2.
+]]></ST>
+    </Implementation>
+    <Method Name="GetHmiParameterSchema" Id="{b9b6e5b7-e96c-5900-8ece-4ddfbf96dd32}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiParameterSchema : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiParameterSchema := 'DEMO_DELTATOLOAD';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetHmiType" Id="{bbe99ac1-a50a-5295-bf8b-decc4d9edc6c}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiType : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiType := 'DEMO_DELTATOLOAD';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAcceptParameters" Id="{f8e0e852-29a8-5c01-9bd0-2d9916063f4a}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnAcceptParameters(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+_param := Param;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnDefineResources" Id="{86ab8de9-ffde-55c5-8eef-eb7efc029121}">
+      <Declaration><![CDATA[METHOD PROTECTED OnDefineResources
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RequireResource(_bindings.pDelta^);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecute" Id="{bba391e4-19e2-536f-8c21-0e1b1b140323}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecute
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// 1. APPLICATION PERMISSION / LIVE INTERLOCKS
+// ============================================================================
+IF NOT bApplicationPermit OR NOT Feedback.bInputsValid THEN
+    Fail('Procedure application permission or input validity lost');
+    RETURN;
+END_IF
+IF GetStepTime() >= _param.tStepTimeout THEN
+    Fail('Procedure step timeout');
+    RETURN;
+END_IF
+
+
+// ============================================================================
+// 2. SEQUENCE
+// ============================================================================
+CASE GetStep() OF
+
+    // ------------------------------------------------------------------------
+    // 10. MOVE DELTA TO LOAD
+    // ------------------------------------------------------------------------
+    10:
+        // START — prepare the draft only before submitting the child.
+        IF NOT ChildPending() THEN
+            _bindings.pD_Move^.Param.sPositionName := _param.sLoadPoint;
+            _bindings.pD_Move^.Param.fVelocity := _param.fVelocity;
+            _bindings.pD_Move^.Param.fAcceleration := _param.fAcceleration;
+        END_IF
+
+        // WAIT — V2 manages the registered execution and resource delegation.
+        IF RunChild(_bindings.pD_Move^, _bindings.pD_Move^, _bindings.pDelta^) THEN
+            SetStep(20, 'Verify Delta at LOAD');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 20. VERIFY POSITION / FINISH
+    // ------------------------------------------------------------------------
+    20:
+        IF AtPoint(_bindings.pDelta^, _param.sLoadPoint) THEN Complete();
+        ELSE Fail('Delta LOAD position not confirmed'); END_IF
+
+
+    // ------------------------------------------------------------------------
+    // INVALID STEP
+    // ------------------------------------------------------------------------
+    ELSE
+        Fail('Unknown procedure step');
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnValidateExecution" Id="{49cf58a8-4ba5-5644-86a8-6b6d59b09655}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnValidateExecution := bApplicationPermit AND Feedback.bInputsValid AND ((Bindings.pDelta <> 0) AND (Bindings.pD_Move <> 0))
+    AND (Param.tStepTimeout > T#0S);
+IF NOT OnValidateExecution THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'FB_P_DeltaToLoad: required binding, permit or timeout missing';
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

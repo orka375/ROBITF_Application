@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_DemoBindings" Id="{604ee1f4-addf-52ff-9282-e1aba4ee22d2}">
+<Declaration><![CDATA[TYPE ST_DemoBindings :
+STRUCT
+    pAlpha : POINTER TO FB_A4_Robot_UR;
+    pCharlie : POINTER TO FB_D4_Manipulator;
+    pDelta : POINTER TO FB_D3_Axis;
+    pFoxtrott : POINTER TO FB_D3_Axis;
+    pCamera : POINTER TO FB_D2_Camera;
+    pGimatic : POINTER TO FB_A5_Gripper_Gimatic;
+    pEMag : POINTER TO FB_A4_Gripper_PLC;
+    pSensorTool : POINTER TO FB_D2_Tool;
+
+    pA_GoTo : POINTER TO FB_App_GoTo;
+    pA_Pick : POINTER TO FB_E4_PickAt;
+    pA_Drop : POINTER TO FB_E4_DropAt;
+    pA_Press : POINTER TO FB_App_PressButton;
+    pA_Landmark : POINTER TO FB_E4_Landmark;
+    pA_Pallet : POINTER TO FB_F2_PalletManager;
+
+    pC_GoTo : POINTER TO FB_App_GoTo;
+    pC_Pick : POINTER TO FB_E4_PickAt;
+    pC_Drop : POINTER TO FB_E4_DropAt;
+    pC_Press : POINTER TO FB_App_PressButton;
+    pC_Change : POINTER TO FB_E4_ChangeTool;
+    pC_Unstack : POINTER TO FB_E4_Unstack;
+
+    pD_Move : POINTER TO FB_App_MoveTo;
+    pF_Move : POINTER TO FB_App_MoveTo;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

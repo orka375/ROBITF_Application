@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_Alpha" Id="{46f1c581-f0fb-5b0a-bd10-7a692d054e80}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+
+    // ------------------------------------------------------------------------
+    // 1. DEVICE / IDENTITY
+    // ------------------------------------------------------------------------
+    UR_ALPHA : FB_A4_Robot_UR;
+
+    // ------------------------------------------------------------------------
+    // 2. SETTINGS / FEATURE COMPOSITION
+    // ------------------------------------------------------------------------
+    // COMM: endpoint, native transport limits, timeouts.
+    // MOTION: default dynamics and commissioning envelope.
+    // PM: point storage; HOME/SAFE names belong to the device settings.
+    // JOG / SAFETY / COMMAND retain their V2 defaults where V1 set nothing.
+    SET_UR_ALPHA : ST_Settings_UR := (
+        bEnabled := TRUE,
+        COMM := (
+            sRobotIP := '192.168.250.2',
+            tCommandExecutionTimeout := T#60S
+        ),
+        MOTION := (
+            DefaultLinearVelocity := 200,
+            DefaultLinearAcceleration := 1000,
+            DefaultJointVelocity := 1.6,
+            DefaultJointAcceleration := 2,
+            Limits := (
+                bEnforceJoints := FALSE,
+                stJointMin := (
+                    joint1 := -6.283185307180,
+                    joint2 := -6.283185307180,
+                    joint3 := -2.792526803191,
+                    joint4 := -6.283185307180,
+                    joint5 := -6.283185307180,
+                    joint6 := -6.283185307180
+                ),
+                stJointMax := (
+                    joint1 := 6.283185307180,
+                    joint2 := 6.283185307180,
+                    joint3 := 2.792526803191,
+                    joint4 := 6.283185307180,
+                    joint5 := 6.283185307180,
+                    joint6 := 6.283185307180
+                )
+            )
+        ),
+        sHomePoint := 'HOME',
+        sSafePoint := 'SAFE',
+        InstallationPose := (
+            x := 1000.0,
+            y := 500.0,
+            z := 0.0,
+            roll := 0.0,
+            pitch := 0.0,
+            yaw := 0.0
+        ),
+        bUseInstallationPose := TRUE
+    );
+
+    // ------------------------------------------------------------------------
+    // 3. PM / POINT STORAGE
+    // ------------------------------------------------------------------------
+    // PM.sDirectory, sFileName, bAutoLoad, bAutoPersist are inside settings.
+    // Empty file name resolves to <device name>_saved_points.txt.
+
+    // ------------------------------------------------------------------------
+    // 4. JOG
+    // ------------------------------------------------------------------------
+    // Jog settings are inside SET_UR_ALPHA.JOG.
+
+    // ------------------------------------------------------------------------
+    // 5. SAFETY / APPLICATION INTERLOCKS
+    // ------------------------------------------------------------------------
+    // Current feedback is supplied by the physical IO integration.
+    // Configure_XX does not turn unknown feedback into valid evidence.
+
+    // ------------------------------------------------------------------------
+    // 6. COMMAND / HOMING
+    // ------------------------------------------------------------------------
+
+    // ------------------------------------------------------------------------
+    // 7. MESSENGER / HMI
+    // ------------------------------------------------------------------------
+    // Use inherited sLogSource/sLogGroup and the component identity.
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

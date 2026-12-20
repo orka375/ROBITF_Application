@@ -1,0 +1,163 @@
+[
+  {
+    "project": "ADAPTER",
+    "file": "TwinCAT Project1\\ADAPTER\\POUs\\Tool\\FB_A4_Gripper_Robot.TcPOU",
+    "api": "Grip",
+    "code": 10000,
+    "reason": "Prior native output command unresolved"
+  },
+  {
+    "project": "ADAPTER",
+    "file": "TwinCAT Project1\\ADAPTER\\POUs\\Tool\\FB_A4_Gripper_Robot.TcPOU",
+    "api": "Release",
+    "code": 10001,
+    "reason": "Prior native output command unresolved"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Component\\FB_0_Component.TcPOU",
+    "api": "Config",
+    "code": 10002,
+    "reason": "Configuration request ID already used"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Component\\FB_0_Component.TcPOU",
+    "api": "Config",
+    "code": 10003,
+    "reason": "Config rejected: Setup required / cyclic callback active / subordinate CheckConfig reason"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Component\\FB_0_Component.TcPOU",
+    "api": "Config",
+    "code": 10004,
+    "reason": "Component must be quiescent"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Component\\FB_0_Component.TcPOU",
+    "api": "SubmitControl",
+    "code": 10005,
+    "reason": "Setup required or cyclic callback active"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Component\\FB_0_Component.TcPOU",
+    "api": "SubmitControl",
+    "code": 10006,
+    "reason": "Execution identity or lifecycle precondition invalid"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Component\\FB_0_Component.TcPOU",
+    "api": "SubmitControl",
+    "code": 10007,
+    "reason": "Control not allowed in current state"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Request\\FB_U_RequestManager.TcPOU",
+    "api": "SubmitCore",
+    "code": 10008,
+    "reason": "Invalid component request identity"
+  },
+  {
+    "project": "CORE",
+    "file": "TwinCAT Project1\\CORE\\POUs\\Request\\FB_U_RequestManager.TcPOU",
+    "api": "SubmitCore",
+    "code": 10009,
+    "reason": "Another request is pending"
+  },
+  {
+    "project": "DEVICES",
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "StopMotion",
+    "code": 10010,
+    "reason": "Stop already pending"
+  },
+  {
+    "project": "DEVICES",
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Tool\\FB_D3_Gripper.TcPOU",
+    "api": "QueueGrip",
+    "code": 10011,
+    "reason": "Gripper reserved by skill"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "ConfigConnection",
+    "code": 10012,
+    "reason": "Communication must be disconnected and reconciled"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10013,
+    "reason": "Request ID already used by lifecycle"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10014,
+    "reason": "Communication not configured or command unresolved"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10015,
+    "reason": "Device termination not reconciled"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10016,
+    "reason": "Stop or fault before recovery"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10017,
+    "reason": "Error plan capacity exceeded"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10018,
+    "reason": "Unsupported recovery action"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10019,
+    "reason": "Reaction not confirmed"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10020,
+    "reason": "Manual intervention confirmation required"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F2_Communication.TcPOU",
+    "api": "QueueLink",
+    "code": 10021,
+    "reason": "Error recovery pending"
+  },
+  {
+    "project": "FEATURES",
+    "file": "TwinCAT Project1\\FEATURES\\POUs\\Communication\\FB_F3_UnitCommunication.TcPOU",
+    "api": "StopMotion",
+    "code": 10022,
+    "reason": "Stop already pending"
+  }
+]

@@ -1,0 +1,331 @@
+[
+  {
+    "code": 38700,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Camera\\FB_D2_Camera.TcPOU",
+    "api": "SubmitDeviceExecution",
+    "category": "EXECUTION_ERROR",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38701,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Camera\\FB_D2_Camera.TcPOU",
+    "api": "SubmitDeviceExecution",
+    "category": "INVALID_PARAMETERS",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38702,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Camera\\FB_D2_Camera.TcPOU",
+    "api": "Control",
+    "category": "UNKNOWN_EXECUTION",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38703,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Camera\\FB_D2_Camera.TcPOU",
+    "api": "Control",
+    "category": "NOT_AUTHORIZED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38704,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Camera\\FB_D2_Camera.TcPOU",
+    "api": "Control",
+    "category": "INVALID_STATE",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38705,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Camera\\FB_D2_Camera.TcPOU",
+    "api": "Control",
+    "category": "NOT_SUPPORTED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38706,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "SubmitExecutionCommand",
+    "category": "NOT_SUPPORTED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38707,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "SubmitExecutionCommand",
+    "category": "RESOURCE_CONFLICT",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38708,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "Control",
+    "category": "UNKNOWN_EXECUTION",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38709,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "Control",
+    "category": "NOT_AUTHORIZED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38710,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "Control",
+    "category": "NOT_SUPPORTED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38711,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "Control",
+    "category": "INVALID_STATE",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38712,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "BuildExecutionCommand",
+    "category": "NOT_READY",
+    "channel": "BuildExecutionCommand"
+  },
+  {
+    "code": 38713,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "BuildExecutionCommand",
+    "category": "NOT_SUPPORTED",
+    "channel": "BuildExecutionCommand"
+  },
+  {
+    "code": 38714,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "BuildExecutionCommand",
+    "category": "NOT_SUPPORTED",
+    "channel": "BuildExecutionCommand"
+  },
+  {
+    "code": 38715,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "CheckExecutionAdmission",
+    "category": "INVALID_REQUEST",
+    "channel": "CheckExecutionAdmission"
+  },
+  {
+    "code": 38716,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "CheckExecutionAdmission",
+    "category": "BUSY",
+    "channel": "CheckExecutionAdmission"
+  },
+  {
+    "code": 38717,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "CheckExecutionAdmission",
+    "category": "NOT_READY",
+    "channel": "CheckExecutionAdmission"
+  },
+  {
+    "code": 38718,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "CheckExecutionAdmission",
+    "category": "EXECUTION_ERROR",
+    "channel": "CheckExecutionAdmission"
+  },
+  {
+    "code": 38719,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "CheckExecutionAdmission",
+    "category": "RESOURCE_CONFLICT",
+    "channel": "CheckExecutionAdmission"
+  },
+  {
+    "code": 38720,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "ValidateExecutionCommand",
+    "category": "NOT_SUPPORTED",
+    "channel": "ValidateExecutionCommand"
+  },
+  {
+    "code": 38721,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D2_MotionDevice.TcPOU",
+    "api": "ValidateExecutionCommand",
+    "category": "NOT_READY",
+    "channel": "ValidateExecutionCommand"
+  },
+  {
+    "code": 38722,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D4_Manipulator.TcPOU",
+    "api": "SubmitGripperOutput",
+    "category": "INTERLOCK_ACTIVE",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38723,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Motion\\FB_D4_Manipulator.TcPOU",
+    "api": "SubmitGripperOutput",
+    "category": "NOT_SUPPORTED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38724,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Tool\\FB_D3_Gripper.TcPOU",
+    "api": "SubmitDeviceExecution",
+    "category": "EXECUTION_ERROR",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38725,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Tool\\FB_D3_Gripper.TcPOU",
+    "api": "SubmitDeviceExecution",
+    "category": "INVALID_PARAMETERS",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38726,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Tool\\FB_D3_Gripper.TcPOU",
+    "api": "Control",
+    "category": "UNKNOWN_EXECUTION",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38727,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Tool\\FB_D3_Gripper.TcPOU",
+    "api": "Control",
+    "category": "NOT_AUTHORIZED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38728,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Tool\\FB_D3_Gripper.TcPOU",
+    "api": "Control",
+    "category": "INVALID_STATE",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38729,
+    "file": "TwinCAT Project1\\DEVICES\\POUs\\Tool\\FB_D3_Gripper.TcPOU",
+    "api": "Control",
+    "category": "NOT_SUPPORTED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38730,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "StartExecution",
+    "category": "BUSY",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38731,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "StartExecution",
+    "category": "NOT_READY",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38732,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "StartExecution",
+    "category": "INVALID_REQUEST",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38733,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "StartExecution",
+    "category": "EXECUTION_ERROR",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38734,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "StartExecution",
+    "category": "INVALID_PARAMETERS",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38735,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "StartExecution",
+    "category": "INVALID_PARAMETERS",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38736,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "Control",
+    "category": "UNKNOWN_EXECUTION",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38737,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "Control",
+    "category": "NOT_AUTHORIZED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38738,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "Control",
+    "category": "NOT_SUPPORTED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38739,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "Control",
+    "category": "INVALID_STATE",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38740,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "HMI_ReadControl",
+    "category": "INVALID_STATE",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38741,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "HMI_ReadControl",
+    "category": "INVALID_REQUEST",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38742,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "HMI_ReadControl",
+    "category": "NOT_AUTHORIZED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38743,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "HMI_ReadControl",
+    "category": "INVALID_STATE",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38744,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "HMI_ReadControl",
+    "category": "UNKNOWN_EXECUTION",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38745,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E1_Executable.TcPOU",
+    "api": "HMI_ReadControl",
+    "category": "NOT_AUTHORIZED",
+    "channel": "receipt.stError"
+  },
+  {
+    "code": 38746,
+    "file": "TwinCAT Project1\\EXECUTION\\POUs\\Base\\FB_E2_Sequence.TcPOU",
+    "api": "EvaluateFailures",
+    "category": "EXECUTION_ERROR",
+    "channel": "_lastFailure.stError"
+  }
+]

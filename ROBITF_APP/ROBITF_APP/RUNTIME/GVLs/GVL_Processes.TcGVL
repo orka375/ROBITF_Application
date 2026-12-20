@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_Processes" Id="{05a355c7-a2e9-5b36-86b8-c3de2e376867}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+    // ========================================================================
+    // DEMO — application process implemented against FB_E3_Process
+    // ========================================================================
+    P_DEMO : FB_Process_Demo;
+    SET_P_DEMO : ST_Settings_Executable;
+    P_DEMO_pp : ST_App_Recipe_Demo := (
+        nCount := 2,
+        bAlignDiag := FALSE,
+        bAlignHori := TRUE
+    );
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

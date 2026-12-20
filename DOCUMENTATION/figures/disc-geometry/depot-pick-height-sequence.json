@@ -1,0 +1,533 @@
+{
+  "width": 1500,
+  "height": 900,
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1500,
+      "h": 900,
+      "fill": "#f4f7fa",
+      "stroke": null
+    },
+    {
+      "kind": "text",
+      "x": 55,
+      "y": 30,
+      "text": "Depot picks: lower the target after each removed disc",
+      "size": 35,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 55,
+      "y": 83,
+      "text": "The first pick uses the measured stack top. Thickness changes subsequent stack predictions, not the first measurement.",
+      "size": 21,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "rect",
+      "x": 45,
+      "y": 130,
+      "w": 920,
+      "h": 600,
+      "fill": "#ffffff",
+      "stroke": "#dbe4eb"
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 230,
+      "x2": 865,
+      "y2": 230,
+      "color": "#dbe4eb",
+      "width": 1,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 67,
+      "y": 216,
+      "text": "0 mm",
+      "size": 19,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 330,
+      "x2": 865,
+      "y2": 330,
+      "color": "#dbe4eb",
+      "width": 1,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 67,
+      "y": 316,
+      "text": "-10 mm",
+      "size": 19,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 430,
+      "x2": 865,
+      "y2": 430,
+      "color": "#dbe4eb",
+      "width": 1,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 67,
+      "y": 416,
+      "text": "-20 mm",
+      "size": 19,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 530,
+      "x2": 865,
+      "y2": 530,
+      "color": "#dbe4eb",
+      "width": 1,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 67,
+      "y": 516,
+      "text": "-30 mm",
+      "size": 19,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 630,
+      "x2": 865,
+      "y2": 630,
+      "color": "#dbe4eb",
+      "width": 1,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 67,
+      "y": 616,
+      "text": "-40 mm",
+      "size": 19,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 125,
+      "y": 665,
+      "text": "1",
+      "size": 24,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 115,
+      "y": 700,
+      "text": "n = 0",
+      "size": 18,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 305,
+      "y": 665,
+      "text": "2",
+      "size": 24,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 295,
+      "y": 700,
+      "text": "n = 1",
+      "size": 18,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 485,
+      "y": 665,
+      "text": "3",
+      "size": 24,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 475,
+      "y": 700,
+      "text": "n = 2",
+      "size": 18,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 665,
+      "y": 665,
+      "text": "4",
+      "size": 24,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 655,
+      "y": 700,
+      "text": "n = 3",
+      "size": 18,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 845,
+      "y": 665,
+      "text": "5",
+      "size": 24,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 835,
+      "y": 700,
+      "text": "n = 4",
+      "size": 18,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 290,
+      "y": 154,
+      "text": "Pick Z relative to the first measured top",
+      "size": 24,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 230,
+      "x2": 145,
+      "y2": 645,
+      "color": "#526779",
+      "width": 2,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 360,
+      "y": 757,
+      "text": "Commanded pick number",
+      "size": 23,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 230.0,
+      "x2": 325,
+      "y2": 325.0,
+      "color": "#ad8500",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 325,
+      "y1": 325.0,
+      "x2": 505,
+      "y2": 420.0,
+      "color": "#ad8500",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 505,
+      "y1": 420.0,
+      "x2": 685,
+      "y2": 515.0,
+      "color": "#ad8500",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 685,
+      "y1": 515.0,
+      "x2": 865,
+      "y2": 610.0,
+      "color": "#ad8500",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "rect",
+      "x": 140,
+      "y": 225.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#ad8500",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 320,
+      "y": 320.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#ad8500",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 500,
+      "y": 415.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#ad8500",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 680,
+      "y": 510.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#ad8500",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 860,
+      "y": 605.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#ad8500",
+      "stroke": null
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 190,
+      "text": "YELLOW: step -9.5 mm",
+      "size": 25,
+      "color": "#ad8500",
+      "bold": true
+    },
+    {
+      "kind": "line",
+      "x1": 145,
+      "y1": 230.0,
+      "x2": 325,
+      "y2": 295.0,
+      "color": "#438fd0",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 325,
+      "y1": 295.0,
+      "x2": 505,
+      "y2": 360.0,
+      "color": "#438fd0",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 505,
+      "y1": 360.0,
+      "x2": 685,
+      "y2": 425.0,
+      "color": "#438fd0",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 685,
+      "y1": 425.0,
+      "x2": 865,
+      "y2": 490.0,
+      "color": "#438fd0",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "rect",
+      "x": 140,
+      "y": 225.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#438fd0",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 320,
+      "y": 290.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#438fd0",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 500,
+      "y": 355.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#438fd0",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 680,
+      "y": 420.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#438fd0",
+      "stroke": null
+    },
+    {
+      "kind": "rect",
+      "x": 860,
+      "y": 485.0,
+      "w": 10,
+      "h": 10,
+      "fill": "#438fd0",
+      "stroke": null
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 230,
+      "text": "BLUE: step -6.5 mm",
+      "size": 25,
+      "color": "#438fd0",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 305,
+      "text": "Pick      YELLOW      BLUE",
+      "size": 22,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 350,
+      "text": "1             0.0            0.0 mm",
+      "size": 22,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 393,
+      "text": "2             -9.5            -6.5 mm",
+      "size": 22,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 436,
+      "text": "3             -19.0            -13.0 mm",
+      "size": 22,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 479,
+      "text": "4             -28.5            -19.5 mm",
+      "size": 22,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 522,
+      "text": "5             -38.0            -26.0 mm",
+      "size": 22,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 610,
+      "text": "n = successful picks already removed",
+      "size": 20,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 1005,
+      "y": 645,
+      "text": "First pick: n = 0, no height correction",
+      "size": 20,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 55,
+      "y": 808,
+      "text": "Pick Z = measured first top Z - n * h     |     PickAt offset Z = Pick Z - taught PICK_LEFT / PICK_RIGHT Z",
+      "size": 24,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 55,
+      "y": 853,
+      "text": "All plotted heights are relative examples. Each new accepted order remeasures its depot top; no extra +3 mm is added.",
+      "size": 20,
+      "color": "#526779",
+      "bold": false
+    }
+  ]
+}

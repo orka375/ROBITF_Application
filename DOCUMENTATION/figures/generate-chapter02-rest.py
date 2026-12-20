@@ -547,12 +547,12 @@ def gallery():
  (OUT/'chapter02-gallery.html').write_text(f'<!doctype html><html><head><meta charset="utf-8"><title>Chapter 2 figures</title><style>{style}</style></head><body><main>{body}</main></body></html>',encoding='utf8')
  manifest={
   'brief':'../thesis-chapter-02-image-placeholders.md',
-  'scope':'C2-01 through C2-38; C2-01 and C2-02 approved earlier, C2-03 through C2-38 created in this production pass',
+  'scope':f'C2-01 through C2-{max(int(f.name[10:12]) for f in files):02}; the source files and thesis contain the versioned figure assets',
   'style':'A: light fills, family colors, outline icons, short English labels; no added figure titles',
-  'editable_sources':'SVG; regenerate C2-03 through C2-38 with generate-chapter02-rest.py',
+  'editable_sources':'SVG; regenerate C2-03 through C2-38 with generate-chapter02-rest.py and C2-39 through C2-58 with generate-chapter02-39-58.py',
   'previews':'PNG at 2x SVG dimensions, rendered with render-chapter02.ps1',
   'evidence':'Conceptual and explanatory drawings based on source inspection; no build, runtime capture, hardware measurement or commissioned geometry',
-  'insertion':'C2-01 through C2-38 are embedded in thesis chapter 2 as normal figures; captions and labels retained; portable PNG/SVG copies are in thesis/figures/chapter02',
+  'insertion':'C2-01 through C2-58 are embedded in thesis chapter 2 as normal figures; captions and labels retained; portable PNG/SVG copies are in thesis/figures/chapter02',
   'source_checks':[
    'DOCUMENTATION chapters 01 through 09 and 11 through 13',
    'RUNTIME MAIN: bindings of PICK to robot/gripper, cyclic order and live permission',

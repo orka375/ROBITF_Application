@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_P_LoadDelta" Id="{1fe1f6d3-7e15-5eec-a2d3-9e38c843a409}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_P_LoadDelta EXTENDS FB_P_DemoBase
+VAR_INPUT
+    Param : ST_P_LoadDelta;
+END_VAR
+VAR
+    _param : ST_P_LoadDelta;
+
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Explicit Cyclic() service inherited from V2.
+]]></ST>
+    </Implementation>
+    <Method Name="GetHmiParameterSchema" Id="{34a91e5e-4822-583b-9fc1-13f43ee4b5b2}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiParameterSchema : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiParameterSchema := 'DEMO_LOADDELTA';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetHmiType" Id="{16c19615-5e05-533c-80da-601fd515823d}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiType : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiType := 'DEMO_LOADDELTA';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAcceptParameters" Id="{38d8875d-5870-5420-b173-dc2af713f859}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnAcceptParameters(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+_param := Param;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnDefineResources" Id="{2a6613f2-7b04-558b-8ba7-819e1f9fed3d}">
+      <Declaration><![CDATA[METHOD PROTECTED OnDefineResources
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RequireResource(_bindings.pCharlie^);
+RequireResource(_bindings.pDelta^);
+RequireResource(_bindings.pFoxtrott^);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecute" Id="{ace35995-47b5-5f48-87a3-1e3c8f70dd1d}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecute
+VAR
+    zero : ST_Pose;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// 1. APPLICATION PERMISSION / LIVE INTERLOCKS
+// ============================================================================
+IF NOT bApplicationPermit OR NOT Feedback.bInputsValid THEN
+    Fail('Procedure application permission or input validity lost');
+    RETURN;
+END_IF
+IF GetStepTime() >= _param.tStepTimeout THEN
+    Fail('Procedure step timeout');
+    RETURN;
+END_IF
+IF NOT AtPoint(_bindings.pDelta^, _param.sDeltaLoadPoint)
+    OR NOT AtPoint(_bindings.pFoxtrott^, _param.sFoxtrottLoadPoint) THEN
+    Fail('Delta/Foxtrott loading position or standstill lost'); RETURN;
+END_IF
+
+// ============================================================================
+// 2. SEQUENCE
+// ============================================================================
+CASE GetStep() OF
+
+    // ------------------------------------------------------------------------
+    // 10. PLACE CHARLIE'S DISC ON DELTA
+    // ------------------------------------------------------------------------
+    10:
+        // START — derive this execution's drop offset from the active recipe.
+        IF NOT ChildPending() THEN
+            _bindings.pC_Drop^.Param.sTargetPoint := _param.sDropPoint;
+            _bindings.pC_Drop^.Param.bUseExplicitTarget := FALSE;
+            _bindings.pC_Drop^.Param.stOffset := zero;
+            // Base-frame +Z is upward. BLUE taught top = 6.5 mm:
+            // YELLOW = 9.5 - 6.5 = +3.0 mm; BLUE = 0.0 mm.
+            _bindings.pC_Drop^.Param.stOffset.z :=
+                F_App_DiscHeightMm(_param.eDiscType) - _param.fTaughtDiscHeightMm;
+        END_IF
+
+        // WAIT — count material transfer only after successful DropAt.
+        IF RunChild(_bindings.pC_Drop^, _bindings.pC_Drop^,
+            _bindings.pCharlie^, _bindings.pEMag^) THEN
+            SetStep(20, 'Disc transferred to Delta');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 20. FINISH PROCEDURE
+    // ------------------------------------------------------------------------
+    20:
+        Complete();
+
+
+    // ------------------------------------------------------------------------
+    // INVALID STEP
+    // ------------------------------------------------------------------------
+    ELSE
+        Fail('Unknown procedure step');
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnValidateExecution" Id="{de2bdd9d-f543-58d1-9089-fcf2d4d99d76}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnValidateExecution := bApplicationPermit AND Feedback.bInputsValid AND ((Bindings.pCharlie <> 0) AND (Bindings.pDelta <> 0) AND (Bindings.pFoxtrott <> 0) AND (Bindings.pC_Drop <> 0) AND (Bindings.pEMag <> 0))
+    AND (Param.tStepTimeout > T#0S)
+    AND (F_App_DiscHeightMm(Param.eDiscType) > 0.0)
+    AND (Param.fTaughtDiscHeightMm >= 0.0) AND (Param.fTaughtDiscHeightMm <= 9.5);
+IF NOT OnValidateExecution THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'FB_P_LoadDelta: binding, permit, timeout, disc type or taught height invalid';
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_P_HandoverDeltaToAlpha" Id="{9ecab05e-3214-5083-b87a-031005f4c001}">
+<Declaration><![CDATA[TYPE ST_P_HandoverDeltaToAlpha :
+STRUCT
+    eDiscType : E_App_DiscType;
+    // PICK_DELTA was taught with the TCP at the top of a BLUE disc.
+    fTaughtDiscHeightMm : LREAL := 6.5;
+    sCharlieHome : STRING(80) := 'HOME';
+    sFoxtrottButton : STRING(80) := 'BUTTON';
+    sDeltaUnload : STRING(80) := 'UNLOAD';
+    sAlphaPhoto : STRING(80) := 'PHOTO_STATION1';
+    sAlphaPick : STRING(80) := 'PICK_DELTA';
+    sAlphaHome : STRING(80) := 'HOME';
+    sCharlieButton : STRING(80) := 'BUTTON';
+    tStepTimeout : TIME := T#120S;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

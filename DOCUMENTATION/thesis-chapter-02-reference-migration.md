@@ -1,45 +1,18 @@
-# Kapitel 2 — Verweise auf den archivierten Inhalt
+# Kapitel 2 — verbleibende Verweismigration
 
-Diese Bestandsaufnahme wurde vor dem Austausch erstellt. Die übrigen Thesis-Kapitel bleiben unverändert. Neue Abschnitte erhalten eigene V2-Labels; alte Verweise werden nicht stillschweigend auf möglicherweise anders bedeutende Inhalte umgebogen.
+**Current status:** The [thesis content update](thesis-content-expansion.md) rewrites the extension sections and removes the four unresolved references below. The final static inclusion check finds no unresolved references in the active thesis. This file retains the earlier inventory as review history. No compilation or PDF generation was performed.
 
-Ein unveränderter Gesamtdokument-Build kann während des Neuaufbaus deshalb undefinierte alte Verweise enthalten. Das ist hier als Migrationsarbeit dokumentiert, nicht als abgeschlossene Referenzprüfung.
+Nach der Überarbeitung von Kapitel 3 und des Anwendungsteils von Anhang B bleiben vier alte Architekturverweisstellen. Sie liegen in Kapitel 5 und im noch unveränderten Erweiterungsteil von Anhang B.
 
-| Datei / Zeile | Altes Label | Erforderliche Prüfung |
+Die [Kapitel-3-Prüfung](thesis-chapter-03-verification.md) ersetzt für diese Migrationsstufe die frühere Bestandsaufnahme. Keine Aliaslabels für entfernte Inhalte wurden angelegt. Verweise im Erweiterungstext erst ändern, wenn auch die zugehörigen Aussagen und Beispiele angepasst sind.
+
+| Datei / Zeile | Offenes Label | Passendes Ziel nach Überarbeitung |
 | --- | --- | --- |
-| [04_simulation.tex](<../../Masterproject2/00_Documentation/thesis/content/04_simulation.tex>) : 27 | `sec:architecture_geometry_conventions` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [04_simulation.tex](<../../Masterproject2/00_Documentation/thesis/content/04_simulation.tex>) : 186 | `sec:architecture_hmi_command_walkthrough` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [07_conclusion.tex](<../../Masterproject2/00_Documentation/thesis/content/07_conclusion.tex>) : 91 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [07_conclusion.tex](<../../Masterproject2/00_Documentation/thesis/content/07_conclusion.tex>) : 114 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [07_conclusion.tex](<../../Masterproject2/00_Documentation/thesis/content/07_conclusion.tex>) : 124 | `sec:architecture_skills` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [07_conclusion.tex](<../../Masterproject2/00_Documentation/thesis/content/07_conclusion.tex>) : 129 | `sec:architecture_communication` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [07_conclusion.tex](<../../Masterproject2/00_Documentation/thesis/content/07_conclusion.tex>) : 135 | `sec:architecture_safety` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [07_conclusion.tex](<../../Masterproject2/00_Documentation/thesis/content/07_conclusion.tex>) : 140 | `sec:architecture_safety` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [appendix_application_reference.tex](<../../Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex>) : 69 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [appendix_application_reference.tex](<../../Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex>) : 73 | `sec:architecture_safety` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [appendix_application_reference.tex](<../../Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex>) : 464 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [01_application_workflow_and_interfaces.tex](<../../Masterproject2/00_Documentation/thesis/content/03_application_development/01_application_workflow_and_interfaces.tex>) : 77 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [02_creating_an_application.tex](<../../Masterproject2/00_Documentation/thesis/content/03_application_development/02_creating_an_application.tex>) : 38 | `sec:architecture_skills` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [03_executing_robot_commands.tex](<../../Masterproject2/00_Documentation/thesis/content/03_application_development/03_executing_robot_commands.tex>) : 15 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [03_executing_robot_commands.tex](<../../Masterproject2/00_Documentation/thesis/content/03_application_development/03_executing_robot_commands.tex>) : 25 | `sec:architecture_recovery` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [04_positions_tools_and_recipes.tex](<../../Masterproject2/00_Documentation/thesis/content/03_application_development/04_positions_tools_and_recipes.tex>) : 19 | `sec:architecture_points` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [05_using_the_hmi.tex](<../../Masterproject2/00_Documentation/thesis/content/03_application_development/05_using_the_hmi.tex>) : 13 | `sec:architecture_hmi_command_walkthrough` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [03_communication_adapter.tex](<../../Masterproject2/00_Documentation/thesis/content/05_extending/03_communication_adapter.tex>) : 82 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [03_communication_adapter.tex](<../../Masterproject2/00_Documentation/thesis/content/05_extending/03_communication_adapter.tex>) : 126 | `sec:architecture_results` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [03_slowpull_skill.tex](<../../Masterproject2/00_Documentation/thesis/content/05_extending/03_slowpull_skill.tex>) : 141 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [00_overview.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/00_overview.tex>) : 11 | `sec:architecture_taught_configuration` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [01a_skill_execution.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/01a_skill_execution.tex>) : 11 | `sec:architecture_commands` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [01b_communication_features.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/01b_communication_features.tex>) : 10 | `sec:architecture_inheritance` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [01_stopping_recovery_and_diagnostics.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/01_stopping_recovery_and_diagnostics.tex>) : 10 | `sec:architecture_communication` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [01_stopping_recovery_and_diagnostics.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/01_stopping_recovery_and_diagnostics.tex>) : 55 | `sec:architecture_safety` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [01_stopping_recovery_and_diagnostics.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/01_stopping_recovery_and_diagnostics.tex>) : 63 | `sec:architecture_recovery` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [01_stopping_recovery_and_diagnostics.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/01_stopping_recovery_and_diagnostics.tex>) : 95 | `sec:architecture_skills` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [02_lifecycle_and_state_machines.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/02_lifecycle_and_state_machines.tex>) : 9 | `sec:architecture_lifecycle` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [06_physical_ai_points_and_sequences.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/06_physical_ai_points_and_sequences.tex>) : 9 | `sec:architecture_points` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
-| [06_physical_ai_points_and_sequences.tex](<../../Masterproject2/00_Documentation/thesis/content/06_discussion/06_physical_ai_points_and_sequences.tex>) : 24 | `sec:architecture_skills` | V1-Aussage behalten/kennzeichnen oder mit dem passenden V2-Unterabschnitt und Inhalt aktualisieren. |
+| [content/05_extending/03_communication_adapter.tex](<../../Masterproject2/00_Documentation/thesis/content/05_extending/03_communication_adapter.tex>) : 73 | `sec:architecture_commands` | 2.3 Aufträge/Ergebnisse und 2.5 Bewegung; Erweiterungslisting zuerst migrieren |
+| [content/05_extending/03_communication_adapter.tex](<../../Masterproject2/00_Documentation/thesis/content/05_extending/03_communication_adapter.tex>) : 117 | `sec:architecture_results` | 2.3 Request-/Execution-Ergebnis und 2.11 Diagnose |
+| [content/05_extending/03_slowpull_skill.tex](<../../Masterproject2/00_Documentation/thesis/content/05_extending/03_slowpull_skill.tex>) : 130 | `sec:architecture_commands` | 2.3 Aufträge/Ergebnisse und 2.5 Bewegung; Erweiterungslisting zuerst migrieren |
+| [content/appendix_application_reference.tex](<../../Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex>) : 770 | `sec:architecture_commands` | 2.3 Aufträge/Ergebnisse und 2.5 Bewegung; Erweiterungslisting zuerst migrieren |
 
-## Vorgehen
+47 aktive TeX-Dateien statisch geprüft. Keine fehlenden Einbindungen, doppelten Labels oder fehlenden Zitatquellen gefunden. In Kapitel 3 und im überarbeiteten Anwendungsteil von Anhang B gibt es keine offenen Verweise.
 
-- Abschnittsverweise erst nach Fertigstellung des jeweiligen V2-Inhalts zuordnen.
-- Alte Listings/Abbildungen nur nach inhaltlicher Aktualisierung ersetzen; neue Labels nicht als Alias für entfernte V1-Abbildungen verwenden.
-- Kapitel 3–7 und die Anhänge weiterhin auf ihre V1/V2-Aussagen prüfen. Das gültige V1-Demonstrator-Setup nicht als fehlerhaft markieren.
-- Vor einem finalen PDF-Build alle verbleibenden Verweise und Versionsgrenzen auflösen.
+Keine Kompilierung oder PDF-Erzeugung durchgeführt. Prüfdetails und Dateifingerabdrücke stehen im [JSON-Protokoll](thesis-chapter-03-verification.json).

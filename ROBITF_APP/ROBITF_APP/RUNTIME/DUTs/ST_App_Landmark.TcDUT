@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_App_Landmark" Id="{3ee3d639-6c5d-5ab3-8446-ae0b797727ea}">
+<Declaration><![CDATA[TYPE ST_App_Landmark :
+STRUCT
+    sPhotoPoint : STRING(80) := 'PHOTO_STATION1';
+    nScene : INT := 2;
+    fCameraDistanceMm : LREAL := 400.0;
+    fLinearVelocity : LREAL := 30.0;
+    fJointVelocity : LREAL;
+    fTargetHeightMm : LREAL := 30.0;
+    stQRToCRF : ST_Pose;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

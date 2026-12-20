@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_HMI" Id="{4d985045-84a0-4cd9-a6ed-2e738dbbe4a6}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+    // Discovery entry point shared with the HMI client.
+    Registry : FB_U_HmiRegistry;
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

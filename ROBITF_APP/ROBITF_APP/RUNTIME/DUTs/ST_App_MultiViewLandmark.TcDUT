@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_App_MultiViewLandmark" Id="{26a4b8f3-9a89-5e13-8d92-cbd93d9d9d93}">
+<Declaration><![CDATA[(*!
+<summary>
+Defines landmark skill parameters.
+</summary>
+*)
+(*
+Purpose:
+Defines landmark skill parameters.
+*)
+TYPE ST_App_MultiViewLandmark:
+STRUCT
+    WrittenFor        : STRING := '';
+    sPhotoPointName   : STRING(80) := 'PHOTO';
+    fTargetHeightMm   : REAL := 50.0;
+    Pose_Observation  : ST_Pose;
+    fQRCodeSizeMm     : REAL   := 40.0;
+    fSearchRangeXYMm  : REAL   := 5.0;
+    fCameraDistanceMm : REAL   := 400.0;
+    Pose_LandmarkCRF  : ST_Pose;
+    nPointCount       : UINT   := 3;
+    aPointsCRF        : ARRAY[1..10] OF ST_Pose;
+    fLinearVelocity   : REAL   := 30.0; // mm/s
+    fJointVelocity    : REAL   := 0.0;  // rad/s; 0 uses unit default
+    // Opt-in multi-view inspection. Legacy single-view path remains default.
+    bEnableTiltObservations : BOOL := FALSE;
+    bEnableFinalApproach    : BOOL := FALSE;
+    // fCameraDistanceMm is the optical working distance at which
+    // VeriSens flange-relative X/Y values are calibrated.
+    fZBaselineMm            : LREAL := 40.0;
+    fTiltAngleDeg           : LREAL := 5.0;
+    fMinCameraClearanceMm   : LREAL := 120.0;
+    fMaxZEstimateDifferenceMm : LREAL := 10.0;
+    fMaxPositionSpreadMm    : LREAL := 5.0;
+    fMaxSizeAxisDifference  : LREAL := 0.10;
+    fMinFinderCorrelation   : LREAL := 80.0;
+    fMaxFinderGeometryError : LREAL := 0.10;
+    nMinValidObservations   : UINT := 3;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

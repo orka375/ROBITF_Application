@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_Permissions" Id="{4f66a028-29bd-4f59-a6d4-62f24f37067a}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+    // Shared permissions. Existing physical/process interlocks still apply.
+
+    // HMI
+    // Allow HMI commands; setup, caller identity and ownership must also be valid.
+    bHmiControlEnabled                       : BOOL := TRUE;
+
+    // Expose manual execution controls for all skills, procedures and the process.
+    bHmiManualExecutionAllowed               : BOOL := TRUE;
+
+    // Allow editing supported parameter drafts when component state permits it.
+    bHmiParameterEditingAllowed              : BOOL := TRUE;
+
+    // Enable HMI hold-to-run jog controls; PLC jog permission is separate.
+    bHmiJogHoldEnabled                       : BOOL := TRUE;
+
+    // JOG
+    // Enable PLC jogging; motion permission and valid feedback are still required.
+    bEnableJog                               : BOOL := TRUE;
+
+    // HARDWARE / AUTHORITY
+    // Enable the native hardware transports.
+    bHardwareEnabled                         : BOOL := TRUE;
+
+    // Authorize axis power enable; this is not confirmation that power is on.
+    bPowerEnable                             : BOOL := TRUE;
+
+    // Declare remote-control authority for Mecademic, axes and camera.
+    bRemoteAuthority                         : BOOL := TRUE;
+
+    // Shared motion gate, combined with existing cell and procedure interlocks.
+    bMotionPermitted                         : BOOL := TRUE;
+
+    // Confirm exclusive ownership of the URScript channel and RTDE registers 24..27.
+    // This flag declares ownership; it does not acquire a controller lock.
+    bExclusiveProgramControl                 : BOOL := TRUE;
+
+    // Confirm that no other client or trigger source produces camera results.
+    // Required to associate camera results with this application's requests.
+    bExclusiveTriggerControl                 : BOOL := TRUE;
+
+    // TOOL / OUTPUTS
+    // Authorize Mecademic native TCP configuration through SetTRF.
+    bTCPConfigurationPermitted               : BOOL := TRUE;
+
+    // Authorize UR tool-output electrical configuration.
+    bToolOutputConfigurationPermitted        : BOOL := TRUE;
+
+    // Enable the EMAG PLC output mapping; initial-output validation is separate.
+    bOutputMappingEnabled                    : BOOL := TRUE;
+
+    // Authorize gripper actuation; readiness and feedback checks still apply.
+    bActuationPermitted                      : BOOL := TRUE;
+
+    // RESET / RECOVERY
+    // Authorize native resets; the adapter must also support the requested action.
+    bResetPermitted                          : BOOL := TRUE;
+
+    // Authorize UR protective-stop unlock; manual-condition confirmation is separate.
+    bUnlockPermitted                         : BOOL := TRUE;
+
+    // Authorize UR safety restart; manual-condition confirmation is separate.
+    bSafetyRestartPermitted                  : BOOL := TRUE;
+
+    // Identity used for HMI requests. Does not override executable ownership.
+    nHmiCallerId : UDINT := 9000;
+
+    // INDIVIDUAL CONFIRMATIONS
+    // These are supplied acknowledgements, not automatically detected conditions.
+
+    // Confirm the actual mounted tool and controller TCP for each robot.
+    bPhysicalToolConfirmed_Alpha             : BOOL := TRUE;
+    bPhysicalToolConfirmed_Charlie           : BOOL := TRUE;
+
+    // Confirm each tool's commissioned TCP offset.
+    // Tool feedback validity is checked separately.
+    bTCPConfirmed_Gimatic                    : BOOL := TRUE;
+    bTCPConfirmed_TeachTool                  : BOOL := TRUE;
+    bTCPConfirmed_Camera                     : BOOL := TRUE;
+    bTCPConfirmed_EMag                       : BOOL := TRUE;
+    bTCPConfirmed_Sensor                     : BOOL := TRUE;
+
+    // Confirm the calibration used by the landmark skill.
+    bCalibrationConfirmed                    : BOOL := TRUE;
+
+    // Confirm the currently mounted old tool before starting tool change.
+    bOldToolConfirmed                        : BOOL := TRUE;
+
+    // Confirm that the replacement tool is physically mounted.
+    bNewToolMounted                          : BOOL := TRUE;
+
+    // Confirm the replacement tool at the later tool-change verification stages.
+    bNewToolConfirmed                        : BOOL := TRUE;
+
+    // Confirm that the physical material state matches the demo's expected state.
+    // Cleared after unsuccessful execution; requires explicit re-confirmation.
+    bStateReconciled                         : BOOL := TRUE;
+
+    // Confirm an empty pallet before resetting its tracking through HMI.
+    bHmiPalletVerifiedEmpty                   : BOOL := TRUE;
+
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

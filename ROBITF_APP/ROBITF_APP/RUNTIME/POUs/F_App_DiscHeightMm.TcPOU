@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+  <POU Name="F_App_DiscHeightMm" Id="{82bd7407-eaf8-4099-a3c7-e9a0c12adf14}" SpecialFunc="None">
+    <Declaration><![CDATA[// Physical disc thickness in millimetres. Zero means unsupported disc type.
+FUNCTION F_App_DiscHeightMm : LREAL
+VAR_INPUT
+    eDiscType : E_App_DiscType;
+END_VAR
+]]></Declaration>
+    <Implementation><ST><![CDATA[CASE eDiscType OF
+    E_App_DiscType.YELLOW: F_App_DiscHeightMm := 9.5;
+    E_App_DiscType.BLUE: F_App_DiscHeightMm := 6.5;
+    ELSE F_App_DiscHeightMm := 0.0;
+END_CASE
+]]></ST></Implementation>
+  </POU>
+</TcPlcObject>

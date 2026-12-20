@@ -1,0 +1,381 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_P_CharlieFetchDisc" Id="{84a27269-bc34-53bb-b6c0-f7c6d4290d88}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_P_CharlieFetchDisc EXTENDS FB_P_DemoBase
+VAR_INPUT
+    Param : ST_P_CharlieFetchDisc;
+END_VAR
+VAR_OUTPUT
+    bMeasured : BOOL;
+    fMeasuredZMm : LREAL;
+END_VAR
+VAR
+    _param : ST_P_CharlieFetchDisc;
+    _pickZ : LREAL;
+    _holdId : ULINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Explicit Cyclic() service inherited from V2.
+]]></ST>
+    </Implementation>
+    <Method Name="GetHmiParameterSchema" Id="{b0ded4ff-7022-560e-bf33-61ab79ca903a}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiParameterSchema : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiParameterSchema := 'DEMO_CHARLIEFETCHDISC';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetHmiType" Id="{dc9c0e88-4133-5a6d-a81b-be295045c745}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiType : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiType := 'DEMO_CHARLIEFETCHDISC';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAcceptParameters" Id="{9040ed5e-1933-5ec5-9fd0-51c2fa6df715}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnAcceptParameters(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+_param := Param;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnDefineResources" Id="{afdb857b-1b79-5615-9959-5772671c2563}">
+      <Declaration><![CDATA[METHOD PROTECTED OnDefineResources
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RequireResource(_bindings.pAlpha^);
+RequireResource(_bindings.pCharlie^);
+RequireResource(_bindings.pFoxtrott^);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecute" Id="{a3c4ff39-d85d-5b55-96db-b87da05b0c8b}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecute
+VAR
+    toolId : ST_ComponentIdentity;
+    search : ST_SearchResult;
+    target : ST_Target;
+    zero : ST_Pose;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// 1. APPLICATION PERMISSION / LIVE INTERLOCKS
+// ============================================================================
+IF NOT bApplicationPermit OR NOT Feedback.bInputsValid THEN
+    Fail('Procedure application permission or input validity lost');
+    RETURN;
+END_IF
+IF GetStepTime() >= _param.tStepTimeout THEN
+    Fail('Procedure step timeout');
+    RETURN;
+END_IF
+IF NOT Feedback.bAlphaDocked THEN Fail('Alpha docking lost'); RETURN; END_IF
+IF Feedback.bAlphaButton AND Feedback.bCharlieButton THEN Fail('Both buttons pressed'); RETURN; END_IF
+
+// ============================================================================
+// 2. SEQUENCE
+// ============================================================================
+CASE GetStep() OF
+
+    // ------------------------------------------------------------------------
+    // 10. PARK CHARLIE
+    // ------------------------------------------------------------------------
+    10:
+        IF NOT ChildPending() THEN
+            _bindings.pC_GoTo^.Param.sPositionName := _param.sCharlieHome;
+        END_IF
+        IF RunChild(_bindings.pC_GoTo^, _bindings.pC_GoTo^, _bindings.pCharlie^) THEN
+            SetStep(20, 'Move Foxtrott to LOAD');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 20. POSITION FOXTROTT BEFORE ENTERING THE PROTECTED AREA
+    // ------------------------------------------------------------------------
+    20:
+        IF NOT Still(_bindings.pCharlie^) THEN Fail('Charlie must remain stopped'); RETURN; END_IF
+        IF NOT ChildPending() THEN _bindings.pF_Move^.Param.sPositionName := _param.sFoxtrottLoad; END_IF
+        IF RunChild(_bindings.pF_Move^, _bindings.pF_Move^, _bindings.pFoxtrott^) THEN
+            SetStep(30, 'Release Alpha gripper');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 30. OPEN ALPHA'S GIMATIC BEFORE PRESSING THE BUTTON
+    // ------------------------------------------------------------------------
+    30:
+        toolId := _bindings.pGimatic^.GetIdentity();
+        IF _bindings.pAlpha^.GetActiveToolId() <> toolId.nComponentId THEN
+            Fail('Alpha Gimatic tool must be physically selected and TCP-confirmed'); RETURN;
+        END_IF
+        IF RunRelease(_bindings.pGimatic^) THEN SetStep(40, 'Gripper release settle'); END_IF
+
+    // ------------------------------------------------------------------------
+    // 40. WAIT FOR THE CONFIGURED MECHANICAL SETTLE TIME
+    // ------------------------------------------------------------------------
+    40:
+        IF GetStepTime() >= _param.tReleaseSettle THEN SetStep(100, 'Fetch under Alpha button hold'); END_IF
+
+    // ------------------------------------------------------------------------
+    // 100. ALPHA HOLDS THE BUTTON WHILE CHARLIE / FOXTROTT WORK
+    // ------------------------------------------------------------------------
+    100:
+        // Live child remains registered throughout this entire protected step.
+        IF (nPhase >= 20) AND (nPhase <= 120) THEN
+            IF NOT HoldValid(Press := _bindings.pA_Press^, nExecutionId := _holdId,
+                Robot := _bindings.pAlpha^, bPressed := Feedback.bAlphaButton,
+                bOppositePressed := Feedback.bCharlieButton) THEN
+                Fail('Alpha button hold lost during depot transaction'); RETURN;
+            END_IF
+        END_IF
+
+        // Cross-zone motion gates come from actual current standstill evidence.
+        _bindings.pCharlie^.bApplicationMotionPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+        _bindings.pFoxtrott^.bApplicationMotionPermit := bApplicationPermit AND Still(_bindings.pCharlie^);
+        _bindings.pC_Change^.bRobotMotionPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+        _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+        _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+
+        CASE nPhase OF
+            // --- 0. START THE CONTINUOUS PRESS CHILD ---
+            0:
+                IF NOT ConfigurePress(Press := _bindings.pA_Press^, Robot := _bindings.pAlpha^,
+                    sPoint := _param.sAlphaButton, bBRFDown := TRUE, tTimeout := _param.tStepTimeout) THEN RETURN; END_IF
+                IF StartRegistered(_bindings.pA_Press^, _bindings.pA_Press^,
+                    _bindings.pAlpha^, nId => _holdId) THEN nPhase := 10; END_IF
+
+            // --- 10. WAIT FOR CONFIRMED HOLD ---
+            10:
+                IF HoldValid(Press := _bindings.pA_Press^, nExecutionId := _holdId,
+                    Robot := _bindings.pAlpha^, bPressed := Feedback.bAlphaButton,
+                    bOppositePressed := Feedback.bCharlieButton) THEN
+                    IF _param.bHeightValid THEN nPhase := 70; ELSE nPhase := 20; END_IF
+                END_IF
+            // --- 20. SELECT SEARCH TOOL ---
+            20:
+                IF NOT ChildPending() THEN
+                    toolId := _bindings.pSensorTool^.GetIdentity();
+                    IF _bindings.pCharlie^.GetActiveToolId() = toolId.nComponentId THEN
+                        nPhase := 30; RETURN;
+                    END_IF
+                    _bindings.pC_Change^.nTargetToolId := toolId.nComponentId;
+                END_IF
+                IF RunChild(_bindings.pC_Change^, _bindings.pC_Change^, _bindings.pCharlie^) THEN
+
+                    nPhase := 30;
+                END_IF
+
+            // --- 30. MOVE FOXTROTT TO DEPOT ---
+            30:
+                IF NOT ChildPending() THEN
+                    _bindings.pF_Move^.Param.sPositionName := _param.sFoxtrottDepot;
+                END_IF
+                IF RunChild(_bindings.pF_Move^, _bindings.pF_Move^, _bindings.pFoxtrott^) THEN
+
+                    nPhase := 40;
+                END_IF
+
+            // --- 40. MEASURE STACK TOP WHEN REQUIRED ---
+            40:
+                IF NOT ChildPending() THEN
+                    IF _param.bHeightValid THEN nPhase := 50; RETURN; END_IF
+                    CASE _param.eDiscType OF
+                        E_App_DiscType.YELLOW: _bindings.pC_Unstack^.Param.sTargetPoint := _param.sFindYellow;
+                        E_App_DiscType.BLUE: _bindings.pC_Unstack^.Param.sTargetPoint := _param.sFindBlue;
+                    END_CASE
+                    _bindings.pC_Unstack^.bSearchRetractPermitted := TRUE;
+                END_IF
+                IF RunChild(_bindings.pC_Unstack^, _bindings.pC_Unstack^, _bindings.pCharlie^) THEN
+                    search := _bindings.pC_Unstack^.GetSearchResult();
+                    IF NOT search.bObjectFound OR NOT search.bPositionValid
+                        OR (search.nExecutionId <> _lastChildId) THEN
+                        Fail('Stack measurement has no correlated position'); RETURN;
+                    END_IF
+                    fMeasuredZMm := search.stObjectTarget.pose.z;
+                    _pickZ := fMeasuredZMm;
+                    bMeasured := TRUE;
+                    nPhase := 50;
+                END_IF
+
+            // --- 50. PARK CHARLIE BEFORE FOXTROTT TRAVEL ---
+            50:
+                IF NOT ChildPending() THEN
+                    _bindings.pC_GoTo^.Param.sPositionName := _param.sCharlieHome;
+                END_IF
+                IF RunChild(_bindings.pC_GoTo^, _bindings.pC_GoTo^, _bindings.pCharlie^) THEN
+
+                    nPhase := 60;
+                END_IF
+
+            // --- 60. MOVE FOXTROTT TO LOAD FOR TOOL EXCHANGE ---
+            60:
+                IF NOT ChildPending() THEN
+                    _bindings.pF_Move^.Param.sPositionName := _param.sFoxtrottLoad;
+                END_IF
+                IF RunChild(_bindings.pF_Move^, _bindings.pF_Move^, _bindings.pFoxtrott^) THEN
+
+                    nPhase := 70;
+                END_IF
+
+            // --- 70. SELECT ELECTROMAGNET ---
+            70:
+                IF NOT ChildPending() THEN
+                    toolId := _bindings.pEMag^.GetIdentity();
+                    IF _bindings.pCharlie^.GetActiveToolId() = toolId.nComponentId THEN
+                        nPhase := 80; RETURN;
+                    END_IF
+                    _bindings.pC_Change^.nTargetToolId := toolId.nComponentId;
+                END_IF
+                IF RunChild(_bindings.pC_Change^, _bindings.pC_Change^, _bindings.pCharlie^) THEN
+
+                    nPhase := 80;
+                END_IF
+
+            // --- 80. MOVE FOXTROTT BACK TO DEPOT ---
+            80:
+                IF NOT ChildPending() THEN
+                    _bindings.pF_Move^.Param.sPositionName := _param.sFoxtrottDepot;
+                END_IF
+                IF RunChild(_bindings.pF_Move^, _bindings.pF_Move^, _bindings.pFoxtrott^) THEN
+
+                    nPhase := 90;
+                END_IF
+
+            // --- 90. PICK AT RECIPE-DEPENDENT POINT AND STACK HEIGHT ---
+            90:
+                IF NOT ChildPending() THEN
+                    CASE _param.eDiscType OF
+                        E_App_DiscType.YELLOW: _bindings.pC_Pick^.Param.sTargetPoint := _param.sPickYellow;
+                        E_App_DiscType.BLUE: _bindings.pC_Pick^.Param.sTargetPoint := _param.sPickBlue;
+                    END_CASE
+                    IF _bindings.pCharlie^.LoadSkillPoint(_bindings.pC_Pick^.Param.sTargetPoint,
+                        stTarget => target) <> E_Result.SUCCESS THEN
+                        Fail('Recipe pick point unavailable'); RETURN;
+                    END_IF
+                    _bindings.pC_Pick^.Param.bUseExplicitTarget := FALSE;
+                    _bindings.pC_Pick^.Param.stOffset := zero;
+                    // The measured/predicted stack top is already absolute BRF Z.
+                    // Do not add the fixed-station BLUE-to-YELLOW correction here.
+                    _bindings.pC_Pick^.Param.stOffset.z := _pickZ - target.pose.z;
+                END_IF
+                IF RunChild(_bindings.pC_Pick^, _bindings.pC_Pick^, _bindings.pCharlie^, _bindings.pEMag^) THEN
+
+                    nPhase := 100;
+                END_IF
+
+            // --- 100. RETURN CHARLIE HOME ---
+            100:
+                IF NOT ChildPending() THEN
+                    _bindings.pC_GoTo^.Param.sPositionName := _param.sCharlieHome;
+                END_IF
+                IF RunChild(_bindings.pC_GoTo^, _bindings.pC_GoTo^, _bindings.pCharlie^) THEN
+
+                    nPhase := 110;
+                END_IF
+
+            // --- 110. PARK FOXTROTT AT LOAD ---
+            110:
+                IF NOT ChildPending() THEN
+                    _bindings.pF_Move^.Param.sPositionName := _param.sFoxtrottLoad;
+                END_IF
+                IF RunChild(_bindings.pF_Move^, _bindings.pF_Move^, _bindings.pFoxtrott^) THEN
+
+                    nPhase := 120;
+                END_IF
+
+            // --- 120. ALLOW ALPHA TO RETRACT AFTER CHARLIE / FOXTROTT ARE PARKED ---
+            120:
+                IF NOT AtPoint(_bindings.pCharlie^, _param.sCharlieHome)
+                    OR NOT AtPoint(_bindings.pFoxtrott^, _param.sFoxtrottLoad) THEN
+                    Fail('Charlie/Foxtrott final park positions not confirmed'); RETURN;
+                END_IF
+                _bindings.pA_Press^.bRetractPermitted := TRUE;
+                nPhase := 130;
+
+            // --- 130. WAIT FOR RETRACT / CHILD TERMINATION ---
+            130:
+                IF NOT Still(_bindings.pCharlie^) OR NOT Still(_bindings.pFoxtrott^) THEN
+                    Fail('Depot equipment moved during Alpha retract'); RETURN;
+                END_IF
+                IF ChildDone(_bindings.pA_Press^, _holdId) THEN
+                    IF Feedback.bAlphaButton THEN Fail('Alpha button still pressed after retract'); RETURN; END_IF
+                    IF AllExecutionsResolved() THEN SetStep(200, 'Disc fetched and equipment parked'); END_IF
+                END_IF
+
+            ELSE Fail('Unknown fetch subphase');
+        END_CASE
+
+    // ------------------------------------------------------------------------
+    // 200. FINISH PROCEDURE
+    // ------------------------------------------------------------------------
+    200:
+        Complete();
+
+
+    // ------------------------------------------------------------------------
+    // INVALID STEP
+    // ------------------------------------------------------------------------
+    ELSE
+        Fail('Unknown procedure step');
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecutionFinished" Id="{42952ad7-cd6f-5506-a17a-7739e1aec73d}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecutionFinished
+VAR_INPUT
+    stResult : ST_ExecutionResult;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_bindings.pA_Press^.bHoldPermitted := FALSE;
+_bindings.pA_Press^.bRetractPermitted := FALSE;
+_bindings.pC_Unstack^.bSearchRetractPermitted := FALSE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStart" Id="{c9b54188-6d0e-5922-95f5-3617f1972651}">
+      <Declaration><![CDATA[METHOD PROTECTED OnStart : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnStart(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+bMeasured := FALSE;
+fMeasuredZMm := 0.0;
+_pickZ := _param.fPickZMm;
+_holdId := 0;
+OnStart := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnValidateExecution" Id="{8001fcd5-5dd8-564e-9e7f-f1cf6f0f0505}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnValidateExecution := bApplicationPermit AND Feedback.bInputsValid AND ((Bindings.pAlpha <> 0) AND (Bindings.pCharlie <> 0) AND (Bindings.pFoxtrott <> 0) AND (Bindings.pGimatic <> 0) AND (Bindings.pEMag <> 0) AND (Bindings.pSensorTool <> 0) AND (Bindings.pC_GoTo <> 0) AND (Bindings.pF_Move <> 0) AND (Bindings.pA_Press <> 0) AND (Bindings.pC_Change <> 0) AND (Bindings.pC_Unstack <> 0) AND (Bindings.pC_Pick <> 0))
+    AND (Param.tStepTimeout > T#0S);
+IF NOT OnValidateExecution THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'FB_P_CharlieFetchDisc: required binding, permit or timeout missing';
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

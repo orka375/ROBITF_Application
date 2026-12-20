@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_App_Recipe_Demo" Id="{3ec9f252-904d-568e-9861-9894a088adc0}">
+<Declaration><![CDATA[(*!
+<summary>
+Defines the demonstration process recipe.
+</summary>
+*)
+(*
+Purpose:
+Defines the demonstration process recipe.
+*)
+TYPE ST_App_Recipe_Demo:
+STRUCT
+    nCount     : UINT := 2;
+    bAlignDiag : BOOL := FALSE;
+    bAlignHori : BOOL := TRUE;
+    sType      : E_App_DiscType;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

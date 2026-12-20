@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_P_HandoverDeltaToAlpha" Id="{36223356-7e2f-5df2-918d-d4bc677ed907}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_P_HandoverDeltaToAlpha EXTENDS FB_P_DemoBase
+VAR_INPUT
+    Param : ST_P_HandoverDeltaToAlpha;
+END_VAR
+VAR_OUTPUT
+    bLandmarkValid : BOOL;
+END_VAR
+VAR
+    _param : ST_P_HandoverDeltaToAlpha;
+    _holdId, _deltaId, _landmarkId : ULINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Explicit Cyclic() service inherited from V2.
+]]></ST>
+    </Implementation>
+    <Method Name="GetHmiParameterSchema" Id="{84942ea0-6688-53b5-8172-ae9599ba7514}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiParameterSchema : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiParameterSchema := 'DEMO_HANDOVERDELTATOALPHA';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetHmiType" Id="{e9413b62-f1f3-53b6-a44b-42d4941355b2}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiType : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiType := 'DEMO_HANDOVERDELTATOALPHA';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAcceptParameters" Id="{079463e7-5452-5719-82e0-4b65ba71958f}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnAcceptParameters(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+_param := Param;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnDefineResources" Id="{4b28e79a-5020-5dbf-b5e4-c09746747847}">
+      <Declaration><![CDATA[METHOD PROTECTED OnDefineResources
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RequireResource(_bindings.pAlpha^);
+RequireResource(_bindings.pCharlie^);
+RequireResource(_bindings.pDelta^);
+RequireResource(_bindings.pFoxtrott^);
+RequireResource(_bindings.pCamera^);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecute" Id="{b690dc48-4170-564f-bd8c-23cbb88ddd79}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecute
+VAR
+    deltaDone, landmarkDone : BOOL;
+    zero : ST_Pose;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// 1. APPLICATION PERMISSION / LIVE INTERLOCKS
+// ============================================================================
+IF NOT bApplicationPermit OR NOT Feedback.bInputsValid THEN
+    Fail('Procedure application permission or input validity lost');
+    RETURN;
+END_IF
+IF GetStepTime() >= _param.tStepTimeout THEN
+    Fail('Procedure step timeout');
+    RETURN;
+END_IF
+IF NOT Feedback.bAlphaDocked THEN bLandmarkValid := FALSE; Fail('Alpha docking lost'); RETURN; END_IF
+IF Feedback.bAlphaButton AND Feedback.bCharlieButton THEN Fail('Both buttons pressed'); RETURN; END_IF
+
+// ============================================================================
+// 2. SEQUENCE
+// ============================================================================
+CASE GetStep() OF
+
+    // ------------------------------------------------------------------------
+    // 10. PARK CHARLIE BEFORE FOXTROTT TRAVEL
+    // ------------------------------------------------------------------------
+    10:
+        IF NOT ChildPending() THEN _bindings.pC_GoTo^.Param.sPositionName := _param.sCharlieHome; END_IF
+        IF RunChild(_bindings.pC_GoTo^, _bindings.pC_GoTo^, _bindings.pCharlie^) THEN
+            SetStep(20, 'Move Foxtrott to BUTTON');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 20. MOVE FOXTROTT TO BUTTON POSITION
+    // ------------------------------------------------------------------------
+    20:
+        IF NOT Still(_bindings.pCharlie^) THEN Fail('Charlie standstill lost'); RETURN; END_IF
+        IF NOT ChildPending() THEN _bindings.pF_Move^.Param.sPositionName := _param.sFoxtrottButton; END_IF
+        IF RunChild(_bindings.pF_Move^, _bindings.pF_Move^, _bindings.pFoxtrott^) THEN
+            SetStep(100, 'Handover under Charlie button hold');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 100. CHARLIE HOLDS / DELTA AND ALPHA PERFORM THE HANDOVER
+    // ------------------------------------------------------------------------
+    100:
+        IF NOT AtPoint(_bindings.pFoxtrott^, _param.sFoxtrottButton) THEN
+            Fail('Foxtrott button position or standstill lost'); RETURN;
+        END_IF
+        IF (nPhase >= 20) AND (nPhase <= 60) THEN
+            IF NOT HoldValid(Press := _bindings.pC_Press^, nExecutionId := _holdId,
+                Robot := _bindings.pCharlie^, bPressed := Feedback.bCharlieButton,
+                bOppositePressed := Feedback.bAlphaButton) THEN
+                Fail('Charlie button hold lost during handover'); RETURN;
+            END_IF
+        END_IF
+        CASE nPhase OF
+            // --- 0. START CHARLIE'S CONTINUOUS PRESS ---
+            0:
+                IF NOT ConfigurePress(Press := _bindings.pC_Press^, Robot := _bindings.pCharlie^,
+                    sPoint := _param.sCharlieButton, bBRFDown := FALSE, tTimeout := _param.tStepTimeout) THEN RETURN; END_IF
+                IF StartRegistered(_bindings.pC_Press^, _bindings.pC_Press^,
+                    _bindings.pCharlie^, nId => _holdId) THEN nPhase := 10; END_IF
+
+            // --- 10. WAIT FOR CONFIRMED HOLD ---
+            10:
+                IF HoldValid(Press := _bindings.pC_Press^, nExecutionId := _holdId,
+                    Robot := _bindings.pCharlie^, bPressed := Feedback.bCharlieButton,
+                    bOppositePressed := Feedback.bAlphaButton) THEN nPhase := 20; END_IF
+
+            // --- 20. START DELTA TRAVEL AND FRESH LANDMARK IN PARALLEL ---
+            20:
+                IF _deltaId = 0 THEN
+                    _bindings.pD_Move^.Param.sPositionName := _param.sDeltaUnload;
+                    IF NOT StartRegistered(_bindings.pD_Move^, _bindings.pD_Move^,
+                        _bindings.pDelta^, nId => _deltaId) THEN RETURN; END_IF
+                END_IF
+                IF _landmarkId = 0 THEN
+                    _bindings.pA_Landmark^.sPhotoPoint := _param.sAlphaPhoto;
+                    _bindings.pA_Landmark^.bDocked := Feedback.bAlphaDocked;
+                    IF NOT StartRegistered(_bindings.pA_Landmark^, _bindings.pA_Landmark^,
+                        _bindings.pAlpha^, _bindings.pCamera^, nId => _landmarkId) THEN RETURN; END_IF
+                END_IF
+                nPhase := 30;
+
+            // --- 30. WAIT FOR BOTH BRANCHES ---
+            30:
+                deltaDone := ChildDone(_bindings.pD_Move^, _deltaId);
+                landmarkDone := ChildDone(_bindings.pA_Landmark^, _landmarkId);
+                IF deltaDone AND landmarkDone THEN
+                    IF NOT _bindings.pA_Landmark^.bResultValid
+                        OR NOT AtPoint(_bindings.pDelta^, _param.sDeltaUnload) THEN
+                        Fail('Landmark or Delta UNLOAD result not confirmed'); RETURN;
+                    END_IF
+                    bLandmarkValid := TRUE;
+                    nPhase := 40;
+                END_IF
+
+            // --- 40. ALPHA PICKS THE DISC FROM DELTA ---
+            40:
+                IF NOT AtPoint(_bindings.pDelta^, _param.sDeltaUnload) THEN
+                    Fail('Delta UNLOAD position lost'); RETURN;
+                END_IF
+                IF NOT ChildPending() THEN
+                    _bindings.pA_Pick^.Param.sTargetPoint := _param.sAlphaPick;
+                    _bindings.pA_Pick^.Param.bUseExplicitTarget := FALSE;
+                    _bindings.pA_Pick^.Param.stOffset := zero;
+                    // Same support plane as the taught BLUE top: raise YELLOW by 3 mm.
+                    _bindings.pA_Pick^.Param.stOffset.z :=
+                        F_App_DiscHeightMm(_param.eDiscType) - _param.fTaughtDiscHeightMm;
+                END_IF
+                IF RunChild(_bindings.pA_Pick^, _bindings.pA_Pick^,
+                    _bindings.pAlpha^, _bindings.pGimatic^) THEN nPhase := 50; END_IF
+
+            // --- 50. CLEAR THE HANDOVER AREA WITH ALPHA ---
+            50:
+                IF NOT ChildPending() THEN _bindings.pA_GoTo^.Param.sPositionName := _param.sAlphaHome; END_IF
+                IF RunChild(_bindings.pA_GoTo^, _bindings.pA_GoTo^, _bindings.pAlpha^) THEN nPhase := 60; END_IF
+
+            // --- 60. RELEASE CHARLIE'S HOLD ONLY AFTER VERIFIED CLEARANCE ---
+            60:
+                IF NOT AtPoint(_bindings.pAlpha^, _param.sAlphaHome) OR NOT Still(_bindings.pDelta^) THEN
+                    Fail('Handover clearance not confirmed'); RETURN;
+                END_IF
+                _bindings.pC_Press^.bRetractPermitted := TRUE;
+                nPhase := 70;
+
+            // --- 70. WAIT FOR CHARLIE TO RETRACT ---
+            70:
+                IF NOT Still(_bindings.pAlpha^) OR NOT Still(_bindings.pDelta^) THEN
+                    Fail('Handover equipment moved during Charlie retract'); RETURN;
+                END_IF
+                IF ChildDone(_bindings.pC_Press^, _holdId) THEN
+                    IF Feedback.bCharlieButton THEN Fail('Charlie button still pressed after retract'); RETURN; END_IF
+                    IF AllExecutionsResolved() THEN SetStep(200, 'Handover completed'); END_IF
+                END_IF
+
+            ELSE Fail('Unknown handover subphase');
+        END_CASE
+
+    // ------------------------------------------------------------------------
+    // 200. FINISH PROCEDURE
+    // ------------------------------------------------------------------------
+    200:
+        Complete();
+
+
+    // ------------------------------------------------------------------------
+    // INVALID STEP
+    // ------------------------------------------------------------------------
+    ELSE
+        Fail('Unknown procedure step');
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecutionFinished" Id="{1b60c15f-b847-59e5-a41b-1ff1dc236cac}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecutionFinished
+VAR_INPUT
+    stResult : ST_ExecutionResult;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_bindings.pC_Press^.bHoldPermitted := FALSE;
+_bindings.pC_Press^.bRetractPermitted := FALSE;
+IF stResult.eFinalState <> E_ExecutionState.COMPLETED THEN bLandmarkValid := FALSE; END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStart" Id="{d3ae261e-037a-5dad-a09d-edab274151da}">
+      <Declaration><![CDATA[METHOD PROTECTED OnStart : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnStart(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+_holdId := 0; _deltaId := 0; _landmarkId := 0;
+bLandmarkValid := FALSE;
+OnStart := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnValidateExecution" Id="{ce56e484-dbe8-5e24-be47-e5c2263f3095}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnValidateExecution := bApplicationPermit AND Feedback.bInputsValid AND ((Bindings.pAlpha <> 0) AND (Bindings.pCharlie <> 0) AND (Bindings.pDelta <> 0) AND (Bindings.pFoxtrott <> 0) AND (Bindings.pCamera <> 0) AND (Bindings.pGimatic <> 0) AND (Bindings.pC_GoTo <> 0) AND (Bindings.pC_Press <> 0) AND (Bindings.pF_Move <> 0) AND (Bindings.pD_Move <> 0) AND (Bindings.pA_Landmark <> 0) AND (Bindings.pA_Pick <> 0) AND (Bindings.pA_GoTo <> 0))
+    AND (Param.tStepTimeout > T#0S)
+    AND (F_App_DiscHeightMm(Param.eDiscType) > 0.0)
+    AND (Param.fTaughtDiscHeightMm >= 0.0) AND (Param.fTaughtDiscHeightMm <= 9.5);
+IF NOT OnValidateExecution THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'FB_P_HandoverDeltaToAlpha: binding, permit, timeout, disc type or taught height invalid';
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

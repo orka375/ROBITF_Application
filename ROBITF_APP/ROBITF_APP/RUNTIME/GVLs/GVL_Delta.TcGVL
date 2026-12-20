@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_Delta" Id="{4b10dc82-d761-5b52-8e09-6395c371c6dc}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+
+    // ------------------------------------------------------------------------
+    // 1. DEVICE / IDENTITY
+    // ------------------------------------------------------------------------
+    AXIS_DELTA : FB_D3_Axis;
+    COMM_BECKHOFF : FB_A5_Comm_Beckhoff;
+    TRANSPORT_BECKHOFF : FB_A0_Transport_Beckhoff;
+    NC_AXIS : AXIS_REF; // Link to the real NC axis.
+
+    // ------------------------------------------------------------------------
+    // 2. SETTINGS / FEATURE COMPOSITION
+    // ------------------------------------------------------------------------
+    // COMM: endpoint, native transport limits, timeouts.
+    // MOTION: default dynamics and commissioning envelope.
+    // PM: point storage; HOME/SAFE names belong to the device settings.
+    // JOG / SAFETY / COMMAND retain their V2 defaults where V1 set nothing.
+    SET_AXIS_DELTA : ST_Settings_Beckhoff := (
+        bEnabled := TRUE,
+        COMM := (
+
+        ),
+        MOTION := (
+            DefaultLinearVelocity := 50.0,
+            DefaultLinearAcceleration := 100.0,
+            Limits := (
+                bAxis := TRUE,
+                bEnforceAxis := TRUE,
+                fAxisMin := 0.0,
+                fAxisMax := 400.0,
+                fMaxVelocity := 150.0,
+                fMaxAcceleration := 500.0,
+                fMaxDeceleration := 500.0,
+                fMaxJerk := 5000.0
+            )
+        ),
+        sHomePoint := 'HOME',
+        sSafePoint := 'SAFE'
+    );
+
+    // ------------------------------------------------------------------------
+    // 3. PM / POINT STORAGE
+    // ------------------------------------------------------------------------
+    // PM.sDirectory, sFileName, bAutoLoad, bAutoPersist are inside settings.
+    // Empty file name resolves to <device name>_saved_points.txt.
+
+    // ------------------------------------------------------------------------
+    // 4. JOG
+    // ------------------------------------------------------------------------
+    // Jog settings are inside SET_AXIS_DELTA.JOG.
+
+    // ------------------------------------------------------------------------
+    // 5. SAFETY / APPLICATION INTERLOCKS
+    // ------------------------------------------------------------------------
+    // Current feedback is supplied by the physical IO integration.
+    // Configure_XX does not turn unknown feedback into valid evidence.
+
+    // ------------------------------------------------------------------------
+    // 6. COMMAND / HOMING
+    // ------------------------------------------------------------------------
+    HOMING : ST_CommandParam := (
+        fVelocity := 20.0
+    );
+
+    // ------------------------------------------------------------------------
+    // 7. MESSENGER / HMI
+    // ------------------------------------------------------------------------
+    // Use inherited sLogSource/sLogGroup and the component identity.
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

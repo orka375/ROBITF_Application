@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_App_URProgram" Id="{e0ab5ef2-ae22-54ac-945e-d1fd1f75595d}">
+<Declaration><![CDATA[TYPE ST_App_URProgram :
+STRUCT
+    sProgramPath : STRING(255) := 'FNA/skill_3p.urp';
+    tStartTimeout : TIME := T#30S;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

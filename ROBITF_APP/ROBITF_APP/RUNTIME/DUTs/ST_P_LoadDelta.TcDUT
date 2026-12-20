@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_P_LoadDelta" Id="{40d2ee12-933d-5dab-abc7-575807daf022}">
+<Declaration><![CDATA[TYPE ST_P_LoadDelta :
+STRUCT
+    eDiscType : E_App_DiscType;
+    sDropPoint : STRING(80) := 'DROP';
+    sDeltaLoadPoint : STRING(80) := 'LOAD';
+    sFoxtrottLoadPoint : STRING(80) := 'LOAD';
+    // DROP was taught with the TCP at the top of a BLUE disc.
+    fTaughtDiscHeightMm : LREAL := 6.5;
+    tStepTimeout : TIME := T#120S;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

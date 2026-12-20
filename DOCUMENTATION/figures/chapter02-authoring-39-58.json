@@ -1,0 +1,37 @@
+{
+  "figures": "C2-39 through C2-58",
+  "count": 20,
+  "style": "A; no added figure titles or explanatory captions inside the drawings",
+  "evidence": "Explanatory graphics; source inspection and brief-based diagrams, no PLC build or measured runtime evidence",
+  "source_checks": [
+    "Current MAIN implementation: grouped device/skill cycles, repeated ApplyInputs, stop evidence/latch, profiles, lifecycle and permit handling",
+    "MAIN.ApplyInputs and ServicePickRequests: permissions, tool/TCP facts, matched locally owned execution",
+    "Chapter 2 sections 2.10 through 2.13 and their twenty image briefs",
+    "HMI mailbox and diagnostic identity contracts; heartbeat age below 500 ms",
+    "Communication/stop checks, 30 s stop-confirmation failure limit",
+    "Simulation bridge descriptions and required runtime-input mapping; file exchange and delivery boundaries"
+  ],
+  "insertion": "20 normal figure environments across sections 2.10-2.13; original labels/captions retained",
+  "assets": [
+    "chapter02-39-application-connections.svg",
+    "chapter02-40-application-startup.svg",
+    "chapter02-41-application-cycle.svg",
+    "chapter02-42-application-permission.svg",
+    "chapter02-43-application-pick-trace.svg",
+    "chapter02-44-diagnostic-paths.svg",
+    "chapter02-45-diagnostic-cause.svg",
+    "chapter02-46-stop-confirmation.svg",
+    "chapter02-47-recovery-decisions.svg",
+    "chapter02-48-relative-replay.svg",
+    "chapter02-49-hmi-data.svg",
+    "chapter02-50-hmi-request.svg",
+    "chapter02-51-hmi-jog-hold.svg",
+    "chapter02-52-hmi-acknowledgement.svg",
+    "chapter02-53-hmi-overview.svg",
+    "chapter02-54-simulation-paths.svg",
+    "chapter02-55-simulation-point-exchange.svg",
+    "chapter02-56-extension-points.svg",
+    "chapter02-57-library-delivery.svg",
+    "chapter02-58-capability-checks.svg"
+  ]
+}

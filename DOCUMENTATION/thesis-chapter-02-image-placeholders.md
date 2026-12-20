@@ -1,6 +1,6 @@
 # Chapter 2 — Image briefs and placeholders for sections 2.1–2.13
 
-Sections 2.1–2.13 have 58 figure positions: 38 already contain image files in 2.1–2.9, and twenty new placeholders are inserted in 2.10–2.13. This file preserves the briefs for all figures and describes what the pending images should show. The descriptions belong here rather than inside the thesis text. Existing image assets were retained during the additions to 2.10–2.13.
+Sections 2.1–2.13 retain 58 C2 figure positions. Following the ROBITF_APP recheck, 54 use embedded images and four application diagrams use updated placeholders. Their old assets remain on disk; the new briefs at the end of this file replace the earlier descriptions for C2-39, C2-41, C2-42 and C2-43. This file preserves the production briefs. Descriptions belong here rather than inside the thesis text.
 
 Use the demonstrator as equipment context and the library's names and behavior for code explanations. The Alpha/gripper/PickAt drawings are deliberately small examples, not a claim that the full application setup is finished. The rest of the demonstrator does not need to appear in every picture.
 
@@ -11,7 +11,7 @@ Use the demonstrator as equipment context and the library's names and behavior f
 - Keep labels short and in English. Include actual instance names only where they help connect the picture to a listing.
 - Distinguish a request arrow from feedback. Distinguish a settings-address connection from a copied value.
 - Use realistic equipment silhouettes where they help; avoid decorative backgrounds and unnecessary hardware detail.
-- Retain editable sources and export vector images. Proposed asset names below are production targets; already inserted images may use another format. The twenty current placeholder boxes need no external image files.
+- Retain editable sources and export vector images. Proposed asset names below are production targets; already inserted images may use another format. The four updated placeholder boxes need no external image files.
 - Numbers in request examples are explanatory values, not recorded measurements.
 
 ## Overview
@@ -261,7 +261,7 @@ Add a small inset showing an orientation change around the current TCP rather th
 
 Use matching start/end TCP markers. Show MoveL with a straight TCP path, MoveJ with an illustrative curved path, and a third panel listing joint positions beside the resulting arm pose. Label paths as schematic, not predicted controller trajectories.
 
-An inset should show two arm postures at the same TCP pose. Add the taught-joint record and distinguish three choices: automatic controller choice, saved joints as a posture guide for a Cartesian MoveJ, and an explicit joint target. The saved-angle option must not redirect an offset Cartesian target to the original taught joint position. Show the accepted command snapshot and a separate IK-error return.
+An inset should show two arm postures at the same TCP pose. Add the taught-joint record and distinguish Automatic, PreferStored and ExplicitJoints. PreferStored guides a Cartesian MoveJ through the supporting UR adapter; an explicit joint endpoint is refused when building a Cartesian offset. Valid stored joints and configured limits are required. The existing path sketch remains schematic.
 
 **Takeaway:** A TCP endpoint, a straight TCP path and a set of joint coordinates are different movement descriptions.
 
@@ -321,7 +321,7 @@ The successful-pickup condition should refer to the case where the skill is conf
 
 Draw measured robot pose → Touchup → Edit record → SaveEditedPoint → Active point collection. From the active collection, show file save as a separate operation with busy/done/error. Show file load as a deliberate reverse path through validation, not a direct shared-memory connection.
 
-Label the stored data as name/ID, frame and Cartesian position/orientation. Include six joint values, their validity indicator and the selected joint-use mode. Show valid stopped feedback at teaching and the configured frame conversion. The point editor includes J1–J6, a capture-from-robot action and a clear movement-mode selector. Distinguish saving an edit from completion of automatic or explicitly requested file saving. Measured angles and stored/editable angles occupy separate panels. Capture and movement are separate requests.
+Label the stored data as name/ID, frame and Cartesian position/orientation. Include six joint values, their validity indicator and selected movement mode. The device Touchup path and HMI pose/joint capture require valid stopped feedback and use the configured point frame. Show that pose/frame edits clear the previous joint association. The point editor includes J1–J6, capture and mode controls. Saving an edit, writing the file and requesting movement remain separate actions. The existing image illustrates the Cartesian edit/file workflow; the text supplies the joint-record details.
 
 **Takeaway:** Teaching, accepting an edit and writing a file are separate steps.
 
@@ -403,7 +403,7 @@ Label these as application-defined procedure patterns. They must not appear as a
 
 Show target and approach in tool direction. Draw MoveJ to approach, MoveL to target, grip, object verification and MoveL withdrawal. Align labels with steps 0, 10, 20, 25, 30 and 40. Use a small bottom strip for matched movement/gripper results and final completion checks.
 
-Indicate that approach direction describes travel towards the target. Show object verification before lifting when configured as required. Distances are explanatory values, not commissioned positions. Do not add an unconditional home movement to PickAt.
+Indicate that approach direction describes travel towards the target. A direct target is BRF; a named point can be resolved from configured BRF/WRF/CRF before the skill uses it. Show object verification before lifting when required. Distances are explanatory values. Do not add an unconditional home movement or use an explicit joint endpoint for an offset approach.
 
 **Takeaway:** Reaching the point, closing the gripper and confirming the part are separate parts of a pickup.
 
@@ -461,9 +461,9 @@ Do not draw a fixed native brightness decoder inside DetectColor or claim genera
 
 **Question:** Which parts of changing a tool are software requests and which need physical confirmation?
 
-Use robot, changer-axis, tool and external-exchange lanes. Show movement to the changer, old-tool stop, exchange request, mounted-tool evidence, native TCP request/confirmation and the following tool steps. Track the requested tool ID through the exchange.
+Use robot, tool and external-exchange lanes. The skill moves only its robot: safe point, approach, changer and withdrawal. Show old-tool stop, exchange request, mounted-tool evidence, native TCP request/confirmation and tool lifecycle steps. Track the requested tool ID. Do not draw a changer-axis interface or axis-zone request.
 
-Movement-zone requests must point to external permission inputs rather than grant themselves. Avoid showing a successful mechanical exchange after a fixed delay. Show failed/missing mounting or TCP confirmation blocking further progress.
+The retained `bRobotZoneRequested` output points to external robot-motion permission; it does not grant access itself. Avoid showing a mechanical exchange after a fixed delay. Missing mounting or TCP confirmation blocks progress. The earlier PNG is not embedded as the current sequence; the thesis uses a text placeholder until matching artwork is available.
 
 **Takeaway:** Moving to the changer is not enough; mounting, permissions and TCP must agree.
 
@@ -557,7 +557,7 @@ Mark SelectTool as registration of an already confirmed TCP. Keep a separate TCP
 
 **Question:** Which feedback does PICK use for its next decision?
 
-Draw the actual MAIN groups: cycle context and stop-latch handling → ApplyInputs → CycleDevices (including Alpha and gripper ServiceCycle) → renewed stop information and feature registration → lifecycle monitoring and rearm → ApplyInputs again → startup → permit-loss handling → local requests → CycleSkills (including PICK.Cyclic) → runtime status and diagnostics.
+Draw the MAIN groups: cycle context and stop-latch handling → ServiceProfiles and ApplyInputs → CycleDevices (including Alpha and gripper ServiceCycle) → renewed stop information → lifecycle monitoring and rearm → ServiceProfiles and ApplyInputs again → startup → permit-loss handling → local requests → CycleSkills (including PICK.Cyclic) → runtime status and diagnostics. Profile checks derive standstill, positioning readiness and the configured SAFE-position indication.
 
 Group Alpha's internal feature updates under its wrapper. A command issued late in the cycle receives its device/controller confirmation on subsequent updates; do not draw instant physical completion.
 
@@ -727,7 +727,7 @@ Add the optional runtime ADS helper for simulated grip/release/object state, exp
 
 Show RoboDK edit → preview → validated export with source-change check and backup → saved file → explicit successful PointManager load → live PLC collection → later pickup request. Draw the station file and PLC collection as separate stores.
 
-Add BRF/WRF/CRF alignment and pose-unit notes. Tool/frame display can appear as small side panels, with native TCP confirmation distinct. An exporter that cannot retain optional joint fields must be treated as an explicit compatibility boundary.
+Add BRF/WRF/CRF alignment and pose-unit notes. Tool/frame display can appear as small side panels, with controller TCP confirmation distinct. The extended point export retains joint data and mode for unchanged records; a changed pose/frame clears the old association. Do not imply that moving a Cartesian station target automatically measures new joints.
 
 **Takeaway:** File exchange requires both compatible geometry and an explicit PLC load.
 
@@ -771,9 +771,9 @@ Use empty check cells or named questions rather than fabricated successful test 
 
 ## Inserting finished images
 
-The shared `ArchitectureFigurePlaceholder` command is defined in `content/02_architecture.tex`. Replace each remaining call with a normal figure containing the finished image, while keeping its existing label so text references remain valid. Adjust the caption only where the finished drawing needs it. Sections 2.1–2.9 already use image files and do not need this replacement again.
+All C2-01–C2-58 positions now use normal figure environments with local images from `thesis/figures/chapter02/`. The placeholder command has been removed. Keep the existing captions and labels when updating an image. Editable SVG masters and PNG exports are also available in `DOCUMENTATION/figures/`.
 
-The earlier [100-figure catalogue](figure-plan.md) remains a broad pool of ideas. This file is the production brief for the 58 figure positions in sections 2.1–2.13, including twenty remaining placeholders.
+The earlier [100-figure catalogue](figure-plan.md) remains a broad pool of ideas. This file is the production brief for the 58 figure positions in sections 2.1–2.13, with no remaining C2 placeholders.
 
 
 ## Joint point and MoveJ illustration details
@@ -783,3 +783,20 @@ In the point-management illustration, show the existing point editor with Cartes
 In the motion illustration, show three meanings: Automatic reaches a Cartesian pose; Prefer stored reaches the same resolved Cartesian pose with an IK seed; Explicit joints uses six joint endpoints. An offset arrow moves only the Cartesian target. The seed remains a separate input to the IK block. Show an unsupported-adapter rejection branch. Mark paths as schematic and avoid implying collision clearance.
 
 In the data-flow illustration, show PointManager record → copied target → frame/offset resolution → accepted command snapshot → adapter → native controller. Draw HMI edits beside the accepted snapshot with no arrow that modifies the active command. Label UR's final pose, qnear seed and correlated IK error separately. Do not show a joint-sign-to-Mecademic-configuration mapping.
+
+
+## ROBITF_APP application diagram replacements
+
+These four positions supersede diagrams tied to the earlier MAIN layout. Keep the existing labels. The old images are retained as source material but are not embedded as current application diagrams. No images were edited or generated during the recheck.
+
+| Position | Replacement path relative to thesis | Content |
+| --- | --- | --- |
+| C2-39 | `figures/chapter02/robitf-app-connections.png` | MAIN connects GVL_Alpha, GVL_Tools, GVL_Skills, GVL_Processes and GVL_Cell. Show settings beside instances, the five contained procedures and the HMI registry. No GVL_RUNTIME status block. |
+| C2-41 | `figures/chapter02/robitf-app-cycle.png` | Inputs → cycle context/permissions → devices → tools → skill inputs/skills → procedures/process → aggregate motion feedback → CELL → outputs. No local PICK controls, profile/rearm groups or old CycleDevices method. |
+| C2-42 | `figures/chapter02/robitf-app-permissions.png` | Main cell input gate, process-phase interlocks, then the device/skill's own operational/tool/resource/feedback checks. Do not draw every check as one boolean expression in MAIN. Mention unresolved part-feedback mapping as an integration requirement. |
+| C2-43 | `figures/chapter02/robitf-app-pick-trace.png` | A caller or production procedure sends a fresh request to GVL_Skills.S_A_Pick and follows its execution ID, child motion/grip actions and final result. Do not show a built-in local Execute edge group in MAIN. |
+
+C2-40 remains a conceptual prerequisite diagram, not a claim about an automatic complete MAIN startup path. The reduced UR_ALPHA/GRIPPER/PICK examples elsewhere deliberately use short names; actual application paths are stated in section 2.10 and Chapter 3.
+
+
+The [HMI registry figure plan](hmi-registry-figure-plan.md) adds five positions across section 2.12, Chapter 3 and Appendix B. It takes precedence for the current registry path and permission details.

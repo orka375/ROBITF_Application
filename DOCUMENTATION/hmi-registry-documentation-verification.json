@@ -1,0 +1,220 @@
+{
+  "scope": "HMI registry documentation in section 2.12, chapter 3 and Appendix B",
+  "compilation_performed": false,
+  "pdf_generation_performed": false,
+  "runtime_tests_performed": false,
+  "source_code_edits_performed": false,
+  "before_files": [
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/12_hmi_and_clients.tex",
+      "sha256": "eba2b9b66e3ab40092674697930370de03c05220cab6b7f6416c527798b62255"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/05_using_the_hmi.tex",
+      "sha256": "d5c9aa1d0601b1383ea4979b6460e7b441c8cb3a9131298e5bcf674b10e4b0b7"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex",
+      "sha256": "dc90bb5848c8c97ed93a3c7a8b9f4eae5073d9bcf350aa988585d7a1b2ce80f2"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/10_application.tex",
+      "sha256": "93e4428d800d9445ef45a1c83b2f619a7e11a94079ccf88bdb7cb928c612760a"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU",
+      "sha256": "7ccf5bb14d3d364e645053916a80040ea748c99180fc7a665ada333455e941c6"
+    },
+    {
+      "path": "ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_HMI.TcGVL",
+      "sha256": "c57c93e07a4d779e0932906a186d85e5107acfc668c94aa5edf3c82ac5d4deae"
+    },
+    {
+      "path": "ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Cell.TcGVL",
+      "sha256": "d14674db024467bc7824e5cb639ac426b80eccf4e8d4e5678c55737a70e0855f"
+    },
+    {
+      "path": "ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU",
+      "sha256": "1f5ddaf7f3368ffac042e45248e43e45a649ff6167b5d53262a63aa02b579c40"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU",
+      "sha256": "de0302c12f26af1fb0c4d447296f7698b2a66084d92de4d7c99adb7b85fcb7ed"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU",
+      "sha256": "171d528e5bc493ac41823ecd73daf7f0dc1639c343d70047882359bfa7a759cb"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU",
+      "sha256": "03c91fad4cf3500c9a25216b372cfe3c0909eec18b64b9058f01be1d803818d1"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/HMI/FB_U_HmiRegistry.TcPOU",
+      "sha256": "3e2aa66be9067b38495c93e067367346f68cfb727381dd916766224981e9248f"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/Interfaces/Component/I_HmiRegistry.TcIO",
+      "sha256": "8151025b50dfed01657bbd16666b11bcd7d875b25e33ae09df6a27854208c761"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Registry/ST_HMI_ComponentDescriptor.TcDUT",
+      "sha256": "10c31b8be34ee0b41743cd9128804e2e248112ddde8e507694015bdc75505fcc"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Registry/ST_HMI_ComponentRelation.TcDUT",
+      "sha256": "eae13923959b8ac53308105b45e523eb3a07e35adb3804602d7fb3720c345758"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Registry/ST_HMI_RegistryHeader.TcDUT",
+      "sha256": "3abc1e86d8db0a44ecd6bc5b9afdeccdc15e4a5db92f73549041cf5b1b20ee1f"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Registry/ST_HMI_RegistrySnapshot.TcDUT",
+      "sha256": "a0031a87daff62a8326ff20379201233fce9130e8ced58bd55049c796e420f34"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A4_Robot_UR.TcPOU",
+      "sha256": "c98c376b9c58b0b7712439c9f953d1cd948c2aae3d3dd3cc74c3787deb7b0848"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/RegistryClient.js",
+      "sha256": "c602a0a7a05d8fbe08dad70a70e694bd67011129b6a4b1b039039ff81941728d"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DeviceManager.js",
+      "sha256": "20cec5f2e79251a0591f6cb8d78cf1962327ae8d6a749b56a2a7e4b28dc03c64"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/ExecutionManager.js",
+      "sha256": "5ba059d6c10c3f84539281ec693133500af81834b14994123784cfc106d26a23"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/SkillParameterManager.js",
+      "sha256": "da0ce7113229685d105c1034dbb75e9a015147754a9231bf5bba68a5c76cea92"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DiagnosticsManager.js",
+      "sha256": "cc3c773b1fa1fc3d20698152db8d73d95d5e1909dc428ecf069e0762d6e32b89"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DeviceRegistry.js",
+      "sha256": "d8ac7787aff5fe961acadf0f678b6a3f3fc4978473ea4f16496be74c4868319c"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/ExecutionRegistry.js",
+      "sha256": "d8ac7787aff5fe961acadf0f678b6a3f3fc4978473ea4f16496be74c4868319c"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DeviceCatalog.js",
+      "sha256": "e80e3fadd465ff5487f661436492e8247029f4db7a30ad9263a5c98fb2ce6883"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/ExecutionCatalog.js",
+      "sha256": "c08a26d4a0b8c533a2fb3e81503e9d8dabe57999543e530f305610f8b380fdc6"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Desktop.view",
+      "sha256": "2b029a9645580f9bd232a7e2b277e79495166ddf260a5fe3a9fcb05a76bab8b9"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Pages/Devices.content",
+      "sha256": "57afee422946a846da5214c52cdeda7e1beb25802666a80bde44dedcfd7cdb59"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Docs/2026-12-20-HMI-V2-Registry-Implementation.md",
+      "sha256": "cdef2f3a80a65364f6069feab10015de305e77bb94f9f06529f5cba452110f98"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/CellSpeedManager.js",
+      "sha256": "1f92143ad55d8f7fc5786cbc78fdbc7e6f63737af5c3be0daa681e0b0615cd32"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Tests/sync-server-mappings.py",
+      "sha256": "29e34ddf85f09e5b21d70787296642e12f188314bc1dcafe4105a50724664cc8"
+    }
+  ],
+  "extension_tail_before_sha256": "48efde16307b4ac7382036f64dc6832c9f3a88f0641bff403db70757e2351876",
+  "after_files": [
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/12_hmi_and_clients.tex",
+      "sha256": "59c8f192654a1c7a293875e7b619dce663ea574a8789e92dd2923c6d4e458176"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/05_using_the_hmi.tex",
+      "sha256": "6be04f949c0d216b7199a235271950f5e5b44a3e13904ff250190993ce29bd7f"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex",
+      "sha256": "8531598695753f088e3431ff0c785638ce2d48b6f0bdf29fa3e0e755f7a91186"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/10_application.tex",
+      "sha256": "2a9c97917f007ecc06a3e2e274ef65d40ddcecc7d0c844b05b18ddb539d45fe0"
+    }
+  ],
+  "source_drift": [],
+  "extension_tail_after_sha256": "48efde16307b4ac7382036f64dc6832c9f3a88f0641bff403db70757e2351876",
+  "extension_tail_unchanged": true,
+  "binding_excerpt_matches_source": true,
+  "checks": {
+    "active_tex_files": 47,
+    "missing_inputs": [],
+    "unresolved_references": [
+      {
+        "path": "content/05_extending/03_communication_adapter.tex",
+        "line": 73,
+        "label": "sec:architecture_commands"
+      },
+      {
+        "path": "content/05_extending/03_communication_adapter.tex",
+        "line": 117,
+        "label": "sec:architecture_results"
+      },
+      {
+        "path": "content/05_extending/03_slowpull_skill.tex",
+        "line": 130,
+        "label": "sec:architecture_commands"
+      },
+      {
+        "path": "content/appendix_application_reference.tex",
+        "line": 770,
+        "label": "sec:architecture_commands"
+      }
+    ],
+    "duplicate_labels": {},
+    "missing_citations": [],
+    "environment_errors": [],
+    "brace_errors": []
+  },
+  "registry_placeholders": [
+    {
+      "label": "fig:hmi_registry_lifecycle",
+      "source": "content/02_architecture/12_hmi_and_clients.tex"
+    },
+    {
+      "label": "fig:hmi_registry_relationships",
+      "source": "content/02_architecture/12_hmi_and_clients.tex"
+    },
+    {
+      "label": "fig:hmi_registry_client_context",
+      "source": "content/02_architecture/12_hmi_and_clients.tex"
+    },
+    {
+      "label": "fig:application_hmi_registry_navigation",
+      "source": "content/03_application_development/05_using_the_hmi.tex"
+    },
+    {
+      "label": "fig:appendix_hmi_registry_symbols",
+      "source": "content/appendix_application_reference.tex"
+    }
+  ],
+  "stale_registry_paths_in_active_tex": [],
+  "changed_during_work_and_reread": [
+    "ROBITF_HMI/ROBHMI/Desktop.view",
+    "ROBITF_HMI/ROBHMI/Docs/2026-12-20-HMI-V2-Registry-Implementation.md"
+  ],
+  "broken_document_links": []
+}

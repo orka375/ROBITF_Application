@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_P_CharlieFetchDisc" Id="{08ee749f-be6d-5086-99fc-d00c3e4522ea}">
+<Declaration><![CDATA[TYPE ST_P_CharlieFetchDisc :
+STRUCT
+    eDiscType : E_App_DiscType;
+    bHeightValid : BOOL;
+    fPickZMm : LREAL;
+    sCharlieHome : STRING(80) := 'HOME';
+    sFoxtrottLoad : STRING(80) := 'LOAD';
+    sFoxtrottDepot : STRING(80) := 'DEPOT';
+    sFindYellow : STRING(80) := 'FIND_LEFT';
+    sFindBlue : STRING(80) := 'FIND_RIGHT';
+    sPickYellow : STRING(80) := 'PICK_LEFT';
+    sPickBlue : STRING(80) := 'PICK_RIGHT';
+    sAlphaButton : STRING(80) := 'BUTTON';
+    tReleaseSettle : TIME := T#500MS;
+    tStepTimeout : TIME := T#120S;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

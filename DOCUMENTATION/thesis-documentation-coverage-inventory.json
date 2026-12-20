@@ -1,0 +1,2470 @@
+{
+  "scope": "Topic-level documentation/thesis comparison; not a behavioral verification or visual review of every image.",
+  "documentation_markdown_count": 69,
+  "documentation_all_file_count": 230,
+  "active_tex_count": 47,
+  "missing_inputs": [],
+  "unresolved_references": [
+    {
+      "file": "Masterproject2/00_Documentation/thesis/content/05_extending/03_communication_adapter.tex",
+      "line": 73,
+      "label": "sec:architecture_commands"
+    },
+    {
+      "file": "Masterproject2/00_Documentation/thesis/content/05_extending/03_communication_adapter.tex",
+      "line": 117,
+      "label": "sec:architecture_results"
+    },
+    {
+      "file": "Masterproject2/00_Documentation/thesis/content/05_extending/03_slowpull_skill.tex",
+      "line": 130,
+      "label": "sec:architecture_commands"
+    },
+    {
+      "file": "Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex",
+      "line": 770,
+      "label": "sec:architecture_commands"
+    }
+  ],
+  "duplicate_explicit_labels": {},
+  "documentation_inputs": [
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/01-architecture.md",
+      "bytes": 3797,
+      "sha256": "69484697e792bc5f5a8735b3797538e0683628f8054ffbc3eb6cd03d746fc576",
+      "lines": 47,
+      "headings": [
+        "01 — Architecture and responsibilities",
+        "Library projects",
+        "Components, features and executable roles",
+        "Ownership relationships",
+        "Scope of capabilities"
+      ],
+      "coverage": "Covered",
+      "thesis_locations": "2.1, 2.7; Chapter 3",
+      "assessment": "Historical three-instance application scope is superseded; optional dependency rationale."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/02-component-runtime.md",
+      "bytes": 3916,
+      "sha256": "c301938dd400fa549059db86e486f476a71c74b4cbefa0ed497921cf02b77b5d",
+      "lines": 49,
+      "headings": [
+        "02 — Component runtime",
+        "Lifecycle and workload are separate",
+        "Transition contributions",
+        "Cycle context",
+        "UR service order",
+        "Setup and lifetime"
+      ],
+      "coverage": "Covered; expand",
+      "thesis_locations": "2.2; Appendix B",
+      "assessment": "Explicit model covered; F5/F6 add the later direct-call and identity mechanisms."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/03-settings-and-requests.md",
+      "bytes": 3652,
+      "sha256": "d6079071fdedcb7ba5c10c3e11dc0cf6a1392833a6cb6d6fe209d9c12849825e",
+      "lines": 49,
+      "headings": [
+        "03 — Settings, snapshots and requests",
+        "Application-owned settings",
+        "Draft values and accepted work",
+        "Request identities",
+        "Acceptance and completion"
+      ],
+      "coverage": "Covered; expand reference",
+      "thesis_locations": "2.3, 2.7; Appendix B",
+      "assessment": "F8/F9: precise method/settings and history limits belong in reference."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/04-communication-and-adapters.md",
+      "bytes": 3206,
+      "sha256": "1bd57aa15d96976b24a7aeea5aaa7ea0dc61dd14516b28cc384ce911451ba8ea",
+      "lines": 44,
+      "headings": [
+        "04 — Communication and native adapters",
+        "From a device request to controller feedback",
+        "Declared native command support",
+        "Feedback dimensions"
+      ],
+      "coverage": "Covered",
+      "thesis_locations": "2.4, 2.5; Appendix A",
+      "assessment": "Capability restrictions and separate feedback meanings are represented."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/05-motion-and-geometry.md",
+      "bytes": 3945,
+      "sha256": "63e748a5f875ae5457b0d0b9a6f10100c3aa6b09564642412c3a375a685096c0",
+      "lines": 35,
+      "headings": [
+        "05 — Motion, geometry and authority",
+        "Frames and target meaning",
+        "Motion forms",
+        "Dynamics and limits",
+        "Motion leases and execution grants"
+      ],
+      "coverage": "Covered",
+      "thesis_locations": "2.5, 2.6; Chapter 3",
+      "assessment": "Joint modes, frames, defaults and authority represented."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/06-tools-and-features.md",
+      "bytes": 4816,
+      "sha256": "60b2897b19e7d33a472ef353d785851d0f2c952fbfbea4474a86d805caae354b",
+      "lines": 43,
+      "headings": [
+        "06 — Tools and reusable features",
+        "Tool identity and TCP",
+        "Gripper and part evidence",
+        "PointManager",
+        "Jogging",
+        "Safety-input feature and pallets"
+      ],
+      "coverage": "Covered; qualify",
+      "thesis_locations": "2.6, 2.12; Chapter 3",
+      "assessment": "F4: align sensor rules with later capability flags."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/07-execution.md",
+      "bytes": 3891,
+      "sha256": "e6b34dfd8b4e8ed4d5af28900ec24f272e1a7212cf05bdb6ac0fdcf394b48e9b",
+      "lines": 39,
+      "headings": [
+        "07 — Executions, sequences and resources",
+        "Workload admission",
+        "Sequences and child work",
+        "Resource authority",
+        "Extending execution"
+      ],
+      "coverage": "Covered; expand reference",
+      "thesis_locations": "2.7; Appendix A/B",
+      "assessment": "F9: bounded histories, children/delegation and timeout reference."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/08-skill-capabilities.md",
+      "bytes": 5201,
+      "sha256": "70d4843c8c35a50a8617a688290ba7dac1c9193049baf721f5bca87a1ff28a93",
+      "lines": 54,
+      "headings": [
+        "08 — Standard skill capabilities",
+        "PickAt as a worked sequence",
+        "Combined handling and process signals",
+        "Camera and physical exchange",
+        "Interruption support"
+      ],
+      "coverage": "Covered; correct",
+      "thesis_locations": "2.8; Chapter 3",
+      "assessment": "F2/F4: ChangeTool axis and installed-sensor qualification."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/09-cell-coordination.md",
+      "bytes": 2916,
+      "sha256": "0285c9ef69634979f517ae9d291f401f0d8a826377379a581b65a5e5615b0365",
+      "lines": 31,
+      "headings": [
+        "09 — Cell coordination",
+        "Registration and global state",
+        "Starting and controlling work",
+        "Current application boundary"
+      ],
+      "coverage": "Covered; old baseline superseded",
+      "thesis_locations": "2.9; Chapter 3",
+      "assessment": "CELL/process integration is now present; do not restore old absent-process claim."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/10-application.md",
+      "bytes": 4905,
+      "sha256": "b7375616ec8e17f562be21d6f99ea4269dc97bfc62649f42c7312ee0485599ed",
+      "lines": 57,
+      "headings": [
+        "10 — How the current application uses ROBITF",
+        "Project and instances",
+        "Initialization and startup",
+        "Scan order",
+        "Inputs and permissions",
+        "One PickAt request",
+        "Controls and ownership"
+      ],
+      "coverage": "Superseded application baseline",
+      "thesis_locations": "2.10; Chapter 3; Appendix B",
+      "assessment": "Use current GVL/process account; F3 removes residual old rearm claim."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/11-diagnostics-and-recovery.md",
+      "bytes": 4014,
+      "sha256": "83bfba0ac42bf8f8266afaf1812b45af8e193c1d90f6c7ebb78fc76489048eb9",
+      "lines": 47,
+      "headings": [
+        "11 — Diagnostics, stopping and recovery",
+        "Messages and conditions",
+        "Rejections are invocation results",
+        "What proves a stop",
+        "Reset and recovery"
+      ],
+      "coverage": "Covered; correct/expand",
+      "thesis_locations": "2.11, 2.12; Chapters 6/7",
+      "assessment": "F3/F7/F11: old application rearm, automatic-reset policy and how-to."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/12-hmi-and-clients.md",
+      "bytes": 2807,
+      "sha256": "b958828323f2613e6678186977ba4cb718707d389adaed7aeec81cd861ae97bc",
+      "lines": 29,
+      "headings": [
+        "12 — HMI and external-client contracts",
+        "Mailboxes",
+        "Diagnostic acknowledgement",
+        "Application exports"
+      ],
+      "coverage": "Covered; expanded by later work",
+      "thesis_locations": "2.12; Chapter 3; Appendix B",
+      "assessment": "Current registry explanation is substantially richer than this older note."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/13-simulation-and-extension.md",
+      "bytes": 5157,
+      "sha256": "fd54ec4b3abcce2d05f165be59429a82ea386611a9d115e355fbf56d77629930",
+      "lines": 52,
+      "headings": [
+        "13 — Simulation, extension and delivery",
+        "Simulation role",
+        "Point, frame and tool exchange",
+        "Adding functionality",
+        "Library delivery",
+        "Capability evidence and open boundaries"
+      ],
+      "coverage": "Covered; extension migration open",
+      "thesis_locations": "2.13; Chapters 4/5/7; Appendices A/C",
+      "assessment": "F1: current extension example still outstanding; integration/evidence wording superseded."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/15-joint-point-exchange-status.md",
+      "bytes": 11664,
+      "sha256": "75a185ffa7b07a9a95c0ccfc7d43b5659151cafea80f2145a89ef85b0d32b374",
+      "lines": 99,
+      "headings": [
+        "Joint points, teaching and MoveJ\r",
+        "Point and command data\r",
+        "Teaching and editing\r",
+        "Motion data flow\r",
+        "Native adapters\r",
+        "File exchange\r",
+        "HMI operation\r",
+        "Offline verification\r",
+        "Change report\r"
+      ],
+      "coverage": "Covered; expand reference",
+      "thesis_locations": "2.5/2.6/2.8/2.13; Chapter 3; Appendix C",
+      "assessment": "F10/F12: exact schema, validity details and test-evidence traceability."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/ai-prompt-api-and-settings-documentation.md",
+      "bytes": 10551,
+      "sha256": "9cc7c65f48c09662d874c8bbf3e0ba54219d613498c5c7dd4c27c3b3b44e0a77",
+      "lines": 100,
+      "headings": [
+        "KI-Prompt: API- und Settings-Referenz",
+        "Quellen und Ausgabe",
+        "Grenzen und Stil",
+        "Umfang und Markdown-Struktur",
+        "Vorlage pro Baustein",
+        "Settings- und Parameterreferenz",
+        "Kompakter Thesis-Anhang",
+        "Besonders sorgfältig erneut prüfen",
+        "Abschlussprüfung und Lieferung"
+      ],
+      "coverage": "Planned deliverable absent",
+      "thesis_locations": "Appendix B overlaps; proposed additional appendix absent",
+      "assessment": "F8: compact thesis reference and external API catalogue not created."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/ai-prompt-taught-joints-and-movej.md",
+      "bytes": 11852,
+      "sha256": "cfc73042e4430bbb64aea30a90823350ecd7e348598857678ed7021e66fddff9",
+      "lines": 127,
+      "headings": [
+        "KI-Prompt — Gelenkwinkel in Punkten speichern und MoveJ konfigurieren",
+        "Arbeitsgrundlage und Grenzen",
+        "1. Bedeutung der drei Bewegungsoptionen",
+        "2. Punktdaten und Teaching",
+        "3. Datenfluss bis zum nativen MoveJ",
+        "UR",
+        "Mecademic und weitere Geräte",
+        "4. Punktdateien und Kompatibilität",
+        "5. HMI-Controls",
+        "6. Wichtige Einstiegspunkte",
+        "7. Aussagekräftige Offline-Prüfungen",
+        "8. Ergebnis"
+      ],
+      "coverage": "Core request represented",
+      "thesis_locations": "2.5/2.6/2.8/2.13; Chapter 3; Appendix C",
+      "assessment": "Later status supersedes planned-function language; F10 for detailed format."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/combined-technical-topics.md",
+      "bytes": 48238,
+      "sha256": "2d2dc1bcd9a34a235a81607c89148ae577cb662a842155afc62dfa1f7dec4992",
+      "lines": 560,
+      "headings": [
+        "ROBITF — Combined technical topic list",
+        "Focus and source interpretation",
+        "A. System architecture and common concepts",
+        "01. Purpose, responsibilities and system boundaries",
+        "02. Library structure and dependency architecture",
+        "03. Component model, inheritance and composition",
+        "04. Naming, terminology and public data contracts",
+        "B. Component runtime and configuration",
+        "05. Component lifecycle and transition mechanism",
+        "06. Cyclic execution, scheduling and feedback order",
+        "07. Setup, identities and dependency binding",
+        "08. Settings architecture and execution parameter snapshots",
+        "09. Request, command and execution correlation",
+        "C. Communication and equipment abstraction",
+        "10. Communication lifecycle and supervision",
+        "11. Native adapter and transport contract",
+        "12. Equipment and vendor capability catalogue",
+        "13. Status, feedback quality and capability discovery",
+        "D. Motion, geometry and reusable equipment features",
+        "14. Coordinate frames, geometry and unit conventions",
+        "15. Motion command model and target resolution",
+        "16. Motion dynamics, limits and speed overrides",
+        "17. Taught joint configurations and arm posture",
+        "18. Motion ownership and operational interlocks",
+        "19. Tools, TCP synchronization and gripper behavior",
+        "20. Point management, teaching and persistence",
+        "21. Jogging and manual motion",
+        "E. Execution and cell coordination",
+        "22. Executable model and execution lifecycle",
+        "23. Reusable device operations and command supervision",
+        "24. Standard skill capabilities",
+        "25. Sequences, child execution, procedures and processes",
+        "26. Execution resources, reservations and delegation",
+        "27. Cell management capabilities",
+        "F. Application assembly and use",
+        "28. Application structure and library consumption",
+        "29. Initialization, startup and normal cyclic operation",
+        "30. Application inputs, feedback and operation permission",
+        "31. Requesting and observing work from application code",
+        "32. Recipes and demonstrator context — brief example",
+        "G. Diagnostics, interruption and operator interfaces",
+        "33. Runtime messages and retained diagnostics",
+        "34. Rejection causes and diagnostic propagation",
+        "35. Stopping, holding, pausing and cancellation",
+        "36. Recovery, reset and authorized continuation",
+        "37. HMI and external-client contracts",
+        "H. Simulation, extension and capability reference",
+        "38. Simulation architecture and supported behavior",
+        "39. Point, tool and frame exchange with RoboDK",
+        "40. Extension mechanisms and reusable integration patterns",
+        "41. Building and consuming the library",
+        "42. Capability limits, evidence and future directions",
+        "What should change when integrating the old material",
+        "Suggested documentation arrangement",
+        "Source register",
+        "Current library documents",
+        "Archived library material",
+        "Older thesis",
+        "Selective current-source checks",
+        "Coverage and writing boundaries"
+      ],
+      "coverage": "Most topics covered",
+      "thesis_locations": "Chapters 2–7; Appendices A–D",
+      "assessment": "42-topic catalogue; use latest application facts; F1–F12 identify remaining details."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-17-cell-management.md",
+      "bytes": 16880,
+      "sha256": "01df5dbee94fd455bc32e07a63c8b7757b62a958ca7d66c152fad3ff1d790ef6",
+      "lines": 255,
+      "headings": [],
+      "coverage": "Covered; superseded integration claims",
+      "thesis_locations": "2.9; Chapter 3; Appendix B",
+      "assessment": "Current CELL/project/process exist; avoid old Execute/settings signatures."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-17-diagnostics-and-messenger.md",
+      "bytes": 21122,
+      "sha256": "d83c03e5d8ff8070982cb37381b8c495e795b7cb96fd4ca313ca93883638e603",
+      "lines": 394,
+      "headings": [
+        "ROBITF V2 – Diagnostics and Messenger (2026-12-17)\r",
+        "1. Architecture\r",
+        "2. Configure the source and group\r",
+        "3. Create runtime messages\r",
+        "4. Explicit tags – WriteTagged and FormatTags\r",
+        "5. Report actual diagnostics\r",
+        "6. Diagnostic registry and lifetime\r",
+        "7. HMI diagnostics and acknowledgement\r",
+        "8. Integration and deployment\r",
+        "9. Quick selection guide\r"
+      ],
+      "coverage": "Concepts covered; how-to partial",
+      "thesis_locations": "2.11/2.12; Appendix B",
+      "assessment": "F11: exact logging/reporting examples, EventLogger setup and troubleshooting."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-17-naming-convention.md",
+      "bytes": 2518,
+      "sha256": "63b18fa4d060e7eb3ffc0ad35d61a703260c6bf2514da10b255bca6d37804144",
+      "lines": 55,
+      "headings": [],
+      "coverage": "Partial; optional reference",
+      "thesis_locations": "2.1; Terminology",
+      "assessment": "Naming convention not explicit; some archived example levels/classes are obsolete."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-17-settings-architecture.md",
+      "bytes": 10661,
+      "sha256": "e4d46452f4b25aa9fe5585c8616ee58e9d5213008b75ed2df2ea3f4e81e1a0c0",
+      "lines": 137,
+      "headings": [],
+      "coverage": "Principles covered; old fields obsolete",
+      "thesis_locations": "2.3; Chapter 3; Appendix B",
+      "assessment": "F7/F8: timing reference; do not reintroduce removed base auto-config/retry fields."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-17-v2-manual-outline.md",
+      "bytes": 12951,
+      "sha256": "6668b78528f3d2c2f319590144424bdcf24f9cf68e50d5bd4ade7e1ff740ba3a",
+      "lines": 160,
+      "headings": [
+        "ROBITF V2 — Manual outline\r",
+        "Proposed table of contents\r",
+        "Architecture overview for the future manual\r",
+        "Source integration plan\r",
+        "Chapter writing and integration rules\r"
+      ],
+      "coverage": "Outline largely represented",
+      "thesis_locations": "Chapters 2–7; Appendices A–D",
+      "assessment": "A planned manual outline does not require a matching thesis chapter per item."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-19-rejection-diagnostics.md",
+      "bytes": 12188,
+      "sha256": "ead8436d25af453659e040a02634d0c042e16b47a64c764813f94c11b107047d",
+      "lines": 77,
+      "headings": [
+        "ROBITF-Library: Fehler- und Ablehnungsdiagnose\r",
+        "Diagnosevertrag und Weitergabe\r",
+        "Abdeckungsmatrix und Codekataloge\r",
+        "API- und HMI-Migration\r",
+        "AusgefÃ¼hrte PrÃ¼fungen und Grenzen\r"
+      ],
+      "coverage": "Concepts covered; detail partial",
+      "thesis_locations": "2.3/2.11/2.12; Chapter 7",
+      "assessment": "F9/F11/F12: bounds, synchronous outputs and evidence categories; old counts are historical."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-19-tool-free-motion.md",
+      "bytes": 1971,
+      "sha256": "53557d2627358ca617482b694fb9e42aff861e55efd3fa9607b0fdc0cc5e901c",
+      "lines": 35,
+      "headings": [
+        "Motion without a mounted tool\r",
+        "Commissioned flange TCP\r",
+        "Native TCP configuration\r"
+      ],
+      "coverage": "Covered",
+      "thesis_locations": "2.6; Appendix A",
+      "assessment": "Bare flange, commissioned zero TCP and separate native TCP path are present."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-20-manual-component-calls.md",
+      "bytes": 6962,
+      "sha256": "fa6dd7bfe87b7a30fe18ca8302882c995172107d005bfb45d82238ebcdb58ffc",
+      "lines": 46,
+      "headings": [
+        "Komponenten manuell und ohne CycleContext aufrufen",
+        "Identität und Namen",
+        "Owner über eine Referenz",
+        "Zyklusverarbeitung ohne Benutzerzähler",
+        "Bestehende explizite Aufrufer",
+        "Prüfung und Quellen"
+      ],
+      "coverage": "Partial; substantial expansion needed",
+      "thesis_locations": "2.2; Appendix B brief mention",
+      "assessment": "F5/F6: direct model, task rules, SUPER forwarding, auto identity/OWNER."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-20-settings-feedback-toolchange.md",
+      "bytes": 2351,
+      "sha256": "3bc2e5e55e987c57281b9b2d834a15054475bf21b957e697e02d4653e0ce59d6",
+      "lines": 44,
+      "headings": [
+        "Settings, tool feedback and robot-only ChangeTool",
+        "Tool capabilities",
+        "ChangeTool"
+      ],
+      "coverage": "Partial; contradictory passages",
+      "thesis_locations": "2.3/2.6/2.8/2.11; Chapter 3",
+      "assessment": "F2/F4/F7: robot-only ChangeTool, optional sensors and automatic-reset policy."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/2026-12-20-tool-feedback.md",
+      "bytes": 1956,
+      "sha256": "45fd755bc6257d7f094dcd3e41f7f29a8326f4f01b92506edff71303f4445ecb",
+      "lines": 33,
+      "headings": [
+        "Optional Grip/Release feedback"
+      ],
+      "coverage": "Partial across chapters",
+      "thesis_locations": "2.6/2.8; Chapter 3; Appendix B",
+      "assessment": "F4: Chapter 3 covers sensorless success; generic architecture lacks full flags/table."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/01-robot-stopping-methods.md",
+      "bytes": 11909,
+      "sha256": "052af25f155786df5d63ccb6caadd454ec6623381d952fe3a3e33657b4eac6e0",
+      "lines": 348,
+      "headings": [
+        "Robot stopping methods\r",
+        "PDF page 1\r",
+        "PDF page 2\r",
+        "PDF page 3\r",
+        "PDF page 4\r",
+        "PDF page 5\r"
+      ],
+      "coverage": "Core distinctions covered",
+      "thesis_locations": "2.11; 6.1",
+      "assessment": "Detailed stop catalogue optional; verify manufacturer/standards claims before use."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/02-emergency-stop-recovery.md",
+      "bytes": 9548,
+      "sha256": "35aa86a13d6b62478ddf7f60408d13c2e79833a8ec116478246fa890d49528aa",
+      "lines": 298,
+      "headings": [
+        "Emergency-stop recovery\r",
+        "PDF page 5\r",
+        "PDF page 6\r",
+        "PDF page 7\r",
+        "PDF page 8\r",
+        "PDF page 9\r"
+      ],
+      "coverage": "Core distinctions covered",
+      "thesis_locations": "2.11; 6.1; Chapter 7",
+      "assessment": "Recovery choices optional table; generic proposed API not delivered API."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/03-robot-safety-standards.md",
+      "bytes": 12466,
+      "sha256": "979cf4333fd6342708ecc360fcd0258bcc5e640fca29f12386f19ea215fd9eea",
+      "lines": 407,
+      "headings": [
+        "Robot safety standards\r",
+        "PDF page 9\r",
+        "PDF page 10\r",
+        "PDF page 11\r",
+        "PDF page 12\r",
+        "PDF page 13\r",
+        "PDF page 14\r",
+        "PDF page 15\r"
+      ],
+      "coverage": "Subject represented",
+      "thesis_locations": "6.1; introduction safety boundary",
+      "assessment": "This review does not validate current editions/clauses or installed safety."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/04-markdown-reference-request.md",
+      "bytes": 2573,
+      "sha256": "7f72ac1caf96dbadb3f19068df9db58cd4dfe4e42541cc86e217c58c57fb57c8",
+      "lines": 86,
+      "headings": [
+        "Request for a consolidated Markdown reference\r",
+        "PDF page 15\r",
+        "PDF page 16\r"
+      ],
+      "coverage": "Provenance only",
+      "thesis_locations": "No independent thesis section needed",
+      "assessment": "Request to export prior conversation, not implementation evidence."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/05-controller-error-handling-and-recovery.md",
+      "bytes": 49692,
+      "sha256": "659bc0f9f30124bcdeea8fb35c5edc942086fa3e013bba238f23aa28aa079a2b",
+      "lines": 1588,
+      "headings": [
+        "Controller error handling and recovery\r",
+        "PDF page 16\r",
+        "PDF page 17\r",
+        "PDF page 18\r",
+        "PDF page 19\r",
+        "PDF page 20\r",
+        "PDF page 21\r",
+        "PDF page 22\r",
+        "PDF page 23\r",
+        "PDF page 24\r",
+        "PDF page 25\r",
+        "PDF page 26\r",
+        "PDF page 27\r",
+        "PDF page 28\r",
+        "PDF page 29\r",
+        "PDF page 30\r",
+        "PDF page 31\r",
+        "PDF page 32\r",
+        "PDF page 33\r",
+        "PDF page 34\r",
+        "PDF page 35\r",
+        "PDF page 36\r",
+        "PDF page 37\r",
+        "PDF page 38\r"
+      ],
+      "coverage": "Principles covered; broader proposals optional",
+      "thesis_locations": "2.4/2.11; Chapters 6/7",
+      "assessment": "Generic recovery manager, persistence, forensic capture and performance work are proposals."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/06-scada-plc-robot-middleware.md",
+      "bytes": 58781,
+      "sha256": "27f7a86a1b1c42baafc42f578ff0b423fae96e3b65a0606ac961413b47de03f9",
+      "lines": 1864,
+      "headings": [
+        "SCADA / PLC / robot middleware\r",
+        "PDF page 38\r",
+        "PDF page 39\r",
+        "PDF page 40\r",
+        "PDF page 41\r",
+        "PDF page 42\r",
+        "PDF page 43\r",
+        "PDF page 44\r",
+        "PDF page 45\r",
+        "PDF page 46\r",
+        "PDF page 47\r",
+        "PDF page 48\r",
+        "PDF page 49\r",
+        "PDF page 50\r",
+        "PDF page 51\r",
+        "PDF page 52\r",
+        "PDF page 53\r",
+        "PDF page 54\r",
+        "PDF page 55\r",
+        "PDF page 56\r",
+        "PDF page 57\r",
+        "PDF page 58\r",
+        "PDF page 59\r",
+        "PDF page 60\r",
+        "PDF page 61\r",
+        "PDF page 62\r",
+        "PDF page 63\r",
+        "PDF page 64\r",
+        "PDF page 65\r"
+      ],
+      "coverage": "Core middleware principles covered",
+      "thesis_locations": "2.1/2.3/2.4/2.11/2.12; Chapters 6/7",
+      "assessment": "Live SCADA, queues, security assessment and standard-interface comparisons are not required delivered scope."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/07-robot-middleware-state-machine.md",
+      "bytes": 34436,
+      "sha256": "b96e7e279bdf61d776894dc033c7524b6de4be109ace5d7c427feb38ab1ec993",
+      "lines": 1163,
+      "headings": [
+        "Robot middleware state machine\r",
+        "PDF page 65\r",
+        "PDF page 66\r",
+        "PDF page 67\r",
+        "PDF page 68\r",
+        "PDF page 69\r",
+        "PDF page 70\r",
+        "PDF page 71\r",
+        "PDF page 72\r",
+        "PDF page 73\r",
+        "PDF page 74\r",
+        "PDF page 75\r",
+        "PDF page 76\r",
+        "PDF page 77\r",
+        "PDF page 78\r",
+        "PDF page 79\r",
+        "PDF page 80\r",
+        "PDF page 81\r",
+        "PDF page 82\r"
+      ],
+      "coverage": "Core principles covered",
+      "thesis_locations": "2.2/2.4/2.7/2.11; 6.2",
+      "assessment": "Old conceptual state names need not match implemented lifecycle."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/08-communication-function-block-question.md",
+      "bytes": 856,
+      "sha256": "2ff4faa8c9139efbc9ad4e02703c8081a306e062d13398e377c3f95f7df3ec9b",
+      "lines": 28,
+      "headings": [
+        "Communication function block question\r",
+        "PDF page 82\r"
+      ],
+      "coverage": "Question; no additional implementation",
+      "thesis_locations": "2.4",
+      "assessment": "Unanswered source question; do not treat as an unfulfilled API specification."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/09-generic-component-state-machine.md",
+      "bytes": 48930,
+      "sha256": "af7eecf09247281c5ec919c2430cf3e0275810f931b513cfc6e2ba4ac60f20fb",
+      "lines": 1627,
+      "headings": [
+        "Generic component state machine\r",
+        "PDF page 82\r",
+        "PDF page 83\r",
+        "PDF page 84\r",
+        "PDF page 85\r",
+        "PDF page 86\r",
+        "PDF page 87\r",
+        "PDF page 88\r",
+        "PDF page 89\r",
+        "PDF page 90\r",
+        "PDF page 91\r",
+        "PDF page 92\r",
+        "PDF page 93\r",
+        "PDF page 94\r",
+        "PDF page 95\r",
+        "PDF page 96\r",
+        "PDF page 97\r",
+        "PDF page 98\r",
+        "PDF page 99\r",
+        "PDF page 100\r",
+        "PDF page 101\r",
+        "PDF page 102\r",
+        "PDF page 103\r",
+        "PDF page 104\r",
+        "PDF page 105\r"
+      ],
+      "coverage": "Core principles covered",
+      "thesis_locations": "2.1/2.2/2.7; 6.2",
+      "assessment": "Generic lifecycle and supporting states represented; no need to import every proposed state."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/10-function-block-inheritance-and-features.md",
+      "bytes": 56076,
+      "sha256": "b2673089edd121c58915de1dc23b7bcfc2e571298bb40f99b723d39e4234e5b0",
+      "lines": 2149,
+      "headings": [
+        "Function block inheritance, guards and features\r",
+        "PDF page 105\r",
+        "PDF page 106\r",
+        "PDF page 107\r",
+        "PDF page 108\r",
+        "PDF page 109\r",
+        "PDF page 110\r",
+        "PDF page 111\r",
+        "PDF page 112\r",
+        "PDF page 113\r",
+        "PDF page 114\r",
+        "PDF page 115\r",
+        "PDF page 116\r",
+        "PDF page 117\r",
+        "PDF page 118\r",
+        "PDF page 119\r",
+        "PDF page 120\r",
+        "PDF page 121\r",
+        "PDF page 122\r",
+        "PDF page 123\r",
+        "PDF page 124\r",
+        "PDF page 125\r",
+        "PDF page 126\r",
+        "PDF page 127\r",
+        "PDF page 128\r",
+        "PDF page 129\r",
+        "PDF page 130\r",
+        "PDF page 131\r",
+        "PDF page 132\r",
+        "PDF page 133\r",
+        "PDF page 134\r",
+        "PDF page 135\r"
+      ],
+      "coverage": "Mechanisms covered; rationale brief",
+      "thesis_locations": "2.1/2.2; optional Chapter 6 rationale",
+      "assessment": "Guards/hooks/composition represented; F5 for actual derived-body forwarding rule."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/11-industrial-component-categories.md",
+      "bytes": 41942,
+      "sha256": "2af58a33545e43b7d55c7372c5e6ebd4d7e7432e967e8ae217e745d0e2c45d56",
+      "lines": 1242,
+      "headings": [
+        "Industrial component categories\r",
+        "PDF page 135\r",
+        "PDF page 136\r",
+        "PDF page 137\r",
+        "PDF page 138\r",
+        "PDF page 139\r",
+        "PDF page 140\r",
+        "PDF page 141\r",
+        "PDF page 142\r",
+        "PDF page 143\r",
+        "PDF page 144\r",
+        "PDF page 145\r",
+        "PDF page 146\r",
+        "PDF page 147\r",
+        "PDF page 148\r",
+        "PDF page 149\r",
+        "PDF page 150\r",
+        "PDF page 151\r",
+        "PDF page 152\r"
+      ],
+      "coverage": "Current categories covered; future categories excluded",
+      "thesis_locations": "2.1/2.4/2.13; Chapter 6",
+      "assessment": "AMRs, feeders, doors, lights and battery/maintenance features are proposed extensions."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/12-component-skill-composition-and-scada.md",
+      "bytes": 55005,
+      "sha256": "17f6f17c1a3037b1f9e7a3f0522535ea7f573dad73bf27b47538706e0bf7617e",
+      "lines": 1934,
+      "headings": [
+        "Component / skill composition and SCADA access\r",
+        "PDF page 152\r",
+        "PDF page 153\r",
+        "PDF page 154\r",
+        "PDF page 155\r",
+        "PDF page 156\r",
+        "PDF page 157\r",
+        "PDF page 158\r",
+        "PDF page 159\r",
+        "PDF page 160\r",
+        "PDF page 161\r",
+        "PDF page 162\r",
+        "PDF page 163\r",
+        "PDF page 164\r",
+        "PDF page 165\r",
+        "PDF page 166\r",
+        "PDF page 167\r",
+        "PDF page 168\r",
+        "PDF page 169\r",
+        "PDF page 170\r",
+        "PDF page 171\r",
+        "PDF page 172\r",
+        "PDF page 173\r",
+        "PDF page 174\r",
+        "PDF page 175\r",
+        "PDF page 176\r",
+        "PDF page 177\r",
+        "PDF page 178\r",
+        "PDF page 179\r",
+        "PDF page 180\r"
+      ],
+      "coverage": "Core principles covered",
+      "thesis_locations": "2.1/2.7/2.9/2.12; Chapter 3",
+      "assessment": "Ownership, capability binding, resource delegation and external request semantics represented."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/13-executable-terminology.md",
+      "bytes": 19292,
+      "sha256": "bcb69c4346b34f78b03d51c1cc7f25d39f422ffdc999bed72db775630c39a315",
+      "lines": 613,
+      "headings": [
+        "Executable terminology and abstraction levels\r",
+        "PDF page 180\r",
+        "PDF page 181\r",
+        "PDF page 182\r",
+        "PDF page 183\r",
+        "PDF page 184\r",
+        "PDF page 185\r",
+        "PDF page 186\r",
+        "PDF page 187\r",
+        "PDF page 188\r"
+      ],
+      "coverage": "Covered",
+      "thesis_locations": "Terminology; 2.7; Chapter 3",
+      "assessment": "Command/skill/procedure/process roles and composition are represented."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/14-project-structure.md",
+      "bytes": 4399,
+      "sha256": "478b2c56af4a488a3fe4f69fa8d8871e84f3b6c06288785d9d69eccc73aaeac8",
+      "lines": 86,
+      "headings": [
+        "TwinCAT project structure\r",
+        "Platform and library structure\r",
+        "Library responsibilities\r",
+        "Robitf_Common\r",
+        "Robitf_Core\r",
+        "Robitf_Features\r",
+        "Robitf_Devices\r",
+        "Robitf_Execution\r",
+        "Robitf_Adapter_<Vendor>\r",
+        "Application PLC project\r",
+        "Dependency principles\r",
+        "Scope decisions\r"
+      ],
+      "coverage": "Current structure covered; rationale optional",
+      "thesis_locations": "2.1/2.13",
+      "assessment": "Current seven projects supersede proposed per-vendor project pattern."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/15-skill-and-feature-interfaces.md",
+      "bytes": 42401,
+      "sha256": "380d1e9296299d1a4919ac92dce3f637e6b4f41df648fd2058cb474389a22346",
+      "lines": 452,
+      "headings": [
+        "Skill, inheritance and composition interfaces\r",
+        "1. Common contract and specific capabilities\r",
+        "Every feature has a control interface\r",
+        "2. Setup, config and check have different meanings\r",
+        "Setup context and ownership\r",
+        "Configuration lifecycle\r",
+        "3. Participation in state transitions\r",
+        "On_XX hooks\r",
+        "4. Inheritance and composition use one dispatcher\r",
+        "Interruption rules\r",
+        "5. Skill control interface\r",
+        "SetSafeState and interruption coordination\r",
+        "Main lifecycle transitions\r",
+        "6. Internal skill sequence: command states and check states\r",
+        "State contracts\r",
+        "7. Returning to the last command state\r",
+        "Retry contract\r",
+        "8. Combining skills and other components\r",
+        "9. Library placement and acceptance criteria\r"
+      ],
+      "coverage": "Principles represented; proposed APIs not all present",
+      "thesis_locations": "2.2/2.3/2.7/2.11; Appendix A",
+      "assessment": "SetSafeState, RetryLastCommand and staged-config design notation must not be asserted as current APIs."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/16-standardized-skills.md",
+      "bytes": 3897,
+      "sha256": "6251c5fa201d8a8c65dc82e4a47084a74fce0b952a518e4b0a342ecb3f31d1f0",
+      "lines": 54,
+      "headings": [
+        "Standardized manipulation skills\r",
+        "Wiring (no hardware is automatically configured)\r",
+        "Regression\r"
+      ],
+      "coverage": "Superseded implementation proposal",
+      "thesis_locations": "2.7/2.8; Appendix A",
+      "assessment": "Old standard-operation/runtime architecture and historical test totals are not current API gaps."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/17-execution-migration.md",
+      "bytes": 5662,
+      "sha256": "21144f67ca80ce717e9b2d2599094bce8134a49bc1acd7b256bd5940b99fee34",
+      "lines": 88,
+      "headings": [
+        "V1 migration, batch 2\r",
+        "Regression\r",
+        "Sensor-guided search\r",
+        "Operation offsets and Boolean arguments\r"
+      ],
+      "coverage": "Behavior mostly represented; old architecture superseded",
+      "thesis_locations": "2.5/2.6/2.7/2.8; Chapter 3",
+      "assessment": "Current child/interface paths replace old runtimes; old unsupported-capability claims may be obsolete."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/README.md",
+      "bytes": 3277,
+      "sha256": "223fa6b4d7e9f43a0c66d356e6d29173d04639b77c80ef69aeb7ec41b3afa904",
+      "lines": 38,
+      "headings": [
+        "Anleitung für V2 — subject split\r",
+        "Fidelity\r",
+        "Subjects\r",
+        "Project decisions\r",
+        "PDF transcription verification\r"
+      ],
+      "coverage": "Archive provenance",
+      "thesis_locations": "No separate narrative needed",
+      "assessment": "Explains PDF transcription and proposed-document status."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/vis/Batch01-StateOverview.md",
+      "bytes": 3101,
+      "sha256": "8fadf8c4c53ed954b92a24cd4bca6ef0f47350595c43a4539549d483af7d3a24",
+      "lines": 32,
+      "headings": [
+        "Batch 01 — State overview\r",
+        "Main shell\r",
+        "PAGE_Overview\r",
+        "Reusable status components and exact bindings\r",
+        "Acceptance\r"
+      ],
+      "coverage": "Read-only principles covered; alternative UI excluded",
+      "thesis_locations": "2.12",
+      "assessment": "Unknown/freshness/validity covered; exact native VIS bindings are external."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/vis/DeviceFeatureAdapters.md",
+      "bytes": 1820,
+      "sha256": "b18292fe098391a59665edbfae93b08f2e9a9f503075aa9f8abf7c3b73c9e653",
+      "lines": 7,
+      "headings": [
+        "VIS device and feature adapters\r"
+      ],
+      "coverage": "Conceptual principles covered; alternative path excluded",
+      "thesis_locations": "2.2/2.12",
+      "assessment": "Snapshot validity and pointer/task limits useful; not an implemented current HMI guide."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/vis/VisManager.md",
+      "bytes": 2267,
+      "sha256": "39e49beb674a49d956bbb0e872c94f1abd3731b874506b986f98dd9f705de2ff",
+      "lines": 16,
+      "headings": [
+        "VIS manager integration\r"
+      ],
+      "coverage": "Alternative manager outside main thesis scope",
+      "thesis_locations": "2.2/2.12 conceptual overlap",
+      "assessment": "No need for native VIS manager API; do not conflate it with HMI discovery."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/Archiv/VIS-Design-Standard.md",
+      "bytes": 4904,
+      "sha256": "de06be4e97bf4dd8447966290610a6f3cb12e8fdbb7b89b8e6323ae992ebfcdc",
+      "lines": 37,
+      "headings": [
+        "VIS Design Standard v1.0\r",
+        "Approved configuration\r",
+        "Layout\r",
+        "Style\r",
+        "Navigation\r",
+        "Object organization\r",
+        "Functional contract\r",
+        "Preparation and acceptance\r",
+        "Repository status at authoring\r"
+      ],
+      "coverage": "Alternative visualization design outside current HMI account",
+      "thesis_locations": "2.12 conceptual principles only",
+      "assessment": "Pixel/style/native-runtime specification need not be copied into current thesis."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/diagnostic-admission-codes.json",
+      "bytes": 9960,
+      "sha256": "147bc7c3245757f99e4c8be8ead4ca763811db8c1c35de4895477ade669230a6"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/diagnostic-api-matrix.csv",
+      "bytes": 778492,
+      "sha256": "7441e193b118149ec042324de32ddfba950b161e20c7c421eb2ae677e16c6c8b"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/diagnostic-branch-inventory.csv",
+      "bytes": 2321047,
+      "sha256": "6b3a7076acbe0629681376b064fae06638e30c5fd28b77d9ece08bab04fd3321"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/diagnostic-changed-files.md",
+      "bytes": 10222,
+      "sha256": "6edd34ac411002fec4db70fb5d4c12831473bd98ec68df898c966caff89d3f02",
+      "lines": 125,
+      "headings": [
+        "Geänderte Library-Quell- und Interfacedateien\r",
+        "ADAPTER\r",
+        "CELL\r",
+        "COMMON\r",
+        "CORE\r",
+        "DEVICES\r",
+        "EXECUTION\r",
+        "FEATURES\r"
+      ],
+      "coverage": "Change inventory; no narrative gap",
+      "thesis_locations": "2.11; source/evidence reference",
+      "assessment": "File list need not be reproduced in thesis."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/diagnostic-execution-codes.json",
+      "bytes": 18229,
+      "sha256": "d462af81a6b65ddb3cf2bd3c9b2af83554800a844fb9c14395db7dfe6c72f54f"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/diagnostic-receipt-codes.json",
+      "bytes": 5093,
+      "sha256": "7f4604b2ae4c47d3a35f2b72e69ab325fca8cc6caf93d84184b9dff14ce53ffa"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/diagnostic-review.json",
+      "bytes": 233970,
+      "sha256": "ef2fe61706d74e23cf4006c8007d6f8e066f35c9935e32e93e1df829948ab719"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/docs/library-update.md",
+      "bytes": 2449,
+      "sha256": "654401e98bc083d6a24d8f6d4dd0d4ca5ee267fc1e5b030861516ce977022eae",
+      "lines": 47,
+      "headings": [
+        "Updating PLC libraries",
+        "Inspect project discovery, dependency order and versions without starting XAE:",
+        "Increment the final version component before exporting:",
+        "Write exports elsewhere:"
+      ],
+      "coverage": "Concepts covered; commands external",
+      "thesis_locations": "2.13",
+      "assessment": "Exact switch/rollback/installation details may remain external reference."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figure-plan.md",
+      "bytes": 28438,
+      "sha256": "341d58bd1af3b91ad5b3b958cb72d1748bb9a359faa0ec7456f96bae29fca0c0",
+      "lines": 244,
+      "headings": [
+        "Figure and graphics plan",
+        "Priorities and production approach",
+        "01 — Architecture and responsibilities",
+        "02 — Component runtime",
+        "03 — Settings and requests",
+        "04 — Communication and native adapters",
+        "05 — Motion and geometry",
+        "06 — Tools and reusable features",
+        "07 — Executions, sequences and resources",
+        "08 — Standard skill capabilities",
+        "09 — Cell coordination",
+        "10 — Application assembly and operation",
+        "11 — Diagnostics, stopping and recovery",
+        "12 — HMI and external clients",
+        "13 — Simulation, extension and delivery",
+        "Recommended first production pass",
+        "Asset and caption conventions"
+      ],
+      "coverage": "Authoring catalogue",
+      "thesis_locations": "Chapter 2 figures; Chapters 3–6",
+      "assessment": "100 proposals need not all be included; some baseline descriptions are obsolete."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/architecture-01-system-flow.mmd",
+      "bytes": 327,
+      "sha256": "15c2bede74e6c35915eebf914610dcbe7d1c36022d05590cfee81c8adcb94495"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/architecture-01-system-flow.png",
+      "bytes": 178387,
+      "sha256": "8ff4b6375a084b003d89c6b4ede976e4822d5344e693f6b519ad4a834c1d6c4d"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/architecture-01-system-flow.svg",
+      "bytes": 4749,
+      "sha256": "01629052dc4616e467f059bbbe9f351946a7984ec7937af392d189f670ce7297"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/architecture-02-execution-hierarchy.mmd",
+      "bytes": 243,
+      "sha256": "40480006915a10e728568d024adf94bab19c9584d9ae61a46fe56eb17e4fc578"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/architecture-02-execution-hierarchy.png",
+      "bytes": 115300,
+      "sha256": "ea7eef56236058eeb316258418c9f4e4c25781fb187ce9596a8f017990eea323"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/architecture-02-execution-hierarchy.svg",
+      "bytes": 3778,
+      "sha256": "6b763e02d8ac555a68d1302ae5a3329cbc15b9ee648338cf52b590d57199dcaa"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-01-system-overview.png",
+      "bytes": 164596,
+      "sha256": "53e9e075ec993d33d7bed8b8933229e32e7c3916dc7dee61a3641a9374c38b24"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-01-system-overview.svg",
+      "bytes": 6373,
+      "sha256": "4b957a2f4a499f399f175bc425b3391a7258159c01601b012483cd5e68e6409a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-02-alpha-features.png",
+      "bytes": 127232,
+      "sha256": "29e940fcbe62e132e8ef601ba9af4fbf9b09f64c16202b47c98be4a85089f393"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-02-alpha-features.svg",
+      "bytes": 4955,
+      "sha256": "08b36f55ebd92e2a8708ce8cce37bf37fad06a7c906102da59267e098dc2ef1c"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-03-robot-connections.png",
+      "bytes": 68346,
+      "sha256": "b046ab4ade452dae15ff82848fac20d85654cd028540a147e08d1d5d51e0aede"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-03-robot-connections.svg",
+      "bytes": 5520,
+      "sha256": "d704827c870285dc44e5a0072e919a15fa05f7a263c0d2d232f21203f0ef470d"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-04-component-states.png",
+      "bytes": 123615,
+      "sha256": "6ae3e9723f39a9543be6041600ebeb60169bacc7e4c63d9805fbbd7eede51fe1"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-04-component-states.svg",
+      "bytes": 8335,
+      "sha256": "61d6a8c9c0f7ef3f5343a1521cddb1d52dae434e40684f9d3751cc5fe16f6abd"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-05-active-skill-and-pickups.png",
+      "bytes": 68473,
+      "sha256": "5767c00028f506293582eb9656c2a211b555a921e63170f11bf16a6f96ba6184"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-05-active-skill-and-pickups.svg",
+      "bytes": 6122,
+      "sha256": "36cba834d6cdb814e7b0b03db08cbc9d7197d379fbe6481c0b57c51c1dbc9ff1"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-06-plc-cycle.png",
+      "bytes": 133921,
+      "sha256": "a7fed82c146d7cf3e8f1688723f6b1c5074d335bd30390a3f8605193f66f8c4c"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-06-plc-cycle.svg",
+      "bytes": 9759,
+      "sha256": "50ce57e13aeededc6ea113ca74d2a64f17b8e726c07381338cf4fac668cd650b"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-07-settings-connections.png",
+      "bytes": 157526,
+      "sha256": "f4ad2194669f861a0823a95ea28c2f2dcfd229b1bbab5b0ff8de42799c4cc115"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-07-settings-connections.svg",
+      "bytes": 8476,
+      "sha256": "e9168c6ebfcde09fc1614251b0e4603fc150445024a027628b1adfb74bae6d31"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-08-parameter-editing.png",
+      "bytes": 99177,
+      "sha256": "a6f513ed6dfb7b5f422722e3b7ba19ef03006a540a475f1caf5825ddc85dd64a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-08-parameter-editing.svg",
+      "bytes": 6998,
+      "sha256": "9b18e9f22da66ec2f4bfaf9d440e37edc6f7ecf5411580ef004ee97b2463c757"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-09-request-ids.png",
+      "bytes": 118947,
+      "sha256": "b33712af37c5acf69646ddd7dda5ec3c9a426c55e02e9544ab702764a238a073"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-09-request-ids.svg",
+      "bytes": 6669,
+      "sha256": "c6791d3582276b69fc55fdbde65bfcbac7b8d0d91d1934273916639e416c4d24"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-10-request-to-result.png",
+      "bytes": 97718,
+      "sha256": "263ff159e40ba51e3b4a1c59e8bf912d6c5eebd122b75e1bbf9d51eee9ce9e44"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-10-request-to-result.svg",
+      "bytes": 5875,
+      "sha256": "7e637d2cd03b41ea0e7168ae883ee12a2d6f20706c7427c832695be2a5c01f9c"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-11-command-feedback.png",
+      "bytes": 126841,
+      "sha256": "89d64bc09a6acc1fa26ebde7459d93044d2b2ac01cd8f29f0671016532dbb1cf"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-11-command-feedback.svg",
+      "bytes": 7742,
+      "sha256": "8a854aa16e477a7ad2a909b87dac47f3270e07f74dd6902f8142eff06c28b490"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-12-ur-channels.png",
+      "bytes": 88855,
+      "sha256": "d2adc0d4c9e27efc4b8854bedbc8be1548bea72376935283b318addb9ae623f3"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-12-ur-channels.svg",
+      "bytes": 6141,
+      "sha256": "f60fb4b616406d7dd3290939d92642b8011dfb76944561c68700f03def2c25ce"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-13-feedback-states.png",
+      "bytes": 129966,
+      "sha256": "1d5a5a1e91e1fa38eeabcea31f29ed78a8f682722cdea415f58323b7bddeef2a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-13-feedback-states.svg",
+      "bytes": 5974,
+      "sha256": "7487b7131e8a7c3aebde3602086c17cb53a245aa2a761b9fa7fd5afc04733580"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-14-reference-frames.png",
+      "bytes": 195320,
+      "sha256": "fc946ed15b34ce0c06ffa2f5152f611cfaa9198d9ff9c317f2e2476e77579d47"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-14-reference-frames.svg",
+      "bytes": 8117,
+      "sha256": "de8beea966ab6aeec6dc7a270b48529a840f65de1c5b314e3a1c498f07e55517"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-15-relative-frames.png",
+      "bytes": 86015,
+      "sha256": "da28848544bd9ebb6c9dc00ce72c90f5449d1b9563c8f87570ae399570557bfe"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-15-relative-frames.svg",
+      "bytes": 7022,
+      "sha256": "859334b47a517b1b561494d5f83079bbdbbb64327a6b746ac1505b43f71ed30a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-16-movement-forms.png",
+      "bytes": 114575,
+      "sha256": "82f1edfcc96178f78fba93310277dd786bddfaa807c8a4cc52f90e259c47090a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-16-movement-forms.svg",
+      "bytes": 5801,
+      "sha256": "bed9e749d97f618138a41511f120ddb7bb911329d64afaaeeedaf1dc87a66814"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-17-motion-limits.png",
+      "bytes": 165201,
+      "sha256": "7e9121e3273cc0bda9e2ed074031cdbc56125ebc1d9ac971fec56a9b2667e034"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-17-motion-limits.svg",
+      "bytes": 7508,
+      "sha256": "8f6ad0ffa5319fdb225004729521c9bb47429f4025b7c266149bb6436ac23ec8"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-18-motion-access.png",
+      "bytes": 115472,
+      "sha256": "a4ed73dd3399ef078bba87cd5ab89523260097aa0e5d6b156362c8a4fa0fc8ad"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-18-motion-access.svg",
+      "bytes": 6626,
+      "sha256": "cbfb572b0c002b9cc33d36c26e0d1fb63fe677147ae51eb516bf8af46632e33b"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-19-tool-tcp.png",
+      "bytes": 204931,
+      "sha256": "96a5718fe1f87546d6883295f48094d2623eaec4476ebdffd7281430128977a8"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-19-tool-tcp.svg",
+      "bytes": 9802,
+      "sha256": "faa8b0a20b3b4b6d812764eab100071cda33601136720ccbc73a7389134f1a9a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-20-gripper-object.png",
+      "bytes": 91465,
+      "sha256": "f0744764af92f32cec8f7063ff830b79512a1bbb76fe8baf0829e906dbd743cc"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-20-gripper-object.svg",
+      "bytes": 6051,
+      "sha256": "bcd1b72952c16fdbd9f46161d7f1b1a07e88a249c490be47ee1d2f127dcf1bd6"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-21-point-workflow.png",
+      "bytes": 137793,
+      "sha256": "fd4aef9784c3e6cf4e0bc51d9ba94128b4ad9079876a961a20e301a726c44578"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-21-point-workflow.svg",
+      "bytes": 7700,
+      "sha256": "615b6acba629cdf458404774a8e67a6402f6ce93b7013847923f9cfd482aaa76"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-22-jog-timing.png",
+      "bytes": 127359,
+      "sha256": "c47cb6b3c3123c42cf3e8492aac9080b387d38a21014e972932075c5c54a060c"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-22-jog-timing.svg",
+      "bytes": 7576,
+      "sha256": "052b3e9bc0a82055748cc1810220d6e1109fee508c0890500730f9d3e1d7f578"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-23-pallet-positions.png",
+      "bytes": 156990,
+      "sha256": "f01a0dade19cc2f2fd40120f4633aeb8e32cb1641c838c60989b2fb5c6e0b78b"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-23-pallet-positions.svg",
+      "bytes": 9262,
+      "sha256": "63381084bbdceca91711d9d2791a1ac32806a00a7d7eae028a78e8dfba384274"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-24-task-execution.png",
+      "bytes": 117098,
+      "sha256": "769865bc5dbfe7846abfa242148278d5ea52879c0a53f3864cde92cdcf3baa38"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-24-task-execution.svg",
+      "bytes": 7119,
+      "sha256": "fa79886803b639caf7cf864d8d0fa2c15f6b9be6f750357707fc2bb820f8963f"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-25-sequence-wait.png",
+      "bytes": 140303,
+      "sha256": "380219c98f00bd4dde317c43f9e01c909b359d6054657a7d43f46f03adbe0d0b"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-25-sequence-wait.svg",
+      "bytes": 7073,
+      "sha256": "a0ae981490bdc9794996b317de7e99be68fed8f9f2c9d0215a162201e6ac66d9"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-26-task-resources.png",
+      "bytes": 130910,
+      "sha256": "e29ec849df44f4f4b535660383e9c154b6e59a3d6cd0ef01849cde8b46d521ab"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-26-task-resources.svg",
+      "bytes": 5938,
+      "sha256": "2987d6ee440255b35073c764688c20d380387fe7394a4a3e653e66fd0c1834d6"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-27-sequence-patterns.png",
+      "bytes": 156135,
+      "sha256": "62a488b62e11011330de5ccdac798e7c74ff0f21103a489c98192d13f5156659"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-27-sequence-patterns.svg",
+      "bytes": 8023,
+      "sha256": "2410e3d39a1839cef4b50b39b86f957aa635e04333c0efebcbd3b5accfffde0b"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-28-pickat-path.png",
+      "bytes": 158821,
+      "sha256": "3826fd552e7ad6540a65e56df43443e2711dea00ea6026a33dd0c67855e28f55"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-28-pickat-path.svg",
+      "bytes": 7319,
+      "sha256": "d19bd4ad2ab064bf6abb55d35265bfca3909b2c1c4e8b12fc4325751f4f853da"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-29-pickplace-path.png",
+      "bytes": 127460,
+      "sha256": "4585832308f14910239ac10c4c930987ea7b48907d7f694463c8c32d6e5ab7a2"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-29-pickplace-path.svg",
+      "bytes": 5748,
+      "sha256": "72669a2713f31f5179b7ca3d03efd63a2fd8f50981fe1250710a5a142957924e"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-30-pressbutton-signals.png",
+      "bytes": 100082,
+      "sha256": "cf00cbdf4ea6c5e0c723e86e50d96ba094c285bb3ccde98ceeb1b71e8a29d130"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-30-pressbutton-signals.svg",
+      "bytes": 5006,
+      "sha256": "ad650140b203bdccc93246d46c98cb7c1f8553c30956b6fdb5608290a90a71a8"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-31-search-sequence.png",
+      "bytes": 160361,
+      "sha256": "74fe02ec3361950eea22275315787e231aaf7594d064877ae06c28963c510d75"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-31-search-sequence.svg",
+      "bytes": 6219,
+      "sha256": "4ddbd491c5f5a8189bb3983902e9216f7251da55c0dc51952c9411226dcbf5bb"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-32-camera-result.png",
+      "bytes": 116044,
+      "sha256": "ccd5825bed41b85dff29e29894d41a0ab61a7020b086a8bab6a2197825700fcc"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-32-camera-result.svg",
+      "bytes": 5762,
+      "sha256": "4f77aec773e6de97f71ef22a515b425ab65b600c52a614b234ac428880e0e4ad"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-33-tool-change.png",
+      "bytes": 171605,
+      "sha256": "9433ed3132442c1a8fa2e2f1dcda09021a0e1eeffae7ed4818cf007e40fd44c3"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-33-tool-change.svg",
+      "bytes": 7548,
+      "sha256": "b0fb779b79e9e7156db71a2e81eca8124eb2a10589c1bc3b804d0f2d9d26fe70"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-34-cell-connections.png",
+      "bytes": 125343,
+      "sha256": "169023dc1cc3f6eb3d1f0be4b41e41168b4c3f2d6239ea9bfa77ce4cc7cedcb9"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-34-cell-connections.svg",
+      "bytes": 6388,
+      "sha256": "3be5549fec41a1e3fe3b1916ac0f0265103d222d635272ce3ef1965718fa9071"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-35-cell-selection.png",
+      "bytes": 111952,
+      "sha256": "2a21d2d4613685b503c70a27338c85f9a0172f147ee4e6bb701bb8c0ef0622c1"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-35-cell-selection.svg",
+      "bytes": 6012,
+      "sha256": "d3f1df9e908e6b2e57561592ea70e6558eee3883ac5327b0a10f350a8aecbdb0"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-36-cell-start.png",
+      "bytes": 160619,
+      "sha256": "9f55333659fd311535cc72c6596e0fb7d67ed3d229e68da1c1208ebe084466ef"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-36-cell-start.svg",
+      "bytes": 7189,
+      "sha256": "441e3dbe7d1fa3af3587d8d653f28614706115ae93ca860dd5ff6103c9bf8037"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-37-cell-stop-mode.png",
+      "bytes": 196292,
+      "sha256": "059edf6df92e6877e7c07ce95fd6da5da8211f175859ba6aaa444ebe0a4e1c9f"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-37-cell-stop-mode.svg",
+      "bytes": 7346,
+      "sha256": "5c25224629bfbcc30fcae509f2e67dc19de7d0eebdecb173928a5c112b86fc30"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-38-cell-speed.png",
+      "bytes": 131382,
+      "sha256": "f55d114d1bff127839f78b4684fba4143eda58a09f9c2eda2146d65b93673170"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-38-cell-speed.svg",
+      "bytes": 6275,
+      "sha256": "7f9e62eecc8a410493c7718a4067ae010121e04bf3928f94f39864b1800c3a1f"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-39-application-connections.png",
+      "bytes": 165657,
+      "sha256": "8a390797dcfb2e04ad94245ed542fb1475bcd2776acf2b640b6447981e37f5c7"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-39-application-connections.svg",
+      "bytes": 8861,
+      "sha256": "387b5193aa6e30c8f25fce997c6341ccbef00f61d971067b7fd556e17008e50a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-40-application-startup.png",
+      "bytes": 165061,
+      "sha256": "1d86a965fb1e3496673f93bc51f174a07ead41677e8ab1a7ff32a7077bcfb2ca"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-40-application-startup.svg",
+      "bytes": 8175,
+      "sha256": "d9bee23a531881b988a25a264264158c9420b278b35b03410e37b4fce325105e"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-41-application-cycle.png",
+      "bytes": 188928,
+      "sha256": "8a8c4264a0ddcf50e0b5189421e08eb67eb50d29a23207b54bbea7a665c55b04"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-41-application-cycle.svg",
+      "bytes": 8226,
+      "sha256": "3f3f83c85b9db9ec3c8d2fdc10537accc4aaf56bd104e909c7417e7237ea3d29"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-42-application-permission.png",
+      "bytes": 189694,
+      "sha256": "8ce4f924b1a9869e504c8bfe54acbdbf61666a90d28e7b34e056a1c1da679469"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-42-application-permission.svg",
+      "bytes": 6800,
+      "sha256": "9ccb9da14c140ee00df880218f9f74671f40a71f241947aed9b886e875e2d9a1"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-43-application-pick-trace.png",
+      "bytes": 157591,
+      "sha256": "d5c17a836576877ad0241bfa665cd598a16ad47dbad571eafcbb18d3e7c6a9d0"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-43-application-pick-trace.svg",
+      "bytes": 8478,
+      "sha256": "cba0003fc5bfb51b342ff7cd8125f5d990401a768a2d8d019c61ac46da4574f0"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-44-diagnostic-paths.png",
+      "bytes": 165323,
+      "sha256": "dcf7766bf97f6bb7d250d8245cdd9c3c69f0d932c43e5a91478ae694d765e70a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-44-diagnostic-paths.svg",
+      "bytes": 6447,
+      "sha256": "eb2b211b2daa8bb867af4937dbedcb0a518f7099a8808d02cd1ce2bc2723f954"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-45-diagnostic-cause.png",
+      "bytes": 171550,
+      "sha256": "304b265c5e9d7203b834bd754467396f7dcacad9b94711823a3dde56901396ce"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-45-diagnostic-cause.svg",
+      "bytes": 6271,
+      "sha256": "deeaf0cdc1cb5b667954943320e272d3f226a7d5e1f030432491a3b9400e032b"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-46-stop-confirmation.png",
+      "bytes": 148320,
+      "sha256": "78605b2f49da0a2e9714844ecec18fffd22444b573e937eec1fc3ed94eb42301"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-46-stop-confirmation.svg",
+      "bytes": 6100,
+      "sha256": "805da22ace16a434439eb4bfc21128819d7c59f4f5edc8c2e43ad2bb039d4202"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-47-recovery-decisions.png",
+      "bytes": 147867,
+      "sha256": "26e587de6cd142f98cebc209979c75e4ef73e43636043a21e560d5716fdf3265"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-47-recovery-decisions.svg",
+      "bytes": 5970,
+      "sha256": "8ad55edf9fc861761d3454f04ad1e7018fac058a03a6901090f8b684002b4b4c"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-48-relative-replay.png",
+      "bytes": 73282,
+      "sha256": "6e7bba9e4724915a019e0af851c23307c1a9b81070f5bc30d632548cb006ddb2"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-48-relative-replay.svg",
+      "bytes": 4779,
+      "sha256": "9c97ca0abd22f2bc43af61b3938ecd3f44acfd8149dac56e6314f30c4f78e932"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-49-hmi-data.png",
+      "bytes": 134060,
+      "sha256": "a094acc7681689e2a8af2f044366a38aa32c7f3a273c8fb2882b8b5b89404f2d"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-49-hmi-data.svg",
+      "bytes": 5813,
+      "sha256": "73fb25cc9f0dcf9149f3b6c4765087c308b30ff17722bc7e11e2f2f47320f15a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-50-hmi-request.png",
+      "bytes": 160864,
+      "sha256": "aff0a5e6c350e4628abec6cbe8176ac73c454119f0468a3dd298e55a689dac1e"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-50-hmi-request.svg",
+      "bytes": 5864,
+      "sha256": "9f5bbb26ef152e30ce6e61a4595d788a0203f537cd8af33af22e5c5434a562f4"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-51-hmi-jog-hold.png",
+      "bytes": 150121,
+      "sha256": "2f423ba7fe1b2dce6c3c8ece6789f7c4d43fbf4739df2b284561e1ae7308b4a6"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-51-hmi-jog-hold.svg",
+      "bytes": 7755,
+      "sha256": "3d017911091bcbdf2dde6f815241a04c833b3edd3486d3124bcad91a7941bc12"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-52-hmi-acknowledgement.png",
+      "bytes": 169236,
+      "sha256": "00f8395937d9e75a7e49dcf8e6d9049bb993446f43a669957fccd1325ef145b4"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-52-hmi-acknowledgement.svg",
+      "bytes": 5914,
+      "sha256": "5708df40f4353fadcaaa0f5ee31201610ccaeb004f8818dee24d39053b1f66b4"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-53-hmi-overview.png",
+      "bytes": 171538,
+      "sha256": "0537fbfbbd81eae16328dd9111ed9d5b7d9adc9107c7f0de67ea1f461f87c255"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-53-hmi-overview.svg",
+      "bytes": 6293,
+      "sha256": "755d6b51be753c233008516bf46f1fea3b16074d4082be92dcb961dfbc61a5f8"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-54-simulation-paths.png",
+      "bytes": 182087,
+      "sha256": "dc2b71b90e991e90017aaa38fb45370fde447fe9183f3d4443ce9950049ae421"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-54-simulation-paths.svg",
+      "bytes": 7607,
+      "sha256": "f2206462bc5ea0ec9390f0cab97d89677ecdc1c98b6854a14b761cd2472490de"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-55-simulation-point-exchange.png",
+      "bytes": 186096,
+      "sha256": "a69a461b73a1d789e165bc3aefcd0daa63f77b6db81f3416ad7089cff4848f45"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-55-simulation-point-exchange.svg",
+      "bytes": 7051,
+      "sha256": "78f25bca2e7ed2becc93e6e7722b13206260d687d9867414e12dfa2934dd46cc"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-56-extension-points.png",
+      "bytes": 187351,
+      "sha256": "3701d03c3fcdf50d49d59a49dc03d6b2617e9271d8db9920a76306651165b317"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-56-extension-points.svg",
+      "bytes": 6620,
+      "sha256": "ef2683277636fb67fcc7deb2c46ea96bd22b64aacbe00b33af86ce05298490ac"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-57-library-delivery.png",
+      "bytes": 159611,
+      "sha256": "501114ab154220203fabe645f3862b0336d7c36ea8f30dec4ad8027cae494c06"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-57-library-delivery.svg",
+      "bytes": 6364,
+      "sha256": "adaee4b92422418c15d341f65bd62041f4ddc8f195dd2d4fc7f6ee75b4ae6c79"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-58-capability-checks.png",
+      "bytes": 138313,
+      "sha256": "295924770b0c74d2a12cc0eaf60c60dd9a4bcf4d3e2efd11b8e6b0fe376051f7"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-58-capability-checks.svg",
+      "bytes": 10453,
+      "sha256": "4457eedf0360feed9c58f52e4a4c17fe9e83ce14ac26b8c891527ead1306ecae"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-authoring-39-58.json",
+      "bytes": 1885,
+      "sha256": "3eada15a4037560694ad5667c17f40206d22455c15de7e5eae2ef8c08aa34698"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-authoring.json",
+      "bytes": 9895,
+      "sha256": "e646e17652437c40511ec75a7ba89303d4b17bdf659959242ca26d072566882d"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter02-gallery.html",
+      "bytes": 16138,
+      "sha256": "2862096f637f15a5a86bce94506240b1d8c1bee2e230ea033349ca6c564a98fe"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter03-01-engineering-workflow.png",
+      "bytes": 325723,
+      "sha256": "9885b1e1b496b5f52dbbc81855d8e59c7a0966825fbb12f27c76a05becdde03e"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter03-01-engineering-workflow.svg",
+      "bytes": 14777,
+      "sha256": "6304d83f8b866798e461c39fd6c3e9769179c71a94916a973fc082bd85caf090"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter04-01-simulation-architecture.png",
+      "bytes": 214467,
+      "sha256": "2d567617f17dff7f54195fb5a8cdd9683cd03daad5f8222c3fb41e503cc72f07"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter04-01-simulation-architecture.svg",
+      "bytes": 15161,
+      "sha256": "a8dbbd4911179e46fdb33a31a82a0bfd70ac8514d208148ad54266a1d0ac3da7"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter05-01-staubli-communication.png",
+      "bytes": 60334,
+      "sha256": "c5b2701abbdb151ad83ee54b7352c211f98a0561430271cb9c86007f856d4bdf"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter05-01-staubli-communication.svg",
+      "bytes": 5161,
+      "sha256": "dd9a1047001cea1900fbf16259ea2a2c2114738d93cb48140a40a923ecb7a4e9"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter05-02-slowpull-sequence.png",
+      "bytes": 78113,
+      "sha256": "0f5234b5ef90484065be953e0d15e2176c20d530e61dffe963933e3b4a41a9c1"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter05-02-slowpull-sequence.svg",
+      "bytes": 6527,
+      "sha256": "f2c8e2c0e63c2ab43409f858ad5b4dcb62fe79e723c109443919bdc4267a5ceb"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter05-03-slowpull-operator-view.png",
+      "bytes": 111711,
+      "sha256": "f6531a8625c335f22a33c16ebe654031085e0986da2dd1d4a7d5cf4901d97151"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/chapter05-03-slowpull-operator-view.svg",
+      "bytes": 6526,
+      "sha256": "348356a906deed315a683a0b97083978f88edc286e22fd90a73d7aaff807d8ae"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/execution-01-workload-admission.mmd",
+      "bytes": 239,
+      "sha256": "b72b381815415036bd868813843b15fa25f265e51c3b80e098ec1aae1df2ee8a"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/execution-01-workload-admission.png",
+      "bytes": 97093,
+      "sha256": "bcea4ef77937aced0f8bcb05d22320d415f7fa1cc4a368d3d81e98621df1b000"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/execution-01-workload-admission.svg",
+      "bytes": 3503,
+      "sha256": "bacdfefdd49e4a633d1dce587e7df24a43b5a61f56527aec520aae891597247e"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/F001-automation-system.md",
+      "bytes": 3034,
+      "sha256": "2d8d13ec83f38bc524adc1fe8fce0caa5cadeef42258bca902b29de997bf5225",
+      "lines": 48,
+      "headings": [
+        "F01 — ROBITF in the automation system",
+        "Caption",
+        "Authoring notes",
+        "Source checks"
+      ],
+      "coverage": "Covered conceptually",
+      "thesis_locations": "2.1",
+      "assessment": "Responsibilities, requests/feedback and safety boundary present; artwork authoring detail is external."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/F001-automation-system.png",
+      "bytes": 264895,
+      "sha256": "f14fe977cf5403bd376bd3c0f539f26da64aa63ea5c4cdfa9c24730f509a59ae"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/F001-automation-system.svg",
+      "bytes": 7169,
+      "sha256": "ee8956821123c16d5358c32400781b6518981704f686bf7d130fa2acf75bbdde"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/generate-chapter02-39-58.py",
+      "bytes": 22160,
+      "sha256": "0a680cf0131603f8660e060e1aad0ca36d1fac923b6dd4f8b78c57208785dbb0"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/generate-chapter02-rest.py",
+      "bytes": 48605,
+      "sha256": "47ae3d48e9aa90b1e8389236b2e7abeb4664694b981e7e87e695603b403ec1dd"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/generate-thesis-remaining.py",
+      "bytes": 7852,
+      "sha256": "e9f8aa1e5610812694735e50613ac41037e52b631f9c0f84d8e4f0e4eb2a978c"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/render-chapter02.ps1",
+      "bytes": 1235,
+      "sha256": "968f845fdb3362471f1e08e5a7004b41a8a26c0727a1fd78ec292b5410729d77"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/figures/thesis-redraw-gallery.html",
+      "bytes": 1890,
+      "sha256": "833c2cb5504f15af77582855b2d19afd330610d7b8d6e9b82fa3eebe6ca7c270"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/hmi-registry-documentation-verification.json",
+      "bytes": 9038,
+      "sha256": "718f9bd5a288f35412a9addfbfc407ba4b6e81f9cd4abbe0e0553cf3be2f1ba9"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/hmi-registry-documentation-verification.md",
+      "bytes": 4707,
+      "sha256": "b361f0e66268cb61f2752066bcc48aef8fd14a7f2bc00ede6d7a22c9d1e03cb2",
+      "lines": 34,
+      "headings": [
+        "HMI registry documentation — source checks\r",
+        "Checked source paths\r",
+        "Current application distinctions retained\r",
+        "Placement and scope\r"
+      ],
+      "coverage": "Represented",
+      "thesis_locations": "2.12; Chapter 3; Appendix B",
+      "assessment": "Discovery, permissions, relationships, limits and client invalidation are present."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/hmi-registry-figure-plan.md",
+      "bytes": 3489,
+      "sha256": "3459118e6f30f3b00d5c4653092ab3f240f131de92918236be3940bdc1bbc355",
+      "lines": 23,
+      "headings": [
+        "HMI registry — figure briefs",
+        "Existing figures affected by the explanation",
+        "Suggested style"
+      ],
+      "coverage": "Authoring briefs represented as positions",
+      "thesis_locations": "2.12; Chapter 3; Appendix B",
+      "assessment": "Five HR figure positions; finished artwork is a separate concern."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/README.md",
+      "bytes": 5195,
+      "sha256": "4b718de0247ae12ad0a8e71ebe30ae04c05556932daec43baa2de33e3351932b",
+      "lines": 39,
+      "headings": [
+        "ROBITF technical documentation\r"
+      ],
+      "coverage": "Index/provenance",
+      "thesis_locations": "Whole thesis comparison",
+      "assessment": "Tracks precedence; no independent technical topic missing."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/robitf-app-text-recheck.json",
+      "bytes": 31357,
+      "sha256": "68b697b1700239bfeed82b14157579eebd8db3f967715c89fdebdd89c64edc27"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/robitf-app-text-recheck.md",
+      "bytes": 6785,
+      "sha256": "b3b583ef929cfb8596bb4fb39bc4fb35ad2dcec09d549b7dbdb49b3f36eb59bb",
+      "lines": 46,
+      "headings": [
+        "ROBITF_APP — erneuter Abgleich mit der Thesis",
+        "Die beiden kommentierten Aussagen",
+        "Weitere abgeglichene Aussagen",
+        "Konkreter offener Integrationspunkt",
+        "Korrigierte Anschlussstellen im Text",
+        "API-/Settings-Auftrag und Prüfgrenzen"
+      ],
+      "coverage": "Mostly represented; residual correction",
+      "thesis_locations": "2.1/2.3/2.10/2.12/2.13; Chapters 3/4/7; Appendices B/C",
+      "assessment": "F3: old rearm remains in 2.11; F8: API task remains unfulfilled."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/source-baseline.json",
+      "bytes": 10980,
+      "sha256": "a3cc04f158d28172cfd74eeb53cd52494ff90dc0d639cecd28f9874aa2706d35"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/source-reference.md",
+      "bytes": 10309,
+      "sha256": "2524897ebce3ec94222b2cd678d4d6f1a4f4c87c1778207b94ddc1d40c6d949b",
+      "lines": 90,
+      "headings": [
+        "Source reference and verification scope\r",
+        "Current implementation entry points\r",
+        "Supporting documentation\r",
+        "Known differences resolved in this edition\r",
+        "Documentation boundaries\r"
+      ],
+      "coverage": "Provenance and older baseline",
+      "thesis_locations": "Source bibliography; Chapter 7",
+      "assessment": "Not a missing narrative section; historical application claims are superseded."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-full-review.json",
+      "bytes": 32068,
+      "sha256": "f7432342b29fa57a22229ced09fc9bb3dc5915345d32e638eff4e991436c0a55"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-full-review.md",
+      "bytes": 10069,
+      "sha256": "4401fc0af8bc7d5542fa3e832d91e9213f72f57f7432e5e8fb1ab0dbd1f76b89",
+      "lines": 81,
+      "headings": [
+        "Kapitel 2 — Gesamtdurchsicht und erneuter Codeabgleich\r",
+        "Redaktionelle Änderungen\r",
+        "Technische Präzisierungen\r",
+        "Gelenke, Bewegungsmodi und Teach-in\r",
+        "Benannte Punkte und PickAt\r",
+        "Komponenten, Kommunikation, Sequenzen und CELL\r",
+        "MAIN, HMI und Stop-Bestätigung\r",
+        "Simulationsaustausch\r",
+        "Abbildungen und Prüfgrenzen\r"
+      ],
+      "coverage": "Mostly represented; later updates matter",
+      "thesis_locations": "2.1–2.13",
+      "assessment": "F2/F3/F4: remaining contradictions after later application/library changes."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-image-placeholders.md",
+      "bytes": 57173,
+      "sha256": "94d2054c90b328ce117b00f0b2ed6feea334213fec6a52fb2c2c0ca5a43b361f",
+      "lines": 802,
+      "headings": [
+        "Chapter 2 — Image briefs and placeholders for sections 2.1–2.13\r",
+        "Visual style\r",
+        "Overview\r",
+        "C2-01 — System overview\r",
+        "C2-02 — Alpha and its features\r",
+        "C2-03 — One robot, three connections\r",
+        "C2-04 — Component states\r",
+        "C2-05 — Active skill and individual pickups\r",
+        "C2-06 — One PLC cycle\r",
+        "C2-07 — Settings and the blocks that use them\r",
+        "C2-08 — Editing parameters during a pickup\r",
+        "C2-09 — Following one pickup by its IDs\r",
+        "C2-10 — Request, acceptance and completion\r",
+        "C2-11 — A movement request and its feedback\r",
+        "C2-12 — The three UR communication paths\r",
+        "C2-13 — Connected, ready and moving are different\r",
+        "C2-14 — Reference frames around Alpha\r",
+        "C2-15 — The same offset in base and tool axes\r",
+        "C2-16 — Different ways to reach a target\r",
+        "C2-17 — A requested speed and its limits\r",
+        "C2-18 — Picking and jogging share one robot\r",
+        "C2-19 — A tool and its TCP\r",
+        "C2-20 — Closed gripper or successful pickup?\r",
+        "C2-21 — Teaching, editing and saving a point\r",
+        "C2-22 — A jog request over time\r",
+        "C2-23 — Reserve and confirm a pallet position\r",
+        "C2-24 — One task from request to result\r",
+        "C2-25 — Send once and wait for the matching result\r",
+        "C2-26 — Robot and gripper reserved for one pickup\r",
+        "C2-27 — Tasks in sequence or at the same time\r",
+        "C2-28 — The PickAt path\r",
+        "C2-29 — PickPlace with an optional middle point\r",
+        "C2-30 — Press, wait and retract\r",
+        "C2-31 — A bounded sensor search\r",
+        "C2-32 — One camera measurement and its result\r",
+        "C2-33 — The tool-change handshake\r",
+        "C2-34 — The application and CELL\r",
+        "C2-35 — Mode, process selection and Start\r",
+        "C2-36 — From cell Start to process execution\r",
+        "C2-37 — Stopping before a mode change\r",
+        "C2-38 — The lowest speed setting applies\r",
+        "C2-39 — The small pickup application\r",
+        "C2-40 — Preparing the pickup blocks for work\r",
+        "C2-41 — One MAIN cycle\r",
+        "C2-42 — What permits a pickup?\r",
+        "C2-43 — Following one pickup from input to result\r",
+        "C2-44 — Messages and tracked conditions\r",
+        "C2-45 — Keeping the original failure visible\r",
+        "C2-46 — From Stop request to confirmed standstill\r",
+        "C2-47 — Deciding what may happen after a stop\r",
+        "C2-48 — Why repeating a relative move changes the endpoint\r",
+        "C2-49 — Three kinds of HMI data\r",
+        "C2-50 — One screen action and its PLC answer\r",
+        "C2-51 — Jog hold and heartbeat\r",
+        "C2-52 — Acknowledging the displayed occurrence\r",
+        "C2-53 — An overview with current and unknown states\r",
+        "C2-54 — PLC commands connected to a simulated station\r",
+        "C2-55 — From a station target to a loaded point\r",
+        "C2-56 — Where a new capability belongs\r",
+        "C2-57 — How a library change reaches the application\r",
+        "C2-58 — Checking a changed capability\r",
+        "Inserting finished images\r",
+        "Joint point and MoveJ illustration details\r",
+        "ROBITF_APP application diagram replacements\r"
+      ],
+      "coverage": "Production briefs",
+      "thesis_locations": "Chapter 2",
+      "assessment": "58 positions; F2/F4/F5 affect the relevant technical briefs."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-reference-migration.md",
+      "bytes": 2059,
+      "sha256": "f3fc20cd3152654248040f1ffb7c270d1fdf3f0bf252faa3d20d8ece4b70daa0",
+      "lines": 16,
+      "headings": [
+        "Kapitel 2 — verbleibende Verweismigration\r"
+      ],
+      "coverage": "Still applicable",
+      "thesis_locations": "Chapter 5; Appendix B extension",
+      "assessment": "F1: independently confirmed four unresolved references."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-01-03-verification.json",
+      "bytes": 6835,
+      "sha256": "91245da1986c3db2424d1a8d62781378cf943d4a49ba6d735b10c366797821f2"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-01-03-verification.md",
+      "bytes": 4587,
+      "sha256": "05605ba287c672b69dd772dc6c7996b8febeabf4ae42095321c326640951522b",
+      "lines": 37,
+      "headings": [
+        "Thesis 2.1–2.3 — Inhaltsprüfung und Build",
+        "Ergebnisse",
+        "Präzisierungen gegenüber vereinfachten Beschreibungen",
+        "LaTeX-Prüfung"
+      ],
+      "coverage": "Historical verification; later reviews supersede",
+      "thesis_locations": "Corresponding Chapter 2 sections",
+      "assessment": "Current TeX checked directly; older planned-joint/application/path claims are not new gaps."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-04-06-verification.json",
+      "bytes": 7628,
+      "sha256": "526d7f92eb32c3e203008efad281d945d262f3118c605b10c9b793518742cb68"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-04-06-verification.md",
+      "bytes": 5091,
+      "sha256": "c4ca3a3e0e27edd793983595caab679678f4c5ec0e0d73de55f6822b22bb6c6f",
+      "lines": 39,
+      "headings": [
+        "Thesis 2.4–2.6 — Quellabgleich und Textprüfung",
+        "Inhalt und maßgebliche Quellen",
+        "Inhaltliche Korrektur",
+        "Beispiele und Bilder"
+      ],
+      "coverage": "Historical verification; later reviews supersede",
+      "thesis_locations": "Corresponding Chapter 2 sections",
+      "assessment": "Current TeX checked directly; older planned-joint/application/path claims are not new gaps."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-07-09-verification.json",
+      "bytes": 8024,
+      "sha256": "1cb1a986badcb8b98a3996dd403f2b9a32b4ebbef80112e534d1dd4e264f5932"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-07-09-verification.md",
+      "bytes": 5875,
+      "sha256": "11448d09917f1a046b42eb3e86a4ec72098905ba56474020fd7232bc017c07c0",
+      "lines": 46,
+      "headings": [
+        "Thesis 2.7–2.9 — Quellabgleich und Textprüfung",
+        "Geprüfte Inhalte",
+        "Wichtige Präzisierungen",
+        "Beispiele und Bilder"
+      ],
+      "coverage": "Historical verification; later reviews supersede",
+      "thesis_locations": "Corresponding Chapter 2 sections",
+      "assessment": "Current TeX checked directly; older planned-joint/application/path claims are not new gaps."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-10-13-verification.json",
+      "bytes": 12018,
+      "sha256": "73069f35e1981736f53439028e7b649820c36aa369fa78649b4b2ce29f26e080"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-sections-10-13-verification.md",
+      "bytes": 8782,
+      "sha256": "e835501d6eb69bf4ba7234086898aaea7b1224fb3b7b385b72d5cb38355849f0",
+      "lines": 48,
+      "headings": [
+        "Thesis 2.10–2.13 — Quellabgleich und Textprüfung",
+        "Geprüfte Inhalte",
+        "Präzisierungen gegenüber den älteren Grundlagen",
+        "Beispiele und Abbildungen"
+      ],
+      "coverage": "Historical verification; later reviews supersede",
+      "thesis_locations": "Corresponding Chapter 2 sections",
+      "assessment": "Current TeX checked directly; older planned-joint/application/path claims are not new gaps."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-02-writing-plan.md",
+      "bytes": 29013,
+      "sha256": "69f152ec8a80a0d568f60fcc8b77c9501b25125acb0ecded4cbf23787f61a115",
+      "lines": 397,
+      "headings": [
+        "Thesis Kapitel 2 — Inhalts- und Schreibplan für V2",
+        "Verbindliche redaktionelle Vorgaben",
+        "Ziel und Bearbeitungsstand",
+        "Erzählweise und roter Faden",
+        "Übergang aus Kapitel 1",
+        "2.1 Architecture and responsibilities",
+        "2.2 Component runtime",
+        "2.3 Settings, snapshots and requests",
+        "2.4 Communication and native adapters",
+        "2.5 Motion, geometry and authority",
+        "2.6 Tools and reusable features",
+        "2.7 Executions, sequences and resources",
+        "2.8 Standard skill capabilities",
+        "2.9 Cell coordination",
+        "2.10 How the current application uses ROBITF",
+        "2.11 Diagnostics, stopping and recovery",
+        "2.12 HMI and external-client contracts",
+        "2.13 Simulation, extension and delivery",
+        "Beispiele: Umfang und Verbindlichkeit",
+        "Abgrenzung zu den weiteren Thesis-Kapiteln",
+        "Schreib- und Prüfablauf"
+      ],
+      "coverage": "Writing plan largely fulfilled",
+      "thesis_locations": "2.1–2.13",
+      "assessment": "Not a list of additional mandatory text; apply F1–F12 selectively."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-03-image-placeholders.md",
+      "bytes": 11052,
+      "sha256": "70bf4f338284237e6e3b0388b0597784daa0ec9dea6d0df4b8fa7e2669a2c8fd",
+      "lines": 121,
+      "headings": [
+        "Chapter 3 and application Appendix B — figure descriptions\r",
+        "C3-01 — Equipment and material route\r",
+        "C3-02 — Five process tasks\r",
+        "C3-03 — Preparation and repeated PLC calls\r",
+        "C3-04 — PickPlace equipment connections\r",
+        "C3-05 — Tool-relative approach geometry\r",
+        "C3-06 — Teach, edit and save\r",
+        "C3-07 — HMI preparation\r",
+        "C3-08 — PickPlace route and movement types\r",
+        "C3-09 — Request and result timeline\r",
+        "C3-10 — Shared equipment\r",
+        "C3-11 — Placement succeeded, return failed\r",
+        "Existing engineering use-case graphic\r",
+        "B3-01 — PickPlace HMI registration\r",
+        "B3-02 — Execution and stop trace\r"
+      ],
+      "coverage": "Production briefs",
+      "thesis_locations": "Chapter 3; Appendix B application",
+      "assessment": "Application topics represented; placeholders are not missing explanations."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-03-verification.json",
+      "bytes": 33464,
+      "sha256": "d6b64c1d1584d766a70839afa3f7364a6542a79ae0ba9004f87fd0bf9ff11998"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-chapter-03-verification.md",
+      "bytes": 9078,
+      "sha256": "e6de203875429ab43ad67118c77a3cae150225d264e943ef6318ba12aba11e83",
+      "lines": 61,
+      "headings": [
+        "Kapitel 3 und Anwendungsteil von Anhang B — Überarbeitung und Codeabgleich\r",
+        "Maßgeblicher Quellstand\r",
+        "Überarbeitete Teile\r",
+        "Technische Präzisierungen\r",
+        "Bilder, Stil und Verweise\r"
+      ],
+      "coverage": "Represented; registry path superseded",
+      "thesis_locations": "Chapter 3; Appendix B application",
+      "assessment": "Five procedures, current request model and feedback caveats present; latest registry note wins."
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-remaining-chapters-review.json",
+      "bytes": 38962,
+      "sha256": "f42c339e4ad5ffeb3d09010833c4ce823f8374a42a3d2a2bb0459aff56bc87ec"
+    },
+    {
+      "path": "ROBITF_Application/DOCUMENTATION/thesis-remaining-chapters-review.md",
+      "bytes": 16515,
+      "sha256": "444d443b38d783d273cdac21ac1e44884a03ffa4e0cca8406750ec1462584af0",
+      "lines": 114,
+      "headings": [
+        "Restliche Thesis-Kapitel — Inhaltsprüfung gegen den aktuellen Code",
+        "Umfang und Quellen",
+        "Ergebnis nach Kapitel",
+        "Kapitel 3: Was sich technisch geändert hat",
+        "Anwendung einrichten und Skills ausführen",
+        "Demonstrator-Prozess: Ablauf gültig, Umsetzung anders",
+        "Kapitel 5 und Anhang B: Erweiterungsbeispiele",
+        "Bereits korrigierte technische Aussagen",
+        "Vorhandene Nachweise und ihre Grenzen",
+        "Weitere redaktionelle Abhängigkeiten",
+        "Sinnvolle Reihenfolge für die weitere Ausarbeitung"
+      ],
+      "coverage": "Partly superseded; extension findings remain",
+      "thesis_locations": "Chapters 3–7; Appendices A–D",
+      "assessment": "Chapter 3 migrated; F1 remains; older separate-cell/scheduler findings must not be restored."
+    }
+  ],
+  "thesis_inputs": [
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/01_introduction.tex",
+      "sha256": "2d988a9c59cf801d3edd5d423a0a83d01a368f28f81105083a6649f6bccc6a47"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/00_overview.tex",
+      "sha256": "fbba549cbcdd5057af7e43b3bca45ee82c3e222e8e8b4ff24b3d646e9be7f815"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/01_architecture.tex",
+      "sha256": "ce298c9a4ba88b40300b166699ee72f939d2d21d5f9e42b537f49034098b4497"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/02_component_runtime.tex",
+      "sha256": "fa387c9857293b5de3496fd918b594257a9aaa0369306b2a7f86e4d57a5ebcbf"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/03_settings_and_requests.tex",
+      "sha256": "4eacb69d6c11d645c220664ec6f0deb9f037429fd8ba82f66ee901f2abe584a9"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/04_communication_and_adapters.tex",
+      "sha256": "2cdff71e7eadd8b8c6958a82253cd41c4264d2160650c99147ee42f7f6e046df"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/05_motion_and_geometry.tex",
+      "sha256": "57973492434cb1c4cc93d78ce11d1a33a0164f82b7c5527723fcc28cddec09ba"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/06_tools_and_features.tex",
+      "sha256": "f82a41e103792decdee24707849a396bdc8f670e246eec4f259117829caea575"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/07_execution.tex",
+      "sha256": "73169d2854f9e78bb6383816d33a2f64d7f4332bc6d3e5c3206358cd9bc1e240"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/08_skill_capabilities.tex",
+      "sha256": "30e5cf1bc79eb0b182135f1852d7604fd51c21dffb150635505487eda5fd51a5"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/09_cell_coordination.tex",
+      "sha256": "65856aba8bb4ffa7ae9064394ed9846d1cc90e0e1709d0afa84922dce83e885b"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/10_application.tex",
+      "sha256": "2a9c97917f007ecc06a3e2e274ef65d40ddcecc7d0c844b05b18ddb539d45fe0"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/11_diagnostics_and_recovery.tex",
+      "sha256": "a0fd26810527f274194a30090e5da326f8c4c496696ce2cb8753454122500044"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/12_hmi_and_clients.tex",
+      "sha256": "59c8f192654a1c7a293875e7b619dce663ea574a8789e92dd2923c6d4e458176"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture/13_simulation_and_extension.tex",
+      "sha256": "08dfa45509a3109798c9e686f59c322dbad9ed2624b2036476a3e6cebdeabbeb"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/02_architecture.tex",
+      "sha256": "37ddf9ebb187fc79ffeb7f68b7ce117ce5bad4f840e1bba67032dec2e2cbbf37"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/01_application_workflow_and_interfaces.tex",
+      "sha256": "5db256e283ac53db62c9929df420d4c4f357efe838268f0b40bbb586fec4d61d"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/02_creating_an_application.tex",
+      "sha256": "3ab38f7a3ea064f1fb878f97d34c42cd283c318d2c3d0acc2d5d1675ea11bc13"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/03_executing_robot_commands.tex",
+      "sha256": "cd357b9b3b416e0ae6972a39ba34bd27e6057583fd2af68508639d180102f2bb"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/04_positions_tools_and_recipes.tex",
+      "sha256": "2da49c3710be3b94d6626c795b09d3ecfe72c299000e3644a8a80080d3386cd3"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/05_using_the_hmi.tex",
+      "sha256": "6be04f949c0d216b7199a235271950f5e5b44a3e13904ff250190993ce29bd7f"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/06_application_integration.tex",
+      "sha256": "eb719f7691339b8fb8ae9d4211f61d7a33d97a131f8a6a57dd1f241cc7ee69e1"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development/08_fana_engineering_workflow.tex",
+      "sha256": "df40a7f7435b65b898bf424c0b349aebffa21c52a1cf13dcdc03a976f6483507"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/03_application_development.tex",
+      "sha256": "80b1371c7e72c40a72e7d68c3a4d9a8cd55c929f293d4bbbbe5a12e89f88d4c6"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/04_simulation.tex",
+      "sha256": "11b48d885a64688a07fb456a9ba3107dd70d5b656dbda1386d7b6badb8181f31"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/05_extending/01_extension_case.tex",
+      "sha256": "487e7bc13dfcaa4b21ce11255fccc4940ad20f4d9d74c25954015a4f99c14e19"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/05_extending/02_robot_specialization.tex",
+      "sha256": "d71917e8d92318b5f4f86a2e2ebf151c1efd4b63da78b460b54bf6ed3151e13b"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/05_extending/03_communication_adapter.tex",
+      "sha256": "acc93fccc485ccd7011539da9dd1b1feac0630d6ba4edc91443bc1523cc865e8"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/05_extending/03_slowpull_skill.tex",
+      "sha256": "76eba8d9815ce69e6cfb705a33c0f79613c82ca156b2a4321d03eb572aa69773"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/05_extending/04_application_configuration.tex",
+      "sha256": "c093df287d2b8e6b77611b225d01530ad8438ae3999669cba396a8690ade4729"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/05_extending/05_hmi_integration.tex",
+      "sha256": "8c5317710d429d8908f3723da6f5b18c2efa39eeb23818d019e50f6a4be0534d"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/05_extending.tex",
+      "sha256": "60a32613be592faea7854eb57a482f50853e2411d6bf2b23eb06cc11f6e515ab"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/06_discussion/00_overview.tex",
+      "sha256": "2836fadf723bb77f0bd04d14d42833ff1359c6d2ab1214b2bc44b9dd54c65c97"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/06_discussion/01_stopping_recovery_and_diagnostics.tex",
+      "sha256": "7fb38f0e2ffee45ab0147ddb30089f097200efd8e7cdfff020a43bf2a85121a8"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/06_discussion/01a_skill_execution.tex",
+      "sha256": "7b2ab8a5c4191de98815224f7df41c95197abc6954cabdb958fa33fb12f9494b"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/06_discussion/01b_communication_features.tex",
+      "sha256": "f127ab99c5377aa3d0c87689093765ecf436f2458f19650cc0c02f1bd4c5fa72"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/06_discussion/02_lifecycle_and_state_machines.tex",
+      "sha256": "d9367c3ad05d176195a70b87cd10ed92d354062a8df5f7e41247b43830e2d47f"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/06_discussion/06_physical_ai_points_and_sequences.tex",
+      "sha256": "203498a957d40ece4db39d26d6e2f866ef370d0221c740a13789bdfdc8752053"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/06_discussion.tex",
+      "sha256": "c7bb7a3632edeac960a9c04d0e9ecdb51428e8f1a1d93bdc525095e70a45bbec"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/07_conclusion.tex",
+      "sha256": "58d3f3344f2041efad3064a787cc58ffe417c381b07bbac8c84fd8ee16ba8517"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/abstract.tex",
+      "sha256": "ba0460dd4cc4880ac42a09f12e6994fb52c5c49cf80c6c4b078b1df3c98f308c"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/appendix_ai_development.tex",
+      "sha256": "2f7655c09e60229d3aa716cce0994b378545f1baf4eea32a34181edc028b3e96"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/appendix_application_reference.tex",
+      "sha256": "8531598695753f088e3431ff0c785638ce2d48b6f0bdf29fa3e0e755f7a91186"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/appendix_implementation_checklists.tex",
+      "sha256": "45ca05892029ade12908af9e362b336ad734723cc73ec9245071f192d8a5e0ae"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/appendix_simulation_reference.tex",
+      "sha256": "8d26c70f8fb38b90baae760cce08df84bf6f5b240ca9b033079e199159d3ca17"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/content/terminology.tex",
+      "sha256": "44dc81e5bb310b5f1c6c4af3ae403e7fc2d5628401942e9b02d6662fb89730c0"
+    },
+    {
+      "path": "Masterproject2/00_Documentation/thesis/robotinterface.tex",
+      "sha256": "37f39cb71279fa677d213c2d8acfdca24a00ac4b2f89a4f9ca4fae4985796507"
+    }
+  ],
+  "selected_source_inputs": [
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU",
+      "sha256": "03c91fad4cf3500c9a25216b372cfe3c0909eec18b64b9058f01be1d803818d1"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/F_ComponentCycleContext.TcPOU",
+      "sha256": "aca7fcdd7398086aaa481302ad000f067dc694882e12cad47863057fea5df21a"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_U_ComponentIdentityRegistry.TcPOU",
+      "sha256": "97eae65fd87770b5c3f0f18655f88db0567241f86a1b4e77046a01364347adf4"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Tool.TcDUT",
+      "sha256": "734cc78f7d37236208efc1bfc764b2780282aac055fa1ca835d7cfbc06e29f85"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU",
+      "sha256": "7bcaa58b02188e718d885ad2ce4131d0ab717389b075d7dc2d04f055b189c8d4"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU",
+      "sha256": "b2be0faa4696836751f52d03c26795b96e2f86aa3f235a798053ed3dd16a86ec"
+    },
+    {
+      "path": "ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU",
+      "sha256": "7ccf5bb14d3d364e645053916a80040ea748c99180fc7a665ada333455e941c6"
+    }
+  ],
+  "input_drift_on_final_check": []
+}

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_Cell" Id="{7e7d21bc-1084-5b9f-abfe-19d8c3693c0e}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+    // ========================================================================
+    // CELL — COORDINATION / SETTINGS
+    // ========================================================================
+    CELL : FB_1_Cell;
+    SET_CELL : ST_Settings_Cell := (
+        bEnabled := TRUE,
+        eDefaultMode := E_CellMode.None,
+        lrDefaultSpeedOverride := 100.0
+    );
+
+    // ========================================================================
+    // PHYSICAL CELL IO — map to the commissioned hardware
+    // ========================================================================
+    SAFETY_CELL_EnableActors AT %Q* : BOOL;
+    SAFETY_CELL_DoorClosedSensor AT %I* : BOOL;
+    SAFETY_CELL_CharlieSafeButton AT %I* : BOOL;
+    SAFETY_CELL_AlphaSafeButton AT %I* : BOOL;
+    bEStopActive AT %I* : BOOL;
+    bSafetyInputsValid : BOOL; // Provided by the actual IO/fieldbus owner.
+
+    // ========================================================================
+    // PROCESS IO
+    // ========================================================================
+    bAlphaDocked AT %I* : BOOL;
+    bSearchSensor AT %I* : BOOL;
+    bSearchSensorValid : BOOL;
+    qEMag AT %Q* : BOOL;
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

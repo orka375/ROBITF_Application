@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_Tools" Id="{018a3b5b-b2eb-53c3-ae95-cef782221085}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+    // ========================================================================
+    // ALPHA
+    // ========================================================================
+
+    // --- GIMATIC -------------------------------------------------------------
+    TOOL_GIMATIC : FB_A5_Gripper_Gimatic;
+    SET_TOOL_GIMATIC : ST_Settings_GripperRobot := (
+        TCPOffset := (z := 170.0, yaw := 20.0 / 180.0 * 3.1415),
+        nOutputPin := 0,
+        bGripLevel := FALSE,
+        bHasGripFeedback := FALSE,
+        bHasReleaseFeedback := FALSE
+    );
+
+    // --- TEACH TOOL ----------------------------------------------------------
+    TOOL_TeachTool : FB_D2_Tool;
+    SET_TOOL_TeachTool : ST_Settings_Tool := (
+        TCPOffset := (z := 70.0),
+        bHasGripFeedback := FALSE,
+        bHasReleaseFeedback := FALSE
+    );
+
+    // --- CAMERA TOOL ---------------------------------------------------------
+    TOOL_CAMERA : FB_D2_Tool;
+    SET_TOOL_CAMERA : ST_Settings_Tool := (
+        bHasGripFeedback := FALSE,
+        bHasReleaseFeedback := FALSE
+    );
+    // TCPOffset copied from GVL_Cameras.stFlangeCamera in Configure_Tools().
+
+    // ========================================================================
+    // CHARLIE
+    // ========================================================================
+
+    // --- BISTABLE ELECTROMAGNET ----------------------------------------------
+    TOOL_EMAG : FB_A4_Gripper_PLC;
+    SET_TOOL_EMAG : ST_Settings_Tool := (
+        TCPOffset := (z := 25.0),
+        bGripLevel := FALSE,
+        bHasGripFeedback := FALSE,
+        bHasReleaseFeedback := FALSE
+    );
+
+    // --- SEARCH SENSOR TOOL --------------------------------------------------
+    TOOL_SENS : FB_D2_Tool;
+    SET_TOOL_SENS : ST_Settings_Tool := (
+        TCPOffset := (x := -20.0, y := -20.0, z := 25.0),
+        bHasGripFeedback := FALSE,
+        bHasReleaseFeedback := FALSE
+    );
+
+    // DELTA / FOXTROTT: no own tools configured in V1 MAIN.
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

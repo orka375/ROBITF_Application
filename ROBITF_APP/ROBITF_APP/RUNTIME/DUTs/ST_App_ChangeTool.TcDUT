@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_App_ChangeTool" Id="{d03cbf9c-a1b6-5b4e-8420-7e77e7e9623b}">
+<Declaration><![CDATA[TYPE ST_App_ChangeTool :
+STRUCT
+    sChangePoint : STRING(80) := 'CHANGER';
+    sApproachPoint : STRING(80) := 'CHANGER_APPROACH';
+    nTargetToolId : UDINT := 602;
+    fRobotVelocity : LREAL;
+    tStepTimeout : TIME := T#60S;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

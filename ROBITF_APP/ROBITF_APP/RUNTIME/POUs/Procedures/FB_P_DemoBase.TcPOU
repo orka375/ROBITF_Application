@@ -1,0 +1,302 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_P_DemoBase" Id="{e682b53c-9886-559b-afa4-6f88da7e8cb9}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_P_DemoBase EXTENDS FB_E3_Procedure
+VAR_INPUT
+    Bindings : ST_DemoBindings;
+    Feedback : ST_DemoFeedback;
+    bApplicationPermit : BOOL;
+END_VAR
+VAR_OUTPUT
+    nPhase : UINT; // Subphase while an intentionally long-lived hold child is active.
+END_VAR
+VAR
+    _bindings : ST_DemoBindings;
+    _child : I_ExecutionControl;
+    _childId : ULINT;
+    _lastChildId : ULINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Service explicitly through inherited Cyclic().
+]]></ST>
+    </Implementation>
+    <Method Name="AtPoint" Id="{9cff9692-ac1a-5bd2-be03-5aabfefded1b}">
+      <Declaration><![CDATA[METHOD PROTECTED AtPoint : BOOL
+VAR_INPUT
+    Robot : I_OperationMotion;
+    sPoint : STRING(80);
+END_VAR
+VAR
+    motion : ST_MotionStatus;
+    target : ST_Target;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[motion := Robot.GetMotionStatus();
+IF NOT motion.bFeedbackValid OR NOT motion.bMotionStopped THEN RETURN; END_IF
+IF Robot.LoadSkillPoint(sPoint, stTarget => target) <> E_Result.SUCCESS THEN RETURN; END_IF
+IF target.ref_frame <> E_RefFrame.BRF THEN RETURN; END_IF
+AtPoint := (ABS(motion.stTCPPosition.x - target.pose.x) <= 1.0)
+    AND (ABS(motion.stTCPPosition.y - target.pose.y) <= 1.0)
+    AND (ABS(motion.stTCPPosition.z - target.pose.z) <= 1.0)
+    AND (ABS(motion.stTCPPosition.roll - target.pose.roll) <= 0.034906585)
+    AND (ABS(motion.stTCPPosition.pitch - target.pose.pitch) <= 0.034906585)
+    AND (ABS(motion.stTCPPosition.yaw - target.pose.yaw) <= 0.034906585);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ChildDone" Id="{cd9edc5f-d5f2-557e-9b23-f07054af0f7d}">
+      <Declaration><![CDATA[METHOD PROTECTED ChildDone : BOOL
+VAR_INPUT
+    Child : I_ExecutionControl;
+    nId : ULINT;
+END_VAR
+VAR
+    reconciled : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ChildDone := WaitForExecution(Child, nId);
+IF ChildDone THEN
+    // Reconcile completed delegations even while a different hold child remains active.
+    reconciled := AllExecutionsResolved();
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ChildPending" Id="{47f356a8-a3d9-5290-8d2a-f26f328306bd}">
+      <Declaration><![CDATA[METHOD PROTECTED ChildPending : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ChildPending := _childId <> 0;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ConfigurePress" Id="{cc2d3601-1070-5c18-b62d-d54858b0cf84}">
+      <Declaration><![CDATA[METHOD PROTECTED ConfigurePress : BOOL
+VAR_INPUT
+    Robot : I_OperationMotion;
+    sPoint : STRING(80);
+    bBRFDown : BOOL;
+    tTimeout : TIME;
+END_VAR
+VAR
+    approach, contact : ST_Target;
+    zero : ST_Pose;
+END_VAR
+VAR_IN_OUT
+    Press : FB_App_PressButton;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Robot.LoadSkillPoint(sPoint, stTarget => approach) <> E_Result.SUCCESS THEN
+    Fail('Press approach point unavailable'); RETURN;
+END_IF
+IF approach.ref_frame <> E_RefFrame.BRF THEN Fail('Press approach must be BRF'); RETURN; END_IF
+contact := approach;
+IF bBRFDown THEN
+    contact.pose.z := contact.pose.z - 10.0;
+ELSE
+    IF NOT F_OffsetTargetTool(approach, E_Directions.Zplus, 10.0, stTarget => contact) THEN
+        Fail('Press contact target cannot be resolved'); RETURN;
+    END_IF
+END_IF
+Press.Param.sTargetPoint := sPoint;
+Press.Param.stTarget := contact;
+Press.Param.stOffset := zero;
+Press.Param.bUseExplicitTarget := TRUE;
+Press.Param.bRequirePressFeedback := TRUE;
+Press.Param.bReturnHome := TRUE;
+Press.Param.tStepTimeout := tTimeout;
+Press.stApproachTarget := approach;
+Press.bUseExplicitApproach := TRUE;
+Press.bHoldPermitted := TRUE;
+Press.bRetractPermitted := FALSE;
+ConfigurePress := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="HoldValid" Id="{d611878f-fc98-5b66-99b3-4e315a22c712}">
+      <Declaration><![CDATA[METHOD PROTECTED HoldValid : BOOL
+VAR_INPUT
+    nExecutionId : ULINT;
+    Robot : I_OperationMotion;
+    bPressed : BOOL;
+    bOppositePressed : BOOL;
+END_VAR
+VAR
+    status : ST_ExecutionControlStatus;
+    sequence : ST_SequenceContext;
+END_VAR
+VAR_IN_OUT
+    Press : FB_App_PressButton;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[status := Press.GetExecutionControlStatus(nExecutionId);
+sequence := Press.GetSequenceContext();
+HoldValid := status.bValid AND (status.nExecutionId = nExecutionId)
+    AND (status.eState = E_ExecutionState.EXECUTING)
+    AND (sequence.nStep = 30) AND Feedback.bInputsValid
+    AND bPressed AND NOT bOppositePressed AND Still(Robot);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAcceptParameters" Id="{b94b3b7a-5208-55fc-954e-6e254cf2e3cb}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_bindings := Bindings;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecutionFailure" Id="{a3ff7951-f6d4-5c06-adb6-778472487383}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecutionFailure : E_FailureReaction
+VAR_INPUT
+    stFailure : ST_ExecutionFailure;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecutionFailure := E_FailureReaction.FAIL;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStart" Id="{d109ca57-e5bb-57ca-914c-c07330715547}">
+      <Declaration><![CDATA[METHOD PROTECTED OnStart : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_childId := 0;
+_lastChildId := 0;
+nPhase := 0;
+OnStart := SetStep(10, 'Begin procedure', stDiagnostic => stDiagnostic);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="RunChild" Id="{f86da813-21b2-564c-bd55-7ac4547a782f}">
+      <Declaration><![CDATA[METHOD PROTECTED RunChild : BOOL
+VAR_INPUT
+    Child : I_ExecutableV2;
+    Component : I_Component;
+    Resource1 : I_Resource := 0;
+    Resource2 : I_Resource := 0;
+END_VAR
+VAR
+    childControl : I_ExecutionControl;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _childId = 0 THEN
+    IF StartRegistered(Child, Component, Resource1, Resource2, nId => _childId) THEN
+        _child := Child;
+    END_IF
+    RETURN;
+END_IF
+childControl := Child;
+IF _child <> childControl THEN Fail('Procedure child changed during execution'); RETURN; END_IF
+IF ChildDone(_child, _childId) THEN
+    _lastChildId := _childId;
+    _childId := 0;
+    RunChild := TRUE;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="RunRelease" Id="{5b0d7d26-92e8-58c2-a0b6-c7eb4e478134}">
+      <Declaration><![CDATA[METHOD PROTECTED RunRelease : BOOL
+VAR_INPUT
+    Gripper : I_GripperCommands;
+END_VAR
+VAR
+    receipt : ST_ExecutionReceipt;
+    identity : ST_ComponentIdentity;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _childId = 0 THEN
+    IF NOT CanSubmitChild() THEN RETURN; END_IF
+    receipt := Gripper.ReleaseCommand(NewRequest());
+    identity := Gripper.GetIdentity();
+    _childId := receipt.nExecutionId;
+    _child := Gripper;
+    IF NOT RegisterExecution(Gripper, receipt, identity.nComponentId) THEN RETURN; END_IF
+    // This device command uses this procedure's held context directly.
+    RETURN;
+END_IF
+IF ChildDone(Gripper, _childId) THEN
+    _lastChildId := _childId;
+    _childId := 0;
+    RunRelease := TRUE;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="StartRegistered" Id="{6413e44f-dc7a-51f7-8368-140344209b7b}">
+      <Declaration><![CDATA[METHOD PROTECTED StartRegistered : BOOL
+VAR_INPUT
+    Child : I_ExecutableV2;
+    Component : I_Component;
+    Resource1 : I_Resource := 0;
+    Resource2 : I_Resource := 0;
+END_VAR
+VAR_OUTPUT
+    nId : ULINT;
+END_VAR
+VAR
+    request : ST_ExecutionRequest;
+    receipt : ST_ExecutionReceipt;
+    identity : ST_ComponentIdentity;
+    grant : ST_ResourceRequest;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT CanSubmitChild() THEN RETURN; END_IF
+request := NewRequest();
+receipt := Child.StartExecution(request);
+nId := receipt.nExecutionId;
+identity := Component.GetIdentity();
+IF NOT RegisterExecution(Child, receipt, identity.nComponentId) THEN RETURN; END_IF
+IF (Resource1 <> 0) THEN
+    IF NOT DelegateExecutionResource(Resource1, Child, nId) THEN
+        Fail('Cannot delegate first child resource'); RETURN;
+    END_IF
+END_IF
+IF (Resource2 <> 0) THEN
+    grant := GetResourceGrant(Resource2);
+    IF grant.nReservationId <> 0 THEN
+        IF NOT DelegateExecutionResource(Resource2, Child, nId) THEN
+            Fail('Cannot delegate second child resource'); RETURN;
+        END_IF
+    END_IF
+    // A mounted gripper not held by this procedure is acquired by the child.
+END_IF
+StartRegistered := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Still" Id="{96d4a3bc-9ada-519c-9e69-81632709d359}">
+      <Declaration><![CDATA[METHOD PROTECTED Still : BOOL
+VAR_INPUT
+    Robot : I_OperationMotion;
+END_VAR
+VAR
+    status : ST_MotionStatus;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[status := Robot.GetMotionStatus();
+Still := status.bFeedbackValid AND status.bMotionStopped;
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,867 @@
+﻿Declared in,Flag,Default,Source,Line,Same-name assignment count,Same-name assignment sites (review receiver)
+FB_F2_Communication,bEnableAutomaticErrorRecovery,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU,75,1,ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU:2040: ELSE GetCommunicationSettings := _commConfig; GetCommunicationSettings.bEnableAutomaticErrorRecovery := bEnableAutomaticErrorRecovery; END_IF
+FB_F2_Jog,bEmergencyStop,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,8,4,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU:1306: HMI_JOG_S.bEmergencyStop := bEmergencyStop;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:903: JOG.bEmergencyStop := HMI_MOTIONDEVICE_S.stUnitStatus.bEmergencyStop;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU:473: stFeedback.stUnit.bEmergencyStop     := bInEStop;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:474: stFeedback.stUnit.bEmergencyStop           := _emergency;"
+FB_F2_Jog,bInCollision,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,8,3,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU:1307: HMI_JOG_S.bInCollision := bInCollision;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:904: JOG.bInCollision := HMI_MOTIONDEVICE_S.stUnitStatus.bInCollision;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU:475: stFeedback.stUnit.bInCollision       := bInCollision;"
+FB_F2_Jog,bDisplayJointLimitsValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,10,2,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:905: JOG.bDisplayJointLimitsValid := (MOTION.SET <> 0);
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:909: JOG.bDisplayJointLimitsValid := MOTION.SET^.Limits.bEnforceJoints;"
+FB_F2_Jog,bTcpDisplayValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,12,3,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:891: JOG.bTcpDisplayValid := FALSE;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:897: JOG.bTcpDisplayValid := NOT JOG.bAxisMode;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:899: JOG.bTcpDisplayValid := _frames.ConvertPoseFromBRF(stMotionStatus.stTCPPosition,"
+FB_F2_Jog,bEnable,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,40,4,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:915: IF SET_MD <> 0 THEN JOG.bEnable := SET_MD^.bEnableJog;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:916: ELSE JOG.bEnable := bEnableJog; END_IF
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:141: _rtde(sRobotIP := Read_sRobotIP(), bEnable := _connected AND _enabled, fFrequency := 10.0, bEnableInputs := FALSE);
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:187: bEnable  := _valid AND _dashboard.bConnected AND bMotionPermitted AND bExclusiveProgramControl"
+FB_F2_Jog,bHeld,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,41,0,
+FB_F2_Jog,bStop,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,42,4,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU:1343: HMI_JOG_C.bStop := FALSE;
+ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU:962: HMI_COMPONENT_C.bStop := FALSE;
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:855: HMI_CELL_C.bStop := FALSE;
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:975: HMI_COMPONENT_C.bStop := FALSE;"
+FB_F2_Jog,bContinuousJog,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,43,0,
+FB_F2_Jog,bAxisMode,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,44,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Axis.TcPOU:133: ]]></Declaration><Implementation><ST><![CDATA[JOG.bAxisMode := TRUE;
+FB_F2_Jog,bAlignTcpZ,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,45,0,
+FB_F2_Jog,bSupportsCartesian,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,46,2,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU:1316: HMI_JOG_S.bSupportsCartesian := bSupportsCartesian;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:912: JOG.bSupportsCartesian     := _boundComm.SupportsCommand(E_Commands.MoveL);"
+FB_F2_Jog,bSupportsJointCommands,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,47,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:913: JOG.bSupportsJointCommands := _boundComm.SupportsCommand(E_Commands.MoveJJoints) AND NOT JOG.bAxisMode;
+FB_F2_Jog,bSupportsAlignment,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,48,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:914: JOG.bSupportsAlignment     := _boundComm.SupportsCommand(E_Commands.MoveJ) AND NOT JOG.bAxisMode;
+FB_F2_Jog,bSelectedFrameValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,49,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:911: JOG.bSelectedFrameValid    := frameValid;
+FB_F2_Jog,bJogXPlus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,53,0,
+FB_F2_Jog,bJogXMinus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,54,0,
+FB_F2_Jog,bJogYPlus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,55,0,
+FB_F2_Jog,bJogYMinus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,56,0,
+FB_F2_Jog,bJogZPlus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,57,0,
+FB_F2_Jog,bJogZMinus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,58,0,
+FB_F2_Jog,bJogRxPlus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,59,0,
+FB_F2_Jog,bJogRxMinus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,60,0,
+FB_F2_Jog,bJogRyPlus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,61,0,
+FB_F2_Jog,bJogRyMinus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,62,0,
+FB_F2_Jog,bJogRzPlus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,63,0,
+FB_F2_Jog,bJogRzMinus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,64,0,
+FB_F2_Jog,bJogJoint1Plus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,65,0,
+FB_F2_Jog,bJogJoint1Minus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,66,0,
+FB_F2_Jog,bJogJoint2Plus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,67,0,
+FB_F2_Jog,bJogJoint2Minus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,68,0,
+FB_F2_Jog,bJogJoint3Plus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,69,0,
+FB_F2_Jog,bJogJoint3Minus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,70,0,
+FB_F2_Jog,bJogJoint4Plus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,71,0,
+FB_F2_Jog,bJogJoint4Minus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,72,0,
+FB_F2_Jog,bJogJoint5Plus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,73,0,
+FB_F2_Jog,bJogJoint5Minus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,74,0,
+FB_F2_Jog,bJogJoint6Plus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,75,0,
+FB_F2_Jog,bJogJoint6Minus,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,76,0,
+FB_F2_Jog,bPermission,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,77,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:918: JOG.bPermission            := bApplicationMotionPermit AND Operational() AND (GetState() = E_ComponentState.EXECUTING);
+FB_F2_Jog,bRecoveryInhibit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU,78,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:919: JOG.bRecoveryInhibit       := _stopRequested OR (GetState() <> E_ComponentState.EXECUTING);
+FB_F2_PalletManager,bHmiPalletVerifiedEmpty,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PalletManager.TcPOU,24,0,
+FB_F2_PointManager,bSixAxis,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU,12,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:788: PM.bSixAxis := NOT JOG.bAxisMode AND _boundComm.SupportsCommand(E_Commands.MoveJJoints);
+FB_F2_PointManager,bHintSupported,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU,12,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:789: PM.bHintSupported := _boundComm.SupportsJointHint();
+FB_F2_PointManager,bTeachingAvailable,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU,12,2,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:793: PM.bTeachingAvailable := IsStationaryForZone();
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:795: PM.bTeachingAvailable := PM.bTeachingAvailable AND ConvertPoseFromBRF(stMotionStatus.stTCPPosition, PM.stEditedPoint.ref_frame, stResult => PM.stTeachingFeedback.stTCPPosition);"
+FB_F2_PointManager,bAutoPersist,TRUE,ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU,43,0,
+FB_F2_RobotSafety,bEStopActive,TRUE,ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU,8,5,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU:177: HMI_ROBOTSAFETY_S.bEStopActive := bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:973: GVL_Alpha.UR_ALPHA.SAFETY.bEStopActive := GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:977: GVL_Delta.AXIS_DELTA.SAFETY.bEStopActive := GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:981: GVL_Charlie.MECA_CHARLIE.SAFETY.bEStopActive := GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:985: GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bEStopActive := GVL_Cell.bEStopActive;"
+FB_F2_RobotSafety,bSoftwareStopActive,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU,9,5,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU:178: HMI_ROBOTSAFETY_S.bSoftwareStopActive := bSoftwareStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:974: GVL_Alpha.UR_ALPHA.SAFETY.bSoftwareStopActive := NOT GVL_Cell.SAFETY_CELL_DoorClosedSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:978: GVL_Delta.AXIS_DELTA.SAFETY.bSoftwareStopActive := NOT GVL_Cell.SAFETY_CELL_DoorClosedSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:982: GVL_Charlie.MECA_CHARLIE.SAFETY.bSoftwareStopActive := NOT GVL_Cell.SAFETY_CELL_DoorClosedSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:986: GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bSoftwareStopActive := NOT GVL_Cell.SAFETY_CELL_DoorClosedSensor;"
+FB_F2_RobotSafety,bInputsValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU,10,7,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU:179: HMI_ROBOTSAFETY_S.bInputsValid := bInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:24: GVL_Processes.P_DEMO.Feedback.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:829: GVL_Processes.P_DEMO.Feedback.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:972: GVL_Alpha.UR_ALPHA.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:976: GVL_Delta.AXIS_DELTA.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:980: GVL_Charlie.MECA_CHARLIE.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:984: GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;"
+FB_E4_ChangeTool,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU,18,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_ChangeTool,bRobotMotionPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU,18,1,ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:144: _bindings.pC_Change^.bRobotMotionPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+FB_E4_ChangeTool,bOldToolConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU,19,0,
+FB_E4_ChangeTool,bNewToolMounted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU,19,0,
+FB_E4_ChangeTool,bNewToolConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU,19,0,
+FB_E4_DetectColor,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DetectColor.TcPOU,10,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_DetectColor,bClassificationValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DetectColor.TcPOU,13,1,ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DetectColor.TcPOU:265: Color.bClassificationValid := TRUE;
+FB_E4_DropAt,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DropAt.TcPOU,11,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_DropAt,bPartFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DropAt.TcPOU,16,0,
+FB_E4_DropAt,bPartHeld,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DropAt.TcPOU,16,0,
+FB_E4_FindObjectZ,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_FindObjectZ.TcPOU,11,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_FindObjectZ,bSearchSensorValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_FindObjectZ.TcPOU,13,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1087: GVL_Skills.S_C_FZ.bSearchSensorValid := GVL_Cell.bSearchSensorValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1115: GVL_Skills.S_C_US.bSearchSensorValid := GVL_Cell.bSearchSensorValid;"
+FB_E4_FindObjectZ,bObjectDetected,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_FindObjectZ.TcPOU,13,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1088: GVL_Skills.S_C_FZ.bObjectDetected := GVL_Cell.bSearchSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1116: GVL_Skills.S_C_US.bObjectDetected := GVL_Cell.bSearchSensor;"
+FB_E4_FindObjectZ,bSearchRetractPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_FindObjectZ.TcPOU,13,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:195: _bindings.pC_Unstack^.bSearchRetractPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:342: _bindings.pC_Unstack^.bSearchRetractPermitted := FALSE;"
+FB_E4_Landmark,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Landmark.TcPOU,15,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_Landmark,bDocked,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Landmark.TcPOU,15,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1045: GVL_Skills.S_A_LM.bDocked := GVL_Cell.bAlphaDocked;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:145: _bindings.pA_Landmark^.bDocked := Feedback.bAlphaDocked;"
+FB_E4_Landmark,bCalibrationConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Landmark.TcPOU,15,0,
+FB_E4_Landmark,bApproachAfterMeasurement,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Landmark.TcPOU,24,0,
+FB_E4_PickAt,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU,15,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_PickAt,bRequireObjectFeedback,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU,16,0,
+FB_E4_PickAt,bObjectEvidenceValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU,17,0,
+FB_E4_PickAt,bObjectConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU,18,0,
+FB_E4_PickPlace,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickPlace.TcPOU,11,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_PickPlace,bPartFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickPlace.TcPOU,16,0,
+FB_E4_PickPlace,bPartHeld,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickPlace.TcPOU,16,0,
+FB_E4_PlaceAt,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PlaceAt.TcPOU,11,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_PlaceAt,bPartFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PlaceAt.TcPOU,16,0,
+FB_E4_PlaceAt,bPartHeld,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PlaceAt.TcPOU,16,0,
+FB_E4_PressButton,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU,11,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_PressButton,bConditionFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU,12,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1062: GVL_Skills.S_A_PB.bConditionFeedbackValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1101: GVL_Skills.S_C_PB.bConditionFeedbackValid := GVL_Cell.bSafetyInputsValid;"
+FB_E4_PressButton,bPressed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU,12,6,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1063: GVL_Skills.S_A_PB.bPressed := GVL_Cell.SAFETY_CELL_AlphaSafeButton;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1102: GVL_Skills.S_C_PB.bPressed := GVL_Cell.SAFETY_CELL_CharlieSafeButton;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:135: Robot := _bindings.pAlpha^, bPressed := Feedback.bAlphaButton,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:159: Robot := _bindings.pAlpha^, bPressed := Feedback.bAlphaButton,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:117: Robot := _bindings.pCharlie^, bPressed := Feedback.bCharlieButton,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:133: Robot := _bindings.pCharlie^, bPressed := Feedback.bCharlieButton,"
+FB_E4_PressButton,bRetractPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU,12,5,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:301: _bindings.pA_Press^.bRetractPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:341: _bindings.pA_Press^.bRetractPermitted := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_DemoBase.TcPOU:115: Press.bRetractPermitted := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:190: _bindings.pC_Press^.bRetractPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:230: _bindings.pC_Press^.bRetractPermitted := FALSE;"
+FB_E4_PressButton,bHoldPermitted,TRUE,ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU,13,3,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:340: <ST><![CDATA[_bindings.pA_Press^.bHoldPermitted := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_DemoBase.TcPOU:114: Press.bHoldPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:229: <ST><![CDATA[_bindings.pC_Press^.bHoldPermitted := FALSE;"
+FB_E4_Unstack,bApplicationPermit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Unstack.TcPOU,11,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_E4_Unstack,bSearchSensorValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Unstack.TcPOU,13,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1087: GVL_Skills.S_C_FZ.bSearchSensorValid := GVL_Cell.bSearchSensorValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1115: GVL_Skills.S_C_US.bSearchSensorValid := GVL_Cell.bSearchSensorValid;"
+FB_E4_Unstack,bObjectDetected,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Unstack.TcPOU,13,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1088: GVL_Skills.S_C_FZ.bObjectDetected := GVL_Cell.bSearchSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1116: GVL_Skills.S_C_US.bObjectDetected := GVL_Cell.bSearchSensor;"
+FB_E4_Unstack,bSearchRetractPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Unstack.TcPOU,13,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:195: _bindings.pC_Unstack^.bSearchRetractPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:342: _bindings.pC_Unstack^.bSearchRetractPermitted := FALSE;"
+FB_D1_Device,bEnabled,TRUE,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Device/FB_D1_Device.TcPOU,11,6,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Device/FB_D1_Device.TcPOU:79: HMI_DEVICE_S.bEnabled := DeviceEnabled();
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Alpha.TcGVL:20: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Cell.TcGVL:11: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Charlie.TcGVL:22: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Delta.TcGVL:23: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Foxtrott.TcGVL:23: bEnabled := TRUE,"
+FB_D2_MotionDevice,bEnableJog,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU,16,0,
+FB_D2_MotionDevice,bApplicationMotionPermit,TRUE,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU,18,14,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:975: GVL_Alpha.UR_ALPHA.bApplicationMotionPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive AND GVL_Cell.SAFETY_CELL_DoorClosedSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:979: GVL_Delta.AXIS_DELTA.bApplicationMotionPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive AND GVL_Cell.SAFETY_CELL_DoorClosedSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:983: GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive AND GVL_Cell.SAFETY_CELL_DoorClosedSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:987: GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive AND GVL_Cell.SAFETY_CELL_DoorClosedSensor;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:142: _bindings.pCharlie^.bApplicationMotionPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:143: _bindings.pFoxtrott^.bApplicationMotionPermit := bApplicationPermit AND Still(_bindings.pCharlie^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:67: Bindings.pCharlie^.bApplicationMotionPermit := Bindings.pCharlie^.bApplicationMotionPermit
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:69: Bindings.pFoxtrott^.bApplicationMotionPermit := Bindings.pFoxtrott^.bApplicationMotionPermit
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:75: Bindings.pCharlie^.bApplicationMotionPermit := Bindings.pCharlie^.bApplicationMotionPermit AND depotPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:76: Bindings.pFoxtrott^.bApplicationMotionPermit := Bindings.pFoxtrott^.bApplicationMotionPermit AND depotPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:82: Bindings.pCharlie^.bApplicationMotionPermit := Bindings.pCharlie^.bApplicationMotionPermit
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:84: Bindings.pFoxtrott^.bApplicationMotionPermit := Bindings.pFoxtrott^.bApplicationMotionPermit
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:90: Bindings.pAlpha^.bApplicationMotionPermit := Bindings.pAlpha^.bApplicationMotionPermit AND handoverPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:91: Bindings.pDelta^.bApplicationMotionPermit := Bindings.pDelta^.bApplicationMotionPermit AND handoverPermit;"
+FB_D4_Manipulator,bPhysicalToolConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU,9,1,ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU:493: HMI_MANIPULATOR_S.bPhysicalToolConfirmed := bPhysicalToolConfirmed;
+FB_D2_Tool,bTCPConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D2_Tool.TcPOU,13,0,
+FB_D2_Tool,bToolFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D2_Tool.TcPOU,14,0,
+FB_D3_Gripper,bActuationPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU,8,0,
+FB_D3_Gripper,bGripFeedback,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU,9,0,
+FB_D3_Gripper,bReleaseFeedback,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU,10,0,
+FB_D3_Gripper,bActuatorStopped,FALSE (implicit),ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU,11,0,
+FB_0_Component,bHmiManualExecutionAllowed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU,26,26,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:105: GVL_Skills.S_A_Drop.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:110: GVL_Skills.S_A_LM.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:115: GVL_Skills.S_A_P.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:120: GVL_Skills.S_A_Pick.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:126: GVL_Skills.S_A_PP.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:131: GVL_Skills.S_A_PB.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:136: GVL_Skills.S_A_Place.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:141: GVL_Skills.S_A_GoTo.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:151: GVL_Skills.S_C_CT.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:156: GVL_Skills.S_C_Drop.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:161: GVL_Skills.S_C_FZ.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:166: GVL_Skills.S_C_Pick.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:171: GVL_Skills.S_C_PP.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:176: GVL_Skills.S_C_PB.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:181: GVL_Skills.S_C_Place.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:186: GVL_Skills.S_C_GoTo.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:191: GVL_Skills.S_C_US.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:196: GVL_Skills.S_D_MT.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:201: GVL_Skills.S_F_MT.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:206: GVL_Skills.S_V_DetectDiscType.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:211: GVL_Processes.P_DEMO.bHmiManualExecutionAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:450: FetchDisc.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:483: DeltaToLoad.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:516: LoadDelta.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:549: Handover.bHmiManualExecutionAllowed := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:582: AlphaPalletize.bHmiManualExecutionAllowed := FALSE;"
+FB_0_Component,bHmiParameterEditingAllowed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU,27,26,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:106: GVL_Skills.S_A_Drop.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:111: GVL_Skills.S_A_LM.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:116: GVL_Skills.S_A_P.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:121: GVL_Skills.S_A_Pick.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:127: GVL_Skills.S_A_PP.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:132: GVL_Skills.S_A_PB.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:137: GVL_Skills.S_A_Place.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:142: GVL_Skills.S_A_GoTo.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:152: GVL_Skills.S_C_CT.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:157: GVL_Skills.S_C_Drop.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:162: GVL_Skills.S_C_FZ.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:167: GVL_Skills.S_C_Pick.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:172: GVL_Skills.S_C_PP.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:177: GVL_Skills.S_C_PB.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:182: GVL_Skills.S_C_Place.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:187: GVL_Skills.S_C_GoTo.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:192: GVL_Skills.S_C_US.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:197: GVL_Skills.S_D_MT.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:202: GVL_Skills.S_F_MT.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:207: GVL_Skills.S_V_DetectDiscType.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:209: GVL_Processes.P_DEMO.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:449: FetchDisc.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:482: DeltaToLoad.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:515: LoadDelta.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:548: Handover.bHmiParameterEditingAllowed := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:581: AlphaPalletize.bHmiParameterEditingAllowed := TRUE;"
+FB_0_Component,bHmiJogHoldEnabled,FALSE (implicit),ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU,28,4,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1037: MOTION.bHmiJogHoldEnabled := bHmiJogHoldEnabled;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1056: SAFETY.bHmiJogHoldEnabled := bHmiJogHoldEnabled;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1075: PM.bHmiJogHoldEnabled := bHmiJogHoldEnabled;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1102: JOG.bHmiJogHoldEnabled := bHmiJogHoldEnabled;"
+FB_0_Component,bHmiSimulation,FALSE (implicit),ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU,29,5,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1036: MOTION.bHmiSimulation := bHmiSimulation;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1055: SAFETY.bHmiSimulation := bHmiSimulation;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1074: PM.bHmiSimulation := bHmiSimulation;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1101: JOG.bHmiSimulation := bHmiSimulation;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A4_Robot_UR.TcPOU:66: UR_COMM.bHmiSimulation := bHmiSimulation;"
+FB_0_Component,bHmiControlEnabled,FALSE,ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU,55,2,"ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU:1112: GetBaseSettings.bHmiControlEnabled := bHmiControlEnabled;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:212: GVL_Cell.SET_CELL.bHmiControlEnabled := TRUE;"
+F_GripperStateMatches,bExpectedGrip,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/POUs/Results/F_GripperStateMatches.TcPOU,7,0,
+F_GripperStateMatches,bHasGripFeedback,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/POUs/Results/F_GripperStateMatches.TcPOU,8,5,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:16: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:24: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:31: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:45: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:53: bHasGripFeedback := FALSE,"
+F_GripperStateMatches,bHasReleaseFeedback,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/POUs/Results/F_GripperStateMatches.TcPOU,9,5,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:17: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:25: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:32: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:46: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:54: bHasReleaseFeedback := FALSE"
+FB_1_Cell,bMotionFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU,9,2,"ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:815: HMI_CELL_S.bMotionFeedbackValid := bMotionFeedbackValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:960: GVL_Cell.CELL.bMotionFeedbackValid := a.bFeedbackValid AND d.bFeedbackValid"
+FB_1_Cell,bMotionActive,FALSE (implicit),ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU,10,2,"ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:814: HMI_CELL_S.bMotionActive := bMotionActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:962: GVL_Cell.CELL.bMotionActive := a.bMoving OR d.bMoving OR c.bMoving OR f.bMoving"
+FB_A0_Transport_Beckhoff,bHardwareEnabled,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU,11,0,
+FB_A0_Transport_Beckhoff,bPowerEnable,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU,12,0,
+FB_A0_Transport_Beckhoff,bRemoteAuthority,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU,13,0,
+FB_A0_Transport_Beckhoff,bNativeFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU,14,0,
+FB_A0_Transport_Beckhoff,bResetPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU,16,1,ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:818: HMI_CELL_S.bResetPermitted := NOT _stopping AND NOT _resetting AND NOT _modePending AND NOT _anyActive AND
+FB_A0_Transport_Beckhoff,bControllerDisabledConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU,17,0,
+FB_A0_Transport_Beckhoff,bHomedFeedback,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU,18,0,
+FB_A0_Transport_Xenax,bHardwareEnabled,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,11,0,
+FB_A0_Transport_Xenax,bPowerEnable,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,12,0,
+FB_A0_Transport_Xenax,bMotionPermitted,TRUE,ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,13,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:786: <ST><![CDATA[GVL_Charlie.TRANSPORT_MECADEMIC.bMotionPermitted := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:813: <ST><![CDATA[GVL_Foxtrott.TRANSPORT_XENAX.bMotionPermitted := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;"
+FB_A0_Transport_Xenax,bRemoteAuthority,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,14,0,
+FB_A0_Transport_Xenax,bNativeFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,15,0,
+FB_A0_Transport_Xenax,bResetPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,17,1,ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:818: HMI_CELL_S.bResetPermitted := NOT _stopping AND NOT _resetting AND NOT _modePending AND NOT _anyActive AND
+FB_A0_Transport_Xenax,bControllerDisabledConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,18,0,
+FB_A0_Transport_Xenax,bHomedFeedback,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU,19,0,
+FB_A0_Transport_Baumer,bHardwareEnabled,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Camera/FB_A0_Transport_Baumer.TcPOU,23,0,
+FB_A0_Transport_Baumer,bExclusiveTriggerControl,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Camera/FB_A0_Transport_Baumer.TcPOU,24,0,
+FB_A0_Transport_Baumer,bRemoteAuthority,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Camera/FB_A0_Transport_Baumer.TcPOU,25,0,
+FB_A0_Transport_Baumer,bResetPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Camera/FB_A0_Transport_Baumer.TcPOU,26,1,ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:818: HMI_CELL_S.bResetPermitted := NOT _stopping AND NOT _resetting AND NOT _modePending AND NOT _anyActive AND
+FB_A3_NativeCameraAdapter,bTransportBound,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A3_NativeCameraAdapter.TcPOU,8,5,"ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A4_Robot_UR.TcPOU:55: UR_COMM.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:256: GVL_Cameras.COMM_VERISENS.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:304: GVL_Charlie.COMM_MECADEMIC.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:339: GVL_Delta.COMM_BECKHOFF.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:374: GVL_Foxtrott.COMM_XENAX.bTransportBound := TRUE;"
+FB_A3_NativeCameraAdapter,bNativeResetSupported,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A3_NativeCameraAdapter.TcPOU,11,0,
+FB_A3_NativeCameraAdapter,bManualConditionConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A3_NativeCameraAdapter.TcPOU,12,0,
+FB_A3_NativeCameraAdapter,bNativeUnlockSupported,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A3_NativeCameraAdapter.TcPOU,13,0,
+FB_A3_NativeCameraAdapter,bNativeSafetyRestartSupported,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A3_NativeCameraAdapter.TcPOU,14,0,
+FB_A4_NativeUnitAdapter,bTransportBound,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A4_NativeUnitAdapter.TcPOU,8,5,"ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A4_Robot_UR.TcPOU:55: UR_COMM.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:256: GVL_Cameras.COMM_VERISENS.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:304: GVL_Charlie.COMM_MECADEMIC.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:339: GVL_Delta.COMM_BECKHOFF.bTransportBound := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:374: GVL_Foxtrott.COMM_XENAX.bTransportBound := TRUE;"
+FB_A4_NativeUnitAdapter,bNativeResetSupported,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A4_NativeUnitAdapter.TcPOU,12,0,
+FB_A4_NativeUnitAdapter,bManualConditionConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A4_NativeUnitAdapter.TcPOU,13,0,
+FB_A4_NativeUnitAdapter,bNativeUnlockSupported,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A4_NativeUnitAdapter.TcPOU,14,0,
+FB_A4_NativeUnitAdapter,bNativeSafetyRestartSupported,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Native/FB_A4_NativeUnitAdapter.TcPOU,15,0,
+FB_A0_Transport_Mecademic,bJointFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,6,4,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F3_UnitCommunication.TcPOU:241: _motion.bJointFeedbackValid := _motion.bJointFeedbackValid AND _motion.bFeedbackValid;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:768: stMotionStatus.bJointFeedbackValid := FALSE;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU:493: stFeedback.stMotion.bJointFeedbackValid := bJointFeedbackValid AND stFeedback.stMotion.bFeedbackValid AND F_IsFinite(REAL_TO_LREAL(rInJoint1)) AND F_IsFinite(REAL_TO_LREAL(rInJoint2)) AND F_IsFinite(REAL_TO_LREAL(rInJoint3)) AND F_IsFinite(REAL_TO_LREAL(rInJoint4)) AND F_IsFinite(REAL_TO_LREAL(rInJoint5)) AND F_IsFinite(REAL_TO_LREAL(rInJoint6));
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:491: stFeedback.stMotion.bJointFeedbackValid := _valid AND (F_IsFinite(_rtde.aActualQ[0]) AND F_IsFinite(_rtde.aActualQ[1]) AND F_IsFinite(_rtde.aActualQ[2]) AND F_IsFinite(_rtde.aActualQ[3]) AND F_IsFinite(_rtde.aActualQ[4]) AND F_IsFinite(_rtde.aActualQ[5]));"
+FB_A0_Transport_Mecademic,bHardwareEnabled,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,12,0,
+FB_A0_Transport_Mecademic,bRemoteAuthority,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,13,0,
+FB_A0_Transport_Mecademic,bMotionPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,14,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:786: <ST><![CDATA[GVL_Charlie.TRANSPORT_MECADEMIC.bMotionPermitted := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:813: <ST><![CDATA[GVL_Foxtrott.TRANSPORT_XENAX.bMotionPermitted := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;"
+FB_A0_Transport_Mecademic,bResetPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,15,1,ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:818: HMI_CELL_S.bResetPermitted := NOT _stopping AND NOT _resetting AND NOT _modePending AND NOT _anyActive AND
+FB_A0_Transport_Mecademic,bActivateRequest,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,16,0,
+FB_A0_Transport_Mecademic,bDeactivateRequest,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,17,0,
+FB_A0_Transport_Mecademic,bResumeEmptyQueueRequest,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,18,0,
+FB_A0_Transport_Mecademic,bInProcessDataValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,19,0,
+FB_A0_Transport_Mecademic,bInBusy,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,21,0,
+FB_A0_Transport_Mecademic,bInActivated,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,21,0,
+FB_A0_Transport_Mecademic,bInHomed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,21,0,
+FB_A0_Transport_Mecademic,bInCollision,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,21,3,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU:1307: HMI_JOG_S.bInCollision := bInCollision;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:904: JOG.bInCollision := HMI_MOTIONDEVICE_S.stUnitStatus.bInCollision;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU:475: stFeedback.stUnit.bInCollision       := bInCollision;"
+FB_A0_Transport_Mecademic,bInWorkZone,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,21,0,
+FB_A0_Transport_Mecademic,bInMonitoringMode,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,21,0,
+FB_A0_Transport_Mecademic,bInPaused,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,23,0,
+FB_A0_Transport_Mecademic,bInEob,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,23,0,
+FB_A0_Transport_Mecademic,bInEom,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,23,0,
+FB_A0_Transport_Mecademic,bInCleared,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,23,0,
+FB_A0_Transport_Mecademic,bInExcessiveTorque,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,23,0,
+FB_A0_Transport_Mecademic,bInEStop,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,24,0,
+FB_A0_Transport_Mecademic,bInPStop2,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,24,0,
+FB_A0_Transport_Mecademic,bInConnectionDropped,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,24,0,
+FB_A0_Transport_Mecademic,bInResetReady,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,24,0,
+FB_A0_Transport_Mecademic,bInVMotorOn,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,24,0,
+FB_A0_Transport_Mecademic,bVelocityFeedbackValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,29,0,
+FB_A0_Transport_Mecademic,bUseExplicitVelocityMode,TRUE,ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,36,0,
+FB_A0_Transport_Mecademic,bTCPConfigurationPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU,37,0,
+FB_A0_Transport_UR,bHardwareEnabled,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,15,0,
+FB_A0_Transport_UR,bMotionPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,16,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:786: <ST><![CDATA[GVL_Charlie.TRANSPORT_MECADEMIC.bMotionPermitted := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:813: <ST><![CDATA[GVL_Foxtrott.TRANSPORT_XENAX.bMotionPermitted := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;"
+FB_A0_Transport_UR,bToolOutputConfigurationPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,17,0,
+FB_A0_Transport_UR,bExclusiveProgramControl,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,18,0,
+FB_A0_Transport_UR,bPowerOnRequest,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,19,0,
+FB_A0_Transport_UR,bBrakeReleaseRequest,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,20,0,
+FB_A0_Transport_UR,bPowerOffRequest,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,21,0,
+FB_A0_Transport_UR,bResetPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,22,1,ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:818: HMI_CELL_S.bResetPermitted := NOT _stopping AND NOT _resetting AND NOT _modePending AND NOT _anyActive AND
+FB_A0_Transport_UR,bUnlockPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,23,0,
+FB_A0_Transport_UR,bSafetyRestartPermitted,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,24,0,
+FB_A0_Transport_UR,bManualConditionConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU,25,0,
+FB_A0_UR_Dashboard,bConnect,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,24,4,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU:1988: HMI_COMMUNICATION_C.bConnect := FALSE;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:140: _dashboard(sRobotIP := Read_sRobotIP(), bConnect := _connected AND _enabled);
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU:451: bConnect        := TRUE;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU:479: bConnect        := FALSE;"
+FB_A0_UR_Dashboard,bLoadProgram,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,27,0,
+FB_A0_UR_Dashboard,bPlay,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,30,0,
+FB_A0_UR_Dashboard,bStop,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,31,4,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU:1343: HMI_JOG_C.bStop := FALSE;
+ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU:962: HMI_COMPONENT_C.bStop := FALSE;
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:855: HMI_CELL_C.bStop := FALSE;
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:975: HMI_COMPONENT_C.bStop := FALSE;"
+FB_A0_UR_Dashboard,bPause,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,32,2,"ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU:1087: HMI_EXECUTABLE_V2_C.bPause := FALSE;
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:856: HMI_CELL_C.bPause := FALSE;"
+FB_A0_UR_Dashboard,bQuit,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,33,0,
+FB_A0_UR_Dashboard,bShutdown,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,34,0,
+FB_A0_UR_Dashboard,bRunning,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,35,1,ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:811: HMI_CELL_S.bRunning := _anyActive;
+FB_A0_UR_Dashboard,bRobotMode,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,36,0,
+FB_A0_UR_Dashboard,bGetLoadedProgram,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,37,0,
+FB_A0_UR_Dashboard,bIsProgramSaved,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,39,0,
+FB_A0_UR_Dashboard,bProgramState,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,40,0,
+FB_A0_UR_Dashboard,bSetOperationalMode,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,42,0,
+FB_A0_UR_Dashboard,bGetOperationalMode,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,44,0,
+FB_A0_UR_Dashboard,bClearOperationalMode,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,45,0,
+FB_A0_UR_Dashboard,bPowerOn,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,47,0,
+FB_A0_UR_Dashboard,bPowerOff,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,48,0,
+FB_A0_UR_Dashboard,bBrakeRelease,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU,49,0,
+FB_A0_UR_RTDE,bEnable,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU,21,4,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:915: IF SET_MD <> 0 THEN JOG.bEnable := SET_MD^.bEnableJog;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:916: ELSE JOG.bEnable := bEnableJog; END_IF
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:141: _rtde(sRobotIP := Read_sRobotIP(), bEnable := _connected AND _enabled, fFrequency := 10.0, bEnableInputs := FALSE);
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:187: bEnable  := _valid AND _dashboard.bConnected AND bMotionPermitted AND bExclusiveProgramControl"
+FB_A0_UR_RTDE,bSendInputs,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU,25,0,
+FB_A0_UR_RTDE,bPause,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU,26,2,"ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU:1087: HMI_EXECUTABLE_V2_C.bPause := FALSE;
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:856: HMI_CELL_C.bPause := FALSE;"
+FB_A0_UR_RTDE,bResume,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU,27,1,ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU:1088: HMI_EXECUTABLE_V2_C.bResume := FALSE;
+FB_A0_UR_RTDE,bEnableInputs,FALSE,ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU,31,1,"ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:141: _rtde(sRobotIP := Read_sRobotIP(), bEnable := _connected AND _enabled, fFrequency := 10.0, bEnableInputs := FALSE);"
+FB_A0_UR_Script,bEnable,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Script.TcPOU,21,4,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:915: IF SET_MD <> 0 THEN JOG.bEnable := SET_MD^.bEnableJog;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:916: ELSE JOG.bEnable := bEnableJog; END_IF
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:141: _rtde(sRobotIP := Read_sRobotIP(), bEnable := _connected AND _enabled, fFrequency := 10.0, bEnableInputs := FALSE);
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:187: bEnable  := _valid AND _dashboard.bConnected AND bMotionPermitted AND bExclusiveProgramControl"
+F_Meca_ConvertPose,bToNative,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/F_Meca_ConvertPose.TcPOU,8,0,
+F_UR_CommandFeedback,bFresh,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/F_UR_CommandFeedback.TcPOU,7,0,
+F_UR_CommandFeedback,bActive,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/F_UR_CommandFeedback.TcPOU,8,11,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU:1109: nativeError.bActive := TRUE;
+ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_F1_Feature.TcPOU:97: HMI_FEATURE_S.bActive := GetState() = E_ComponentState.EXECUTING;
+ROBITF_Library/TwinCAT Project1/CORE/POUs/Diagnostics/FB_U_Messenger.TcPOU:288: _entries[idx].bActive                                                       := TRUE;
+ROBITF_Library/TwinCAT Project1/CORE/POUs/Diagnostics/FB_U_Messenger.TcPOU:632: _entries[nIndex].bActive := FALSE;
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:730: ReadEntry.bActive := (componentStatus.eState = E_ComponentState.STARTING) OR (componentStatus.eState = E_ComponentState.EXECUTING) OR
+ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU:779: entry.bActive := ExecutionIsActive(ex) OR ((i = _activeProcess) AND NOT ex.bValid);
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU:332: stFeedback.stFeedback.aNativeErrors[1].bActive := TRUE;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU:408: stFeedback.stFeedback.aNativeErrors[1].bActive                              := TRUE;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Camera/FB_A0_Transport_Baumer.TcPOU:268: stFeedback.stFeedback.aNativeErrors[1].bActive := TRUE;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU:547: stFeedback.stFeedback.aNativeErrors[_errorCount].bActive  := TRUE;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:546: stFeedback.stFeedback.aNativeErrors[_errorCount].bActive  := TRUE;"
+F_UR_CommandFeedback,bIdle,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/F_UR_CommandFeedback.TcPOU,14,0,
+FB_A4_Gripper_PLC,bOutputMappingEnabled,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Tool/FB_A4_Gripper_PLC.TcPOU,8,0,
+FB_A4_Gripper_PLC,bInitialOutputValid,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Tool/FB_A4_Gripper_PLC.TcPOU,9,0,
+FB_A4_Gripper_PLC,bInitialOutputLevel,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Tool/FB_A4_Gripper_PLC.TcPOU,10,0,
+FB_A4_Gripper_Robot,bNativeConfigured,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Tool/FB_A4_Gripper_Robot.TcPOU,11,0,
+FB_A5_Gripper_Gimatic,bToolOutputConfigurationConfirmed,FALSE (implicit),ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Tool/FB_A5_Gripper_Gimatic.TcPOU,8,0,
+ST_Command_Settings,bValue,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Commander/ST_Command_Settings.TcDUT,24,11,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU:664: IF _native.bValueValid THEN _result.bValue := _native.bValue;
+ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU:675: cmd.stSettings.bValue       := TRUE;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:1601: resolved.stSettings.bValue := FALSE;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:2961: cmd.stSettings.bValue := Param.bValue;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU:2964: cmd.stSettings.bValue := Param.bValue;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Robot.TcPOU:101: resolved.stSettings.bValue := FALSE;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU:279: cmd.stSettings.bValue := FALSE;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU:297: cmd.stSettings.bValue   := TRUE;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU:573: param.bValue := bValue;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU:230: stFeedback.stCommand.bValue      := _rtde.nBAResult = 1;
+ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Tool/FB_A4_Gripper_Robot.TcPOU:135: _command.stSettings.bValue := bGripTarget = GetAppliedGripLevel();"
+ST_Settings_Base,bHmiControlEnabled,FALSE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Base.TcDUT,9,2,"ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU:1112: GetBaseSettings.bHmiControlEnabled := bHmiControlEnabled;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:212: GVL_Cell.SET_CELL.bHmiControlEnabled := TRUE;"
+ST_Settings_Comm,bEnableAutomaticErrorRecovery,FALSE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Comm.TcDUT,18,1,ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU:2040: ELSE GetCommunicationSettings := _commConfig; GetCommunicationSettings.bEnableAutomaticErrorRecovery := bEnableAutomaticErrorRecovery; END_IF
+ST_Settings_Comm_Mecademic,bUseExplicitVelocityMode,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Comm_Mecademic.TcDUT,10,0,
+ST_Settings_Device,bEnabled,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Device.TcDUT,6,6,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Device/FB_D1_Device.TcPOU:79: HMI_DEVICE_S.bEnabled := DeviceEnabled();
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Alpha.TcGVL:20: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Cell.TcGVL:11: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Charlie.TcGVL:22: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Delta.TcGVL:23: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Foxtrott.TcGVL:23: bEnabled := TRUE,"
+ST_Settings_Gripper_Skill,bGrip,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Gripper_Skill.TcDUT,6,3,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU:240: GetSkillGripperStatus.bGrip := bToolFeedbackValid AND bGripTarget;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU:243: GetSkillGripperStatus.bGrip := bToolFeedbackValid AND HasGripFeedback() AND bGripFeedback
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU:411: HMI_GRIPPER_C.bGrip := FALSE;"
+ST_Settings_Gripper_Skill,bRelease,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Gripper_Skill.TcDUT,7,3,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU:241: GetSkillGripperStatus.bRelease := bToolFeedbackValid AND NOT bGripTarget;
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU:245: GetSkillGripperStatus.bRelease := bToolFeedbackValid AND HasReleaseFeedback() AND bReleaseFeedback
+ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU:412: HMI_GRIPPER_C.bRelease := FALSE;"
+ST_Settings_MotionDevice,bEnableJog,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_MotionDevice.TcDUT,8,0,
+ST_Settings_MotionLimits,bAxis,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_MotionLimits.TcDUT,6,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Delta.TcGVL:31: bAxis := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Foxtrott.TcGVL:31: bAxis := TRUE,"
+ST_Settings_MotionLimits,bEnforceAxis,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_MotionLimits.TcDUT,7,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Delta.TcGVL:32: bEnforceAxis := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Foxtrott.TcGVL:32: bEnforceAxis := TRUE,"
+ST_Settings_MotionLimits,bEnforceJoints,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_MotionLimits.TcDUT,14,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Alpha.TcGVL:31: bEnforceJoints := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Charlie.TcGVL:32: bEnforceJoints := FALSE,"
+ST_Settings_MotionLimits,bEnforceCartesian,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_MotionLimits.TcDUT,17,0,
+ST_Settings_PointManager,bAutoLoad,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_PointManager.TcDUT,8,0,
+ST_Settings_PointManager,bAutoPersist,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_PointManager.TcDUT,9,0,
+ST_Settings_Robot,bUseInstallationPose,FALSE (implicit),ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Robot.TcDUT,7,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Alpha.TcGVL:60: bUseInstallationPose := TRUE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Charlie.TcGVL:61: bUseInstallationPose := TRUE"
+ST_Settings_Tool,bGripLevel,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Tool.TcDUT,7,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:15: bGripLevel := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:44: bGripLevel := FALSE,"
+ST_Settings_Tool,bHasGripFeedback,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Tool.TcDUT,12,5,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:16: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:24: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:31: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:45: bHasGripFeedback := FALSE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:53: bHasGripFeedback := FALSE,"
+ST_Settings_Tool,bHasReleaseFeedback,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Tool.TcDUT,13,5,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:17: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:25: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:32: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:46: bHasReleaseFeedback := FALSE
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Tools.TcGVL:54: bHasReleaseFeedback := FALSE"
+ST_Settings_Tool,bHasPartFeedback,TRUE,ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Tool.TcDUT,14,0,
+ST_Settings_Cell,bEnabled,TRUE,ROBITF_Library/TwinCAT Project1/CELL/DUTs/ST_Settings_Cell.TcDUT,5,6,"ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Device/FB_D1_Device.TcPOU:79: HMI_DEVICE_S.bEnabled := DeviceEnabled();
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Alpha.TcGVL:20: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Cell.TcGVL:11: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Charlie.TcGVL:22: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Delta.TcGVL:23: bEnabled := TRUE,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/GVLs/GVL_Foxtrott.TcGVL:23: bEnabled := TRUE,"
+FB_P_DemoBase,bApplicationPermit,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_DemoBase.TcPOU,8,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_Process_Demo,bApplicationPermit,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU,12,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_App_GoTo,bApplicationPermit,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_GoTo.TcPOU,10,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_App_MoveTo,bApplicationPermit,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_MoveTo.TcPOU,10,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_App_PressButton,bApplicationPermit,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_PressButton.TcPOU,11,27,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:834: GVL_Processes.P_DEMO.bApplicationPermit := GVL_Cell.bSafetyInputsValid
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1039: GVL_Skills.S_A_Drop.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1043: GVL_Skills.S_A_LM.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1052: GVL_Skills.S_A_Pick.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1057: GVL_Skills.S_A_PP.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1061: GVL_Skills.S_A_PB.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1068: GVL_Skills.S_A_Place.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1072: GVL_Skills.S_A_GoTo.bApplicationPermit := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1078: GVL_Skills.S_C_CT.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1082: GVL_Skills.S_C_Drop.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1086: GVL_Skills.S_C_FZ.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1092: GVL_Skills.S_C_Pick.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1096: GVL_Skills.S_C_PP.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1100: GVL_Skills.S_C_PB.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1107: GVL_Skills.S_C_Place.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1111: GVL_Skills.S_C_GoTo.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1114: GVL_Skills.S_C_US.bApplicationPermit := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1120: GVL_Skills.S_D_MT.bApplicationPermit := GVL_Delta.AXIS_DELTA.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1123: GVL_Skills.S_F_MT.bApplicationPermit := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1126: GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:145: _bindings.pC_Pick^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:146: _bindings.pC_Unstack^.bApplicationPermit := bApplicationPermit AND Still(_bindings.pFoxtrott^);
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:382: FetchDisc.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:384: DeltaToLoad.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:386: LoadDelta.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:388: Handover.bApplicationPermit := bApplicationPermit;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:390: AlphaPalletize.bApplicationPermit := bApplicationPermit;"
+FB_App_PressButton,bConditionFeedbackValid,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_PressButton.TcPOU,12,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1062: GVL_Skills.S_A_PB.bConditionFeedbackValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1101: GVL_Skills.S_C_PB.bConditionFeedbackValid := GVL_Cell.bSafetyInputsValid;"
+FB_App_PressButton,bPressed,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_PressButton.TcPOU,12,6,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1063: GVL_Skills.S_A_PB.bPressed := GVL_Cell.SAFETY_CELL_AlphaSafeButton;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:1102: GVL_Skills.S_C_PB.bPressed := GVL_Cell.SAFETY_CELL_CharlieSafeButton;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:135: Robot := _bindings.pAlpha^, bPressed := Feedback.bAlphaButton,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:159: Robot := _bindings.pAlpha^, bPressed := Feedback.bAlphaButton,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:117: Robot := _bindings.pCharlie^, bPressed := Feedback.bCharlieButton,
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:133: Robot := _bindings.pCharlie^, bPressed := Feedback.bCharlieButton,"
+FB_App_PressButton,bRetractPermitted,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_PressButton.TcPOU,12,5,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:301: _bindings.pA_Press^.bRetractPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:341: _bindings.pA_Press^.bRetractPermitted := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_DemoBase.TcPOU:115: Press.bRetractPermitted := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:190: _bindings.pC_Press^.bRetractPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:230: _bindings.pC_Press^.bRetractPermitted := FALSE;"
+FB_App_PressButton,bHoldPermitted,TRUE,ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_PressButton.TcPOU,13,3,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_CharlieFetchDisc.TcPOU:340: <ST><![CDATA[_bindings.pA_Press^.bHoldPermitted := FALSE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_DemoBase.TcPOU:114: Press.bHoldPermitted := TRUE;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_HandoverDeltaToAlpha.TcPOU:229: <ST><![CDATA[_bindings.pC_Press^.bHoldPermitted := FALSE;"
+FB_App_PressButton,bUseExplicitApproach,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Skills/FB_App_PressButton.TcPOU,25,1,ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Procedures/FB_P_DemoBase.TcPOU:113: Press.bUseExplicitApproach := TRUE;
+ST_DemoFeedback,bInputsValid,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/DUTs/ST_DemoFeedback.TcDUT,6,7,"ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU:179: HMI_ROBOTSAFETY_S.bInputsValid := bInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:24: GVL_Processes.P_DEMO.Feedback.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:829: GVL_Processes.P_DEMO.Feedback.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:972: GVL_Alpha.UR_ALPHA.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:976: GVL_Delta.AXIS_DELTA.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:980: GVL_Charlie.MECA_CHARLIE.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:984: GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;"
+ST_DemoFeedback,bAlphaDocked,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/DUTs/ST_DemoFeedback.TcDUT,7,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:27: GVL_Processes.P_DEMO.Feedback.bAlphaDocked := GVL_Cell.bAlphaDocked;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:832: GVL_Processes.P_DEMO.Feedback.bAlphaDocked := GVL_Cell.bAlphaDocked;"
+ST_DemoFeedback,bAlphaButton,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/DUTs/ST_DemoFeedback.TcDUT,8,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:25: GVL_Processes.P_DEMO.Feedback.bAlphaButton := GVL_Cell.SAFETY_CELL_AlphaSafeButton;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:830: GVL_Processes.P_DEMO.Feedback.bAlphaButton := GVL_Cell.SAFETY_CELL_AlphaSafeButton;"
+ST_DemoFeedback,bCharlieButton,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/DUTs/ST_DemoFeedback.TcDUT,9,2,"ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:26: GVL_Processes.P_DEMO.Feedback.bCharlieButton := GVL_Cell.SAFETY_CELL_CharlieSafeButton;
+ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/MAIN.TcPOU:831: GVL_Processes.P_DEMO.Feedback.bCharlieButton := GVL_Cell.SAFETY_CELL_CharlieSafeButton;"
+ST_DemoFeedback,bStateReconciled,FALSE (implicit),ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/DUTs/ST_DemoFeedback.TcDUT,12,1,ROBITF_Application/ROBITF_APP/ROBITF_APP/RUNTIME/POUs/Processes/FB_Process_Demo.TcPOU:295: Feedback.bStateReconciled := FALSE;

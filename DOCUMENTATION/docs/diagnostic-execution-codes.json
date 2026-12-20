@@ -1,0 +1,792 @@
+[
+  {
+    "component": "FB_E1_Executable",
+    "code": 31000,
+    "reason": "No execution implementation provided"
+  },
+  {
+    "component": "FB_E1_Executable",
+    "code": 31001,
+    "reason": "No recovery implementation provided"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31002,
+    "reason": "Invalid child registration or sequence capacity exceeded"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31003,
+    "reason": "Accepted child has no usable execution identity"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31004,
+    "reason": "Registered child status unavailable or ownership mismatch"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31005,
+    "reason": "Unable to allocate child control request"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31006,
+    "reason": "Sequence continuation is no longer permitted"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31007,
+    "reason": "Sequence completion requested with unresolved executions"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31008,
+    "reason": "Recovery cleanup not confirmed; resources retained"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31009,
+    "reason": "Step replay not permitted after cleanup"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31010,
+    "reason": "Checkpoint conditions not confirmed"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31011,
+    "reason": "Attempt counter exhausted"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31012,
+    "reason": "Recovery requires explicit continuation step"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31013,
+    "reason": "No valid sequence recovery mode"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31014,
+    "reason": "Child request was not registered in its submission scan"
+  },
+  {
+    "component": "FB_E2_Sequence",
+    "code": 31015,
+    "reason": "Child request was not registered in its submission scan"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31016,
+    "reason": "Tool change motion request unavailable"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31017,
+    "reason": "Tool change permit lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31018,
+    "reason": "Tool change step timeout"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31019,
+    "reason": "Old tool confirmation lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31020,
+    "reason": "Changer standstill lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31021,
+    "reason": "Mounted tool evidence lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31022,
+    "reason": "TCP request unavailable"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31023,
+    "reason": "Mounted tool evidence lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31024,
+    "reason": "New tool or TCP evidence lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31025,
+    "reason": "Tool requires independent recovery"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31026,
+    "reason": "New tool is faulted"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31027,
+    "reason": "New tool or TCP evidence lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31028,
+    "reason": "New tool or TCP evidence lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31029,
+    "reason": "New tool start failed"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31030,
+    "reason": "New tool activation not confirmed"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31031,
+    "reason": "New tool confirmation lost"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31032,
+    "reason": "Unknown tool change step"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31033,
+    "reason": "Tool binding missing"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31034,
+    "reason": "Tool lifecycle ID exhausted"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31035,
+    "reason": "Invalid tool lifecycle request"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31036,
+    "reason": "Tool lifecycle request rejected"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31037,
+    "reason": "Tool lifecycle result unavailable"
+  },
+  {
+    "component": "FB_E4_ChangeTool",
+    "code": 31038,
+    "reason": "Tool lifecycle failed"
+  },
+  {
+    "component": "FB_E4_DetectColor",
+    "code": 31039,
+    "reason": "Camera submission unavailable"
+  },
+  {
+    "component": "FB_E4_DetectColor",
+    "code": 31040,
+    "reason": "Camera request unavailable"
+  },
+  {
+    "component": "FB_E4_DetectColor",
+    "code": 31041,
+    "reason": "Measurement response unavailable"
+  },
+  {
+    "component": "FB_E4_DetectColor",
+    "code": 31042,
+    "reason": "Camera application permission lost"
+  },
+  {
+    "component": "FB_E4_DetectColor",
+    "code": 31043,
+    "reason": "Camera step timeout"
+  },
+  {
+    "component": "FB_E4_DetectColor",
+    "code": 31044,
+    "reason": "Unsupported color classification"
+  },
+  {
+    "component": "FB_E4_DetectColor",
+    "code": 31045,
+    "reason": "Unknown color skill step"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31046,
+    "reason": "Motion submission unavailable"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31047,
+    "reason": "Motion request unavailable"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31048,
+    "reason": "Initial grip/part state not confirmed"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31049,
+    "reason": "Gripper submission unavailable"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31050,
+    "reason": "Gripper request unavailable"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31051,
+    "reason": "Gripper feedback or permission lost"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31052,
+    "reason": "Application permission lost"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31053,
+    "reason": "Skill step timeout"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31054,
+    "reason": "Grip or part feedback lost"
+  },
+  {
+    "component": "FB_E4_DropAt",
+    "code": 31055,
+    "reason": "Unknown skill step"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31056,
+    "reason": "Motion submission unavailable"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31057,
+    "reason": "Motion request unavailable"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31058,
+    "reason": "Search sensor not ready"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31059,
+    "reason": "Search start not stationary"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31060,
+    "reason": "Search submission unavailable"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31061,
+    "reason": "Search request unavailable"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31062,
+    "reason": "Search feedback invalid"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31063,
+    "reason": "Contact cannot be correlated to executing search"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31064,
+    "reason": "Contact target invalid"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31065,
+    "reason": "Contact stop request unavailable"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31066,
+    "reason": "Contact stop rejected"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31067,
+    "reason": "Search limit reached without contact"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31068,
+    "reason": "Contact stop cannot be cleared"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31069,
+    "reason": "Application permission lost"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31070,
+    "reason": "Skill step timeout"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31071,
+    "reason": "Search sensor or mounted tool unavailable"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31072,
+    "reason": "Search retract permission lost"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31073,
+    "reason": "Search sensor already active"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31074,
+    "reason": "Object detected before search"
+  },
+  {
+    "component": "FB_E4_FindObjectZ",
+    "code": 31075,
+    "reason": "Unknown skill step"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31076,
+    "reason": "Landmark permit, docking or tool lost"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31077,
+    "reason": "Active TCP changed"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31078,
+    "reason": "Landmark step timeout"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31079,
+    "reason": "Photo move request unavailable"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31080,
+    "reason": "Photo station standstill lost"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31081,
+    "reason": "Photo TCP feedback invalid"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31082,
+    "reason": "Photo flange pose invalid"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31083,
+    "reason": "Photo station standstill lost"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31084,
+    "reason": "Photo pose changed during acquisition"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31085,
+    "reason": "Camera request unavailable"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31086,
+    "reason": "Camera response not correlated"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31087,
+    "reason": "Landmark telegram or geometry invalid"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31088,
+    "reason": "Landmark approach unavailable"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31089,
+    "reason": "Custom frame rejected"
+  },
+  {
+    "component": "FB_E4_Landmark",
+    "code": 31090,
+    "reason": "Unknown landmark step"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31091,
+    "reason": "PickAt: motion submission unavailable"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31092,
+    "reason": "PickAt: motion request allocation failed"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31093,
+    "reason": "PickAt: gripper submission unavailable"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31094,
+    "reason": "PickAt: gripper request allocation failed"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31095,
+    "reason": "PickAt: application permission lost"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31096,
+    "reason": "PickAt: step timeout"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31097,
+    "reason": "PickAt: released gripper not confirmed"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31098,
+    "reason": "PickAt: released gripper not confirmed"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31099,
+    "reason": "PickAt: gripper feedback or permission lost"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31100,
+    "reason": "PickAt: gripper not released at grip entry"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31101,
+    "reason": "PickAt: grip not confirmed"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31102,
+    "reason": "PickAt: grip lost"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31103,
+    "reason": "PickAt: grip or object lost"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31104,
+    "reason": "PickAt: final grip or object not confirmed"
+  },
+  {
+    "component": "FB_E4_PickAt",
+    "code": 31105,
+    "reason": "PickAt: unknown step"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31106,
+    "reason": "Motion submission unavailable"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31107,
+    "reason": "Motion request unavailable"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31108,
+    "reason": "Initial grip/part state not confirmed"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31109,
+    "reason": "Gripper submission unavailable"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31110,
+    "reason": "Gripper request unavailable"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31111,
+    "reason": "Gripper feedback or permission lost"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31112,
+    "reason": "Application permission lost"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31113,
+    "reason": "Skill step timeout"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31114,
+    "reason": "Grip or part feedback lost"
+  },
+  {
+    "component": "FB_E4_PickPlace",
+    "code": 31115,
+    "reason": "Unknown skill step"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31116,
+    "reason": "Motion submission unavailable"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31117,
+    "reason": "Motion request unavailable"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31118,
+    "reason": "Initial grip/part state not confirmed"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31119,
+    "reason": "Gripper submission unavailable"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31120,
+    "reason": "Gripper request unavailable"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31121,
+    "reason": "Gripper feedback or permission lost"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31122,
+    "reason": "Application permission lost"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31123,
+    "reason": "Skill step timeout"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31124,
+    "reason": "Grip or part feedback lost"
+  },
+  {
+    "component": "FB_E4_PlaceAt",
+    "code": 31125,
+    "reason": "Unknown skill step"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31126,
+    "reason": "Motion submission unavailable"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31127,
+    "reason": "Motion request unavailable"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31128,
+    "reason": "Application permission lost"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31129,
+    "reason": "Skill step timeout"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31130,
+    "reason": "Button hold feedback or permit lost"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31131,
+    "reason": "Retract permission lost"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31132,
+    "reason": "Press feedback invalid"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31133,
+    "reason": "Retract feedback invalid"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31134,
+    "reason": "Unknown skill step"
+  },
+  {
+    "component": "FB_E4_PressButton",
+    "code": 31135,
+    "reason": "Button hold feedback or permit lost while paused"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31136,
+    "reason": "Motion submission unavailable"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31137,
+    "reason": "Motion request unavailable"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31138,
+    "reason": "Search sensor not ready"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31139,
+    "reason": "Search start not stationary"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31140,
+    "reason": "Search submission unavailable"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31141,
+    "reason": "Search request unavailable"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31142,
+    "reason": "Search feedback invalid"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31143,
+    "reason": "Contact cannot be correlated to executing search"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31144,
+    "reason": "Contact target invalid"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31145,
+    "reason": "Contact stop request unavailable"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31146,
+    "reason": "Contact stop rejected"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31147,
+    "reason": "Search limit reached without contact"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31148,
+    "reason": "Contact stop cannot be cleared"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31149,
+    "reason": "Application permission lost"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31150,
+    "reason": "Skill step timeout"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31151,
+    "reason": "Search sensor or mounted tool unavailable"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31152,
+    "reason": "Search retract permission lost"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31153,
+    "reason": "Search sensor already active"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31154,
+    "reason": "Object detected before search"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31155,
+    "reason": "Search position invalid"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31156,
+    "reason": "Measured point could not be saved"
+  },
+  {
+    "component": "FB_E4_Unstack",
+    "code": 31157,
+    "reason": "Unknown skill step"
+  }
+]

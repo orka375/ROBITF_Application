@@ -1,0 +1,125 @@
+# Geänderte Library-Quell- und Interfacedateien
+
+101 geänderte TcPOU-/TcDUT-/TcIO-Dateien im aktuellen Arbeitsbaum. Diese Liste enthält auch bereits vorgefundene, anschließend weiterbearbeitete Quellstände. Vorhandene .library-Binärdateien, Projektversionen und Simulation sind ausgenommen. Neue Prüfwerkzeuge, Tests und Diagnose-Dokumente stehen zusätzlich in tools/, tests/ und docs/.
+
+## ADAPTER
+
+- [ST_NativeFeedback.TcDUT](<../TwinCAT Project1/ADAPTER/DUTs/ST_NativeFeedback.TcDUT>)
+- [FB_A0_Transport_Beckhoff.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Beckhoff.TcPOU>)
+- [FB_A0_Transport_Xenax.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Axis/FB_A0_Transport_Xenax.TcPOU>)
+- [FB_A5_Comm_Beckhoff.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Axis/FB_A5_Comm_Beckhoff.TcPOU>)
+- [FB_A6_Comm_Xenax.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Axis/FB_A6_Comm_Xenax.TcPOU>)
+- [FB_A0_Transport_Baumer.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Camera/FB_A0_Transport_Baumer.TcPOU>)
+- [FB_A4_Comm_Baumer.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Camera/FB_A4_Comm_Baumer.TcPOU>)
+- [F_Baumer_FrameLength.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Camera/F_Baumer_FrameLength.TcPOU>)
+- [F_Baumer_Hex4.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Camera/F_Baumer_Hex4.TcPOU>)
+- [FB_A3_NativeCameraAdapter.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Native/FB_A3_NativeCameraAdapter.TcPOU>)
+- [FB_A4_NativeUnitAdapter.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Native/FB_A4_NativeUnitAdapter.TcPOU>)
+- [FB_A0_Transport_Mecademic.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_Mecademic.TcPOU>)
+- [FB_A0_Transport_UR.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU>)
+- [FB_A0_UR_Dashboard.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU>)
+- [FB_A0_UR_RTDE.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU>)
+- [FB_A0_UR_Script.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Script.TcPOU>)
+- [FB_A4_Robot_UR.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A4_Robot_UR.TcPOU>)
+- [FB_A5_Comm_Mecademic.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A5_Comm_Mecademic.TcPOU>)
+- [FB_A5_Comm_UR.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/FB_A5_Comm_UR.TcPOU>)
+- [F_UR_CommandFeedback.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Robot/F_UR_CommandFeedback.TcPOU>)
+- [FB_A4_Gripper_PLC.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Tool/FB_A4_Gripper_PLC.TcPOU>)
+- [FB_A4_Gripper_Robot.TcPOU](<../TwinCAT Project1/ADAPTER/POUs/Tool/FB_A4_Gripper_Robot.TcPOU>)
+
+## CELL
+
+- [ST_HMI_CELL_S.TcDUT](<../TwinCAT Project1/CELL/DUTs/ST_HMI_CELL_S.TcDUT>)
+- [ST_Settings_Cell.TcDUT](<../TwinCAT Project1/CELL/DUTs/ST_Settings_Cell.TcDUT>)
+- [FB_1_Cell.TcPOU](<../TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU>)
+
+## COMMON
+
+- [ST_CommandResult.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Commander/ST_CommandResult.TcDUT>)
+- [ST_CommFeedback.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Communication/ST_CommFeedback.TcDUT>)
+- [ST_CommandStatus.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Communication/ST_CommandStatus.TcDUT>)
+- [ST_CommunicationStatus.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Communication/ST_CommunicationStatus.TcDUT>)
+- [ST_StopStatus.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Communication/ST_StopStatus.TcDUT>)
+- [E_ExecutionError.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Execution/E_ExecutionError.TcDUT>)
+- [ST_ResourceReservation.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Execution/ST_ResourceReservation.TcDUT>)
+- [ST_HMI_COMPONENT_S.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Component/ST_HMI_COMPONENT_S.TcDUT>)
+- [ST_HMI_CAMERA_C.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Devices/Camera/ST_HMI_CAMERA_C.TcDUT>)
+- [ST_HMI_AXIS_C.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Devices/Motion/ST_HMI_AXIS_C.TcDUT>)
+- [ST_HMI_MANIPULATOR_C.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Devices/Motion/ST_HMI_MANIPULATOR_C.TcDUT>)
+- [ST_HMI_MESSENGER_S.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Diagnostics/ST_HMI_MESSENGER_S.TcDUT>)
+- [ST_HMI_JOG_C.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Features/Jog/ST_HMI_JOG_C.TcDUT>)
+- [ST_HMI_JOG_S.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Features/Jog/ST_HMI_JOG_S.TcDUT>)
+- [ST_HMI_PALLETMANAGER_C.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Features/Points/ST_HMI_PALLETMANAGER_C.TcDUT>)
+- [ST_HMI_POINTMANAGER_C.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Features/Points/ST_HMI_POINTMANAGER_C.TcDUT>)
+- [ST_HMI_POINTMANAGER_S.TcDUT](<../TwinCAT Project1/COMMON/DUTs/HMI/Features/Points/ST_HMI_POINTMANAGER_S.TcDUT>)
+- [ST_RequestResult.TcDUT](<../TwinCAT Project1/COMMON/DUTs/Request/ST_RequestResult.TcDUT>)
+- [I_Communication.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Communication/I_Communication.TcIO>)
+- [I_Axis.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Devices/I_Axis.TcIO>)
+- [I_Camera.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Devices/I_Camera.TcIO>)
+- [I_Manipulator.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Devices/I_Manipulator.TcIO>)
+- [I_Motion.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Devices/I_Motion.TcIO>)
+- [I_MotionCommands.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Devices/I_MotionCommands.TcIO>)
+- [I_ReservedCamera.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Devices/I_ReservedCamera.TcIO>)
+- [I_ReservedGripper.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Devices/I_ReservedGripper.TcIO>)
+- [I_OperationMotion.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Execution/I_OperationMotion.TcIO>)
+- [I_Resource.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Execution/I_Resource.TcIO>)
+- [I_SkillGripper.TcIO](<../TwinCAT Project1/COMMON/Interfaces/Execution/I_SkillGripper.TcIO>)
+- [I_StateParticipant.TcIO](<../TwinCAT Project1/COMMON/Interfaces/StateMachine/I_StateParticipant.TcIO>)
+- [F_CheckMotionLimits.TcPOU](<../TwinCAT Project1/COMMON/POUs/Geometry/F_CheckMotionLimits.TcPOU>)
+- [F_IsRigidTransform.TcPOU](<../TwinCAT Project1/COMMON/POUs/Geometry/F_IsRigidTransform.TcPOU>)
+- [F_OffsetTargetTool.TcPOU](<../TwinCAT Project1/COMMON/POUs/Geometry/F_OffsetTargetTool.TcPOU>)
+- [F_CombineResults.TcPOU](<../TwinCAT Project1/COMMON/POUs/Results/F_CombineResults.TcPOU>)
+- [F_ConvertJointUnits.TcPOU](<../TwinCAT Project1/COMMON/POUs/Units/F_ConvertJointUnits.TcPOU>)
+- [F_ConvertPointUnits.TcPOU](<../TwinCAT Project1/COMMON/POUs/Units/F_ConvertPointUnits.TcPOU>)
+- [F_ConvertPoseUnits.TcPOU](<../TwinCAT Project1/COMMON/POUs/Units/F_ConvertPoseUnits.TcPOU>)
+- [F_ConvertRealUnits.TcPOU](<../TwinCAT Project1/COMMON/POUs/Units/F_ConvertRealUnits.TcPOU>)
+- [F_ConvertTransformUnits.TcPOU](<../TwinCAT Project1/COMMON/POUs/Units/F_ConvertTransformUnits.TcPOU>)
+- [F_ConvertUnit.TcPOU](<../TwinCAT Project1/COMMON/POUs/Units/F_ConvertUnit.TcPOU>)
+
+## CORE
+
+- [FB_U_AtomicCommand.TcPOU](<../TwinCAT Project1/CORE/POUs/Command/FB_U_AtomicCommand.TcPOU>)
+- [FB_0_Component.TcPOU](<../TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU>)
+- [FB_F1_Feature.TcPOU](<../TwinCAT Project1/CORE/POUs/Component/FB_F1_Feature.TcPOU>)
+- [FB_U_Messenger.TcPOU](<../TwinCAT Project1/CORE/POUs/Diagnostics/FB_U_Messenger.TcPOU>)
+- [FB_U_RequestManager.TcPOU](<../TwinCAT Project1/CORE/POUs/Request/FB_U_RequestManager.TcPOU>)
+- [FB_U_Resource.TcPOU](<../TwinCAT Project1/CORE/POUs/Resource/FB_U_Resource.TcPOU>)
+- [FB_U_StateMachine.TcPOU](<../TwinCAT Project1/CORE/POUs/StateMachine/FB_U_StateMachine.TcPOU>)
+- [FB_U_TransitionManager.TcPOU](<../TwinCAT Project1/CORE/POUs/StateMachine/FB_U_TransitionManager.TcPOU>)
+
+## DEVICES
+
+- [FB_D2_Camera.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Camera/FB_D2_Camera.TcPOU>)
+- [FB_D1_Device.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Device/FB_D1_Device.TcPOU>)
+- [FB_D2_MotionDevice.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU>)
+- [FB_D3_Axis.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Axis.TcPOU>)
+- [FB_D3_Robot.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Robot.TcPOU>)
+- [FB_D4_Manipulator.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU>)
+- [FB_U_FrameManager.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Motion/FB_U_FrameManager.TcPOU>)
+- [FB_D2_Tool.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Tool/FB_D2_Tool.TcPOU>)
+- [FB_D3_Gripper.TcPOU](<../TwinCAT Project1/DEVICES/POUs/Tool/FB_D3_Gripper.TcPOU>)
+
+## EXECUTION
+
+- [FB_E1_Executable.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU>)
+- [FB_E2_Sequence.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Base/FB_E2_Sequence.TcPOU>)
+- [FB_E4_ChangeTool.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU>)
+- [FB_E4_DetectColor.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DetectColor.TcPOU>)
+- [FB_E4_DropAt.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DropAt.TcPOU>)
+- [FB_E4_FindObjectZ.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_FindObjectZ.TcPOU>)
+- [FB_E4_Landmark.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Landmark.TcPOU>)
+- [FB_E4_PickAt.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU>)
+- [FB_E4_PickPlace.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickPlace.TcPOU>)
+- [FB_E4_PlaceAt.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PlaceAt.TcPOU>)
+- [FB_E4_PressButton.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU>)
+- [FB_E4_Unstack.TcPOU](<../TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Unstack.TcPOU>)
+
+## FEATURES
+
+- [FB_F2_Communication.TcPOU](<../TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU>)
+- [FB_F3_UnitCommunication.TcPOU](<../TwinCAT Project1/FEATURES/POUs/Communication/FB_F3_UnitCommunication.TcPOU>)
+- [FB_F2_Jog.TcPOU](<../TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU>)
+- [FB_F2_MotionManager.TcPOU](<../TwinCAT Project1/FEATURES/POUs/Motion/FB_F2_MotionManager.TcPOU>)
+- [FB_F2_PalletManager.TcPOU](<../TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PalletManager.TcPOU>)
+- [FB_F2_PointManager.TcPOU](<../TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU>)
+- [FB_F2_RobotSafety.TcPOU](<../TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU>)

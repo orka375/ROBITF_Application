@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<rect x="0" y="0" width="1500" height="900" fill="#f4f7fa" stroke="none"/>
+<text x="55" y="30" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="35" font-weight="700" fill="#173047">Depot picks: lower the target after each removed disc</text>
+<text x="55" y="83" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="21" font-weight="400" fill="#526779">The first pick uses the measured stack top. Thickness changes subsequent stack predictions, not the first measurement.</text>
+<rect x="45" y="130" width="920" height="600" fill="#ffffff" stroke="#dbe4eb"/>
+<line x1="145" y1="230" x2="865" y2="230" stroke="#dbe4eb" stroke-width="1"/>
+<text x="67" y="216" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#526779">0 mm</text>
+<line x1="145" y1="330" x2="865" y2="330" stroke="#dbe4eb" stroke-width="1"/>
+<text x="67" y="316" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#526779">-10 mm</text>
+<line x1="145" y1="430" x2="865" y2="430" stroke="#dbe4eb" stroke-width="1"/>
+<text x="67" y="416" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#526779">-20 mm</text>
+<line x1="145" y1="530" x2="865" y2="530" stroke="#dbe4eb" stroke-width="1"/>
+<text x="67" y="516" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#526779">-30 mm</text>
+<line x1="145" y1="630" x2="865" y2="630" stroke="#dbe4eb" stroke-width="1"/>
+<text x="67" y="616" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#526779">-40 mm</text>
+<text x="125" y="665" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#173047">1</text>
+<text x="115" y="700" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#526779">n = 0</text>
+<text x="305" y="665" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#173047">2</text>
+<text x="295" y="700" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#526779">n = 1</text>
+<text x="485" y="665" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#173047">3</text>
+<text x="475" y="700" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#526779">n = 2</text>
+<text x="665" y="665" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#173047">4</text>
+<text x="655" y="700" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#526779">n = 3</text>
+<text x="845" y="665" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#173047">5</text>
+<text x="835" y="700" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="18" font-weight="400" fill="#526779">n = 4</text>
+<text x="290" y="154" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#173047">Pick Z relative to the first measured top</text>
+<line x1="145" y1="230" x2="145" y2="645" stroke="#526779" stroke-width="2"/>
+<text x="360" y="757" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="23" font-weight="400" fill="#526779">Commanded pick number</text>
+<line x1="145" y1="230.0" x2="325" y2="325.0" stroke="#ad8500" stroke-width="4"/>
+<line x1="325" y1="325.0" x2="505" y2="420.0" stroke="#ad8500" stroke-width="4"/>
+<line x1="505" y1="420.0" x2="685" y2="515.0" stroke="#ad8500" stroke-width="4"/>
+<line x1="685" y1="515.0" x2="865" y2="610.0" stroke="#ad8500" stroke-width="4"/>
+<rect x="140" y="225.0" width="10" height="10" fill="#ad8500" stroke="none"/>
+<rect x="320" y="320.0" width="10" height="10" fill="#ad8500" stroke="none"/>
+<rect x="500" y="415.0" width="10" height="10" fill="#ad8500" stroke="none"/>
+<rect x="680" y="510.0" width="10" height="10" fill="#ad8500" stroke="none"/>
+<rect x="860" y="605.0" width="10" height="10" fill="#ad8500" stroke="none"/>
+<text x="1005" y="190" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#ad8500">YELLOW: step -9.5 mm</text>
+<line x1="145" y1="230.0" x2="325" y2="295.0" stroke="#438fd0" stroke-width="4"/>
+<line x1="325" y1="295.0" x2="505" y2="360.0" stroke="#438fd0" stroke-width="4"/>
+<line x1="505" y1="360.0" x2="685" y2="425.0" stroke="#438fd0" stroke-width="4"/>
+<line x1="685" y1="425.0" x2="865" y2="490.0" stroke="#438fd0" stroke-width="4"/>
+<rect x="140" y="225.0" width="10" height="10" fill="#438fd0" stroke="none"/>
+<rect x="320" y="290.0" width="10" height="10" fill="#438fd0" stroke="none"/>
+<rect x="500" y="355.0" width="10" height="10" fill="#438fd0" stroke="none"/>
+<rect x="680" y="420.0" width="10" height="10" fill="#438fd0" stroke="none"/>
+<rect x="860" y="485.0" width="10" height="10" fill="#438fd0" stroke="none"/>
+<text x="1005" y="230" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#438fd0">BLUE: step -6.5 mm</text>
+<text x="1005" y="305" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#173047">Pick      YELLOW      BLUE</text>
+<text x="1005" y="350" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="22" font-weight="400" fill="#173047">1             0.0            0.0 mm</text>
+<text x="1005" y="393" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="22" font-weight="400" fill="#173047">2             -9.5            -6.5 mm</text>
+<text x="1005" y="436" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="22" font-weight="400" fill="#173047">3             -19.0            -13.0 mm</text>
+<text x="1005" y="479" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="22" font-weight="400" fill="#173047">4             -28.5            -19.5 mm</text>
+<text x="1005" y="522" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="22" font-weight="400" fill="#173047">5             -38.0            -26.0 mm</text>
+<text x="1005" y="610" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#526779">n = successful picks already removed</text>
+<text x="1005" y="645" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#526779">First pick: n = 0, no height correction</text>
+<text x="55" y="808" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#173047">Pick Z = measured first top Z - n * h     |     PickAt offset Z = Pick Z - taught PICK_LEFT / PICK_RIGHT Z</text>
+<text x="55" y="853" dominant-baseline="text-before-edge" font-family="Arial,sans-serif" font-size="20" font-weight="400" fill="#526779">All plotted heights are relative examples. Each new accepted order remeasures its depot top; no extra +3 mm is added.</text>
+</svg>

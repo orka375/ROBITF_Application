@@ -1,0 +1,457 @@
+{
+  "width": 1500,
+  "height": 900,
+  "shapes": [
+    {
+      "kind": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1500,
+      "h": 900,
+      "fill": "#f4f7fa",
+      "stroke": null
+    },
+    {
+      "kind": "text",
+      "x": 55,
+      "y": 30,
+      "text": "Disc height and fixed-station corrections",
+      "size": 35,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 55,
+      "y": 83,
+      "text": "Confirmed reference: DROP, PICK_DELTA and pallet targets were taught at the top of a BLUE disc.",
+      "size": 21,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "rect",
+      "x": 45,
+      "y": 130,
+      "w": 1410,
+      "h": 410,
+      "fill": "#ffffff",
+      "stroke": "#dbe4eb"
+    },
+    {
+      "kind": "rect",
+      "x": 280,
+      "y": 280.5,
+      "w": 230,
+      "h": 149.5,
+      "fill": "#438fd0",
+      "stroke": "#173047"
+    },
+    {
+      "kind": "text",
+      "x": 280,
+      "y": 165,
+      "text": "BLUE   6.5 mm",
+      "size": 27,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "line",
+      "x1": 255,
+      "y1": 430,
+      "x2": 540,
+      "y2": 430,
+      "color": "#173047",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 540,
+      "y1": 280.5,
+      "x2": 595,
+      "y2": 280.5,
+      "color": "#526779",
+      "width": 2,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 540,
+      "y1": 430,
+      "x2": 595,
+      "y2": 430,
+      "color": "#526779",
+      "width": 2,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 575,
+      "y1": 430,
+      "x2": 575,
+      "y2": 280.5,
+      "color": "#526779",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 575,
+      "y1": 280.5,
+      "x2": 568,
+      "y2": 292.5,
+      "color": "#526779",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 575,
+      "y1": 280.5,
+      "x2": 582,
+      "y2": 292.5,
+      "color": "#526779",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 600,
+      "y": 342.25,
+      "text": "6.5 mm",
+      "size": 22,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "rect",
+      "x": 840,
+      "y": 211.5,
+      "w": 230,
+      "h": 218.5,
+      "fill": "#efc84a",
+      "stroke": "#173047"
+    },
+    {
+      "kind": "text",
+      "x": 840,
+      "y": 165,
+      "text": "YELLOW   9.5 mm",
+      "size": 27,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "line",
+      "x1": 815,
+      "y1": 430,
+      "x2": 1100,
+      "y2": 430,
+      "color": "#173047",
+      "width": 4,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 1100,
+      "y1": 211.5,
+      "x2": 1155,
+      "y2": 211.5,
+      "color": "#526779",
+      "width": 2,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 1100,
+      "y1": 430,
+      "x2": 1155,
+      "y2": 430,
+      "color": "#526779",
+      "width": 2,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 1135,
+      "y1": 430,
+      "x2": 1135,
+      "y2": 211.5,
+      "color": "#526779",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 1135,
+      "y1": 211.5,
+      "x2": 1128,
+      "y2": 223.5,
+      "color": "#526779",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 1135,
+      "y1": 211.5,
+      "x2": 1142,
+      "y2": 223.5,
+      "color": "#526779",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 1160,
+      "y": 307.75,
+      "text": "9.5 mm",
+      "size": 22,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "line",
+      "x1": 100,
+      "y1": 280.5,
+      "x2": 1360,
+      "y2": 280.5,
+      "color": "#438fd0",
+      "width": 2,
+      "dash": true
+    },
+    {
+      "kind": "text",
+      "x": 85,
+      "y": 465,
+      "text": "Same local support surface at each station",
+      "size": 22,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 85,
+      "y": 292.5,
+      "text": "Taught TCP Z",
+      "size": 21,
+      "color": "#438fd0",
+      "bold": true
+    },
+    {
+      "kind": "line",
+      "x1": 800,
+      "y1": 280.5,
+      "x2": 800,
+      "y2": 211.5,
+      "color": "#173047",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 800,
+      "y1": 211.5,
+      "x2": 793,
+      "y2": 223.5,
+      "color": "#173047",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 800,
+      "y1": 211.5,
+      "x2": 807,
+      "y2": 223.5,
+      "color": "#173047",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 650,
+      "y": 220,
+      "text": "+3.0 mm",
+      "size": 26,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "line",
+      "x1": 128,
+      "y1": 235,
+      "x2": 128,
+      "y2": 165,
+      "color": "#173047",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 128,
+      "y1": 165,
+      "x2": 121,
+      "y2": 177,
+      "color": "#173047",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "line",
+      "x1": 128,
+      "y1": 165,
+      "x2": 135,
+      "y2": 177,
+      "color": "#173047",
+      "width": 3,
+      "dash": false
+    },
+    {
+      "kind": "text",
+      "x": 85,
+      "y": 195,
+      "text": "+Z",
+      "size": 22,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 65,
+      "y": 567,
+      "text": "Offset Z = actual disc height - taught disc height = h - 6.5 mm",
+      "size": 29,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 65,
+      "y": 614,
+      "text": "YELLOW: 9.5 - 6.5 = +3.0 mm       BLUE: 6.5 - 6.5 = 0.0 mm",
+      "size": 25,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "rect",
+      "x": 55,
+      "y": 685,
+      "w": 430,
+      "h": 144,
+      "fill": "#ffffff",
+      "stroke": "#dbe4eb"
+    },
+    {
+      "kind": "text",
+      "x": 73,
+      "y": 700,
+      "text": "1  Charlie -> Delta",
+      "size": 25,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 73,
+      "y": 741,
+      "text": "DROP",
+      "size": 21,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 73,
+      "y": 781,
+      "text": "DropAt offset Z: Y +3 / B 0 mm",
+      "size": 21,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "rect",
+      "x": 535,
+      "y": 685,
+      "w": 430,
+      "h": 144,
+      "fill": "#ffffff",
+      "stroke": "#dbe4eb"
+    },
+    {
+      "kind": "text",
+      "x": 553,
+      "y": 700,
+      "text": "2  Alpha <- Delta",
+      "size": 25,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 553,
+      "y": 741,
+      "text": "PICK_DELTA",
+      "size": 21,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 553,
+      "y": 781,
+      "text": "PickAt offset Z: Y +3 / B 0 mm",
+      "size": 21,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "rect",
+      "x": 1015,
+      "y": 685,
+      "w": 430,
+      "h": 144,
+      "fill": "#ffffff",
+      "stroke": "#dbe4eb"
+    },
+    {
+      "kind": "text",
+      "x": 1033,
+      "y": 700,
+      "text": "3  Alpha -> pallet",
+      "size": 25,
+      "color": "#173047",
+      "bold": true
+    },
+    {
+      "kind": "text",
+      "x": 1033,
+      "y": 741,
+      "text": "Reserved pallet target",
+      "size": 21,
+      "color": "#526779",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 1033,
+      "y": 781,
+      "text": "DropAt offset Z: Y +3 / B 0 mm",
+      "size": 21,
+      "color": "#173047",
+      "bold": false
+    },
+    {
+      "kind": "text",
+      "x": 55,
+      "y": 853,
+      "text": "Offsets are added in robot base-frame Z. X/Y, orientation, taught points and approach distances stay as configured.",
+      "size": 20,
+      "color": "#526779",
+      "bold": false
+    }
+  ]
+}

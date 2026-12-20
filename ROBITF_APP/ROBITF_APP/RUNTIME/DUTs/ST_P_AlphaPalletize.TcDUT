@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_P_AlphaPalletize" Id="{88b3720f-23fd-513f-baae-27e08761a490}">
+<Declaration><![CDATA[TYPE ST_P_AlphaPalletize :
+STRUCT
+    eDiscType : E_App_DiscType;
+    // Pallet targets were taught with the TCP at the top of a BLUE disc.
+    fTaughtDiscHeightMm : LREAL := 6.5;
+    sPalletStart : STRING(80) := 'PAL1';
+    sPassPoint : STRING(80) := 'PASSPOINT';
+    sWaitPoint : STRING(80) := 'WAIT';
+    tStepTimeout : TIME := T#120S;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

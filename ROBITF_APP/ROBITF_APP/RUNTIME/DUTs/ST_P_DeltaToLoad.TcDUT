@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_P_DeltaToLoad" Id="{8b16ac3b-7af3-50f7-b774-53cb10a0683a}">
+<Declaration><![CDATA[TYPE ST_P_DeltaToLoad :
+STRUCT
+    sLoadPoint : STRING(80) := 'LOAD';
+    fVelocity : LREAL := 20.0;
+    fAcceleration : LREAL := 400.0;
+    tStepTimeout : TIME := T#120S;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

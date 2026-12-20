@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_Process_Demo" Id="{10248a8d-e0c0-5710-b6f4-d31e9f28d966}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Process_Demo EXTENDS FB_E3_Process
+VAR_INPUT
+    // ========================================================================
+    // 1. RECIPE / DEPENDENCIES / LIVE FEEDBACK
+    // ========================================================================
+    Param : ST_App_Recipe_Demo;
+    Bindings : ST_DemoBindings;
+    Feedback : ST_DemoFeedback;
+    bApplicationPermit : BOOL;
+
+    // ========================================================================
+    // 2. PROCEDURES — direct VAR_INPUT instances, configured before cyclic service
+    // ========================================================================
+    FetchDisc : FB_P_CharlieFetchDisc;
+    DeltaToLoad : FB_P_DeltaToLoad;
+    LoadDelta : FB_P_LoadDelta;
+    Handover : FB_P_HandoverDeltaToAlpha;
+    AlphaPalletize : FB_P_AlphaPalletize;
+END_VAR
+VAR_OUTPUT
+    ActiveRecipe : ST_App_Recipe_Demo;
+    nPicksDone : UINT;
+    nPalletized : UINT;
+    bDepotHeightValid : BOOL;
+    fDepotZMm : LREAL;
+    fNextPickZMm : LREAL;
+END_VAR
+VAR
+    // ========================================================================
+    // 3. OWNED SETTINGS / EXECUTION SNAPSHOT
+    // ========================================================================
+    _setFetch, _setDelta, _setLoad, _setHandover, _setPallet : ST_Settings_Executable;
+    _bindings : ST_DemoBindings;
+    _proceduresSetup : BOOL;
+    _fetchId, _deltaId, _loadId, _handoverId, _palletId : ULINT;
+    _discHeightMm : LREAL;
+    _enableRequests : ARRAY[1..24] OF UDINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Explicit MAIN service; procedures are serviced by ServiceProcedures().
+]]></ST>
+    </Implementation>
+    <Method Name="ApplyMotionInterlocks" Id="{bc467278-9dd2-5bd2-ad15-21c5ca19ee96}">
+      <Declaration><![CDATA[METHOD PUBLIC ApplyMotionInterlocks
+VAR
+    fetch, handoverStatus : ST_ExecutionControlStatus;
+    c, f : ST_MotionStatus;
+    fetchSequence, handoverSequence : ST_SequenceContext;
+    depotPermit, handoverPermit : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Apply before native transport dispatch, after the common application gate.
+// No moving resource is released merely because its expected feedback is absent.
+IF NOT _proceduresSetup THEN RETURN; END_IF
+fetch := FetchDisc.GetExecutionControlStatus(_fetchId);
+handoverStatus := Handover.GetExecutionControlStatus(_handoverId);
+c := Bindings.pCharlie^.GetMotionStatus();
+f := Bindings.pFoxtrott^.GetMotionStatus();
+IF fetch.bValid AND ((fetch.eState = E_ExecutionState.ACCEPTED)
+    OR (fetch.eState = E_ExecutionState.EXECUTING)
+    OR (fetch.eState = E_ExecutionState.PAUSING) OR (fetch.eState = E_ExecutionState.PAUSED)) THEN
+    Bindings.pCharlie^.bApplicationMotionPermit := Bindings.pCharlie^.bApplicationMotionPermit
+        AND f.bFeedbackValid AND f.bMotionStopped;
+    Bindings.pFoxtrott^.bApplicationMotionPermit := Bindings.pFoxtrott^.bApplicationMotionPermit
+        AND c.bFeedbackValid AND c.bMotionStopped;
+    fetchSequence := FetchDisc.GetSequenceContext();
+    IF (fetchSequence.nStep = 100) AND (FetchDisc.nPhase >= 20) THEN
+        depotPermit := Feedback.bInputsValid AND Feedback.bAlphaButton AND NOT Feedback.bCharlieButton
+            AND (FetchDisc.nPhase <= 120);
+        Bindings.pCharlie^.bApplicationMotionPermit := Bindings.pCharlie^.bApplicationMotionPermit AND depotPermit;
+        Bindings.pFoxtrott^.bApplicationMotionPermit := Bindings.pFoxtrott^.bApplicationMotionPermit AND depotPermit;
+    END_IF
+END_IF
+IF handoverStatus.bValid AND ((handoverStatus.eState = E_ExecutionState.ACCEPTED)
+    OR (handoverStatus.eState = E_ExecutionState.EXECUTING)
+    OR (handoverStatus.eState = E_ExecutionState.PAUSING) OR (handoverStatus.eState = E_ExecutionState.PAUSED)) THEN
+    Bindings.pCharlie^.bApplicationMotionPermit := Bindings.pCharlie^.bApplicationMotionPermit
+        AND f.bFeedbackValid AND f.bMotionStopped;
+    Bindings.pFoxtrott^.bApplicationMotionPermit := Bindings.pFoxtrott^.bApplicationMotionPermit
+        AND c.bFeedbackValid AND c.bMotionStopped;
+    handoverSequence := Handover.GetSequenceContext();
+    IF (handoverSequence.nStep = 100) THEN
+        handoverPermit := Feedback.bInputsValid AND Feedback.bCharlieButton AND NOT Feedback.bAlphaButton
+            AND (Handover.nPhase >= 20) AND (Handover.nPhase <= 60);
+        Bindings.pAlpha^.bApplicationMotionPermit := Bindings.pAlpha^.bApplicationMotionPermit AND handoverPermit;
+        Bindings.pDelta^.bApplicationMotionPermit := Bindings.pDelta^.bApplicationMotionPermit AND handoverPermit;
+    END_IF
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnsureEnabled" Id="{4742b810-5686-50a5-87ff-000c21234532}">
+      <Declaration><![CDATA[METHOD PRIVATE EnsureEnabled : BOOL
+VAR_INPUT
+    Component : I_Component;
+    nSlot : UINT;
+END_VAR
+VAR
+    request : ST_Request;
+    receipt : ST_RequestReceipt;
+    result : ST_RequestResult;
+    identity : ST_ComponentIdentity;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Component.GetState() = E_ComponentState.EXECUTING THEN EnsureEnabled := TRUE; RETURN; END_IF
+IF Component.GetState() = E_ComponentState.FAULTED THEN Fail('Demo child component faulted'); RETURN; END_IF
+IF _enableRequests[nSlot] = 0 THEN
+    IF Component.GetState() <> E_ComponentState.READY THEN RETURN; END_IF
+    identity := GetIdentity();
+    request.nCallerId := identity.nComponentId;
+    request.nRequestId := Component.NextRequestId();
+    receipt := Component.Start(request);
+    IF NOT receipt.bAccepted THEN Fail('Demo child lifecycle start rejected'); RETURN; END_IF
+    _enableRequests[nSlot] := receipt.nRequestId;
+ELSE
+    result := Component.GetRequestResult(_enableRequests[nSlot]);
+    IF result.bValid AND (result.eState <> E_RequestState.Pending)
+        AND (result.eState <> E_RequestState.Completed) THEN
+        Fail('Demo child lifecycle start failed');
+    END_IF
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetHmiParameterSchema" Id="{de7153d0-a5aa-55cd-b11e-e247efde9ece}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiParameterSchema : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiParameterSchema := 'DEMO_RECIPE';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAcceptParameters" Id="{8859e8aa-75fa-5a04-93dc-441202c98404}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// RECIPE SNAPSHOT — edits to Param affect the next accepted order only
+// ============================================================================
+ActiveRecipe := Param;
+_bindings := Bindings;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecute" Id="{b198c3da-60f1-5ddc-a3ee-2961d71f1503}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecute
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// 1. APPLICATION PERMISSION / ORDER SUPERVISION
+// ============================================================================
+IF NOT bApplicationPermit OR NOT Feedback.bInputsValid OR NOT Feedback.bAlphaDocked THEN
+    Fail('Demo application permission, input validity or docking lost'); RETURN;
+END_IF
+IF Feedback.bAlphaButton AND Feedback.bCharlieButton THEN
+    Fail('Both protected-area buttons are pressed'); RETURN;
+END_IF
+
+// ============================================================================
+// 2. PRODUCTION SEQUENCE
+// ============================================================================
+CASE GetStep() OF
+    // ------------------------------------------------------------------------
+    // 5. ACTIVATE EXECUTABLE LIFECYCLES — does not start a workload
+    // ------------------------------------------------------------------------
+    5:
+        IF GetStepTime() >= T#30S THEN Fail('Demo children did not become operational'); RETURN; END_IF
+        IF NOT EnsureEnabled(FetchDisc, 1) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(DeltaToLoad, 2) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(LoadDelta, 3) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(Handover, 4) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(AlphaPalletize, 5) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pA_GoTo^, 6) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pA_Pick^, 7) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pA_Drop^, 8) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pA_Press^, 9) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pA_Landmark^, 10) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pC_GoTo^, 11) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pC_Pick^, 12) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pC_Drop^, 13) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pC_Press^, 14) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pC_Change^, 15) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pC_Unstack^, 16) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pD_Move^, 17) THEN RETURN; END_IF
+        IF NOT EnsureEnabled(_bindings.pF_Move^, 18) THEN RETURN; END_IF
+        IF ActiveRecipe.nCount = 0 THEN SetStep(90, 'Empty order');
+        ELSE SetStep(10, 'Fetch disc and prepare Delta'); END_IF
+
+    // ------------------------------------------------------------------------
+    // 10. FETCH DISC / MOVE DELTA TO LOAD IN PARALLEL
+    // ------------------------------------------------------------------------
+    10:
+        IF IsFirstScan() THEN
+            FetchDisc.Param.eDiscType := ActiveRecipe.sType;
+            FetchDisc.Param.bHeightValid := bDepotHeightValid;
+            FetchDisc.Param.fPickZMm := fNextPickZMm;
+            IF NOT StartProcedure(FetchDisc, FetchDisc, nId => _fetchId) THEN RETURN; END_IF
+            IF NOT StartProcedure(DeltaToLoad, DeltaToLoad, nId => _deltaId) THEN RETURN; END_IF
+            RETURN;
+        END_IF
+
+        IF WaitForAll() THEN
+            IF FetchDisc.bMeasured THEN
+                fDepotZMm := FetchDisc.fMeasuredZMm;
+                bDepotHeightValid := TRUE;
+            END_IF
+            IF NOT bDepotHeightValid THEN Fail('First disc has no measured depot height'); RETURN; END_IF
+            nPicksDone := nPicksDone + 1;
+            fNextPickZMm := fDepotZMm - UINT_TO_LREAL(nPicksDone) * _discHeightMm;
+            SetStep(20, 'Load disc onto Delta');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 20. LOAD DELTA — recipe selects the placement height
+    // ------------------------------------------------------------------------
+    20:
+        IF IsFirstScan() THEN
+            LoadDelta.Param.eDiscType := ActiveRecipe.sType;
+            IF NOT StartProcedure(LoadDelta, LoadDelta, nId => _loadId) THEN RETURN; END_IF
+            RETURN;
+        END_IF
+        IF WaitForExecution(LoadDelta, _loadId) THEN SetStep(30, 'Handover Delta to Alpha'); END_IF
+
+    // ------------------------------------------------------------------------
+    // 30. HANDOVER — Charlie hold, Delta travel, landmark, Alpha pick
+    // ------------------------------------------------------------------------
+    30:
+        IF IsFirstScan() THEN
+            Handover.Param.eDiscType := ActiveRecipe.sType;
+            IF NOT StartProcedure(Handover, Handover, nId => _handoverId) THEN RETURN; END_IF
+            RETURN;
+        END_IF
+        IF WaitForExecution(Handover, _handoverId) THEN SetStep(40, 'Palletize with Alpha'); END_IF
+
+    // ------------------------------------------------------------------------
+    // 40. PALLETIZE — count only committed, successful placements
+    // ------------------------------------------------------------------------
+    40:
+        IF IsFirstScan() THEN
+            AlphaPalletize.Param.eDiscType := ActiveRecipe.sType;
+            IF NOT StartProcedure(AlphaPalletize, AlphaPalletize, nId => _palletId) THEN RETURN; END_IF
+            RETURN;
+        END_IF
+        IF WaitForExecution(AlphaPalletize, _palletId) THEN
+            IF NOT AlphaPalletize.bPlacementCommitted THEN Fail('Pallet placement was not committed'); RETURN; END_IF
+            nPalletized := nPalletized + 1;
+            IF nPalletized < ActiveRecipe.nCount THEN SetStep(10, 'Fetch next disc');
+            ELSE SetStep(90, 'Order completed'); END_IF
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 90. FINISH ORDER — all registered child work has completed
+    // ------------------------------------------------------------------------
+    90:
+        Complete();
+
+    // ------------------------------------------------------------------------
+    // INVALID STEP
+    // ------------------------------------------------------------------------
+    ELSE Fail('Unknown demo process step');
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecutionFailure" Id="{9a3f6545-387d-5526-9ad8-1943eb68f615}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecutionFailure : E_FailureReaction
+VAR_INPUT
+    stFailure : ST_ExecutionFailure;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnExecutionFailure := E_FailureReaction.FAIL;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecutionFinished" Id="{68cfdab2-7481-5d16-8f0b-a40294e0f618}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecutionFinished
+VAR_INPUT
+    stResult : ST_ExecutionResult;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF stResult.eFinalState <> E_ExecutionState.COMPLETED THEN
+    Feedback.bStateReconciled := FALSE;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStart" Id="{96b1608d-4df2-5d23-ab8f-b50ca90bfa0f}">
+      <Declaration><![CDATA[METHOD PROTECTED OnStart : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+VAR
+    i : UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[nPicksDone := 0;
+nPalletized := 0;
+bDepotHeightValid := FALSE;
+fDepotZMm := 0.0;
+fNextPickZMm := 0.0;
+_fetchId := 0; _deltaId := 0; _loadId := 0; _handoverId := 0; _palletId := 0;
+FOR i := 1 TO 24 DO _enableRequests[i] := 0; END_FOR
+// Each successful pick removes one full disc from the measured depot stack.
+_discHeightMm := F_App_DiscHeightMm(ActiveRecipe.sType);
+OnStart := SetStep(5, 'Prepare executable lifecycles', stDiagnostic => stDiagnostic);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnValidateExecution" Id="{9f84ab6f-4098-5edb-9e9e-2e6d29de255d}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT _proceduresSetup OR NOT bApplicationPermit OR NOT Feedback.bInputsValid
+    OR NOT Feedback.bStateReconciled OR NOT Feedback.bAlphaDocked
+    OR Feedback.bAlphaButton OR Feedback.bCharlieButton THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.sMessage := 'Demo requires configured procedures, reconciled material state, docking and released buttons'; RETURN;
+END_IF
+IF (Bindings.pA_Pallet = 0) OR (Bindings.pAlpha = 0) OR (Bindings.pCharlie = 0)
+    OR (Bindings.pDelta = 0) OR (Bindings.pFoxtrott = 0)
+    OR (Bindings.pCamera = 0) OR (Bindings.pGimatic = 0) OR (Bindings.pEMag = 0)
+    OR (Bindings.pSensorTool = 0) OR (Bindings.pA_GoTo = 0) OR (Bindings.pA_Pick = 0)
+    OR (Bindings.pA_Drop = 0) OR (Bindings.pA_Press = 0) OR (Bindings.pA_Landmark = 0)
+    OR (Bindings.pC_GoTo = 0) OR (Bindings.pC_Pick = 0) OR (Bindings.pC_Drop = 0)
+    OR (Bindings.pC_Press = 0) OR (Bindings.pC_Change = 0) OR (Bindings.pC_Unstack = 0)
+    OR (Bindings.pD_Move = 0) OR (Bindings.pF_Move = 0) THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'Demo device or pallet binding missing'; RETURN;
+END_IF
+IF (Param.sType <> E_App_DiscType.YELLOW) AND (Param.sType <> E_App_DiscType.BLUE) THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'Unsupported recipe disc type'; RETURN;
+END_IF
+// These switches were declared but had no behavior in V1. Do not invent alignment moves.
+IF Param.bAlignDiag OR NOT Param.bAlignHori THEN
+    stDiagnostic.eCode := E_ExecutionError.NOT_SUPPORTED;
+    stDiagnostic.sMessage := 'Alternative alignment has no defined V1 procedure'; RETURN;
+END_IF
+IF Bindings.pA_Pallet^.GetCapacity() < (Bindings.pA_Pallet^.GetCount() + Param.nCount) THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'Recipe count exceeds available pallet positions'; RETURN;
+END_IF
+OnValidateExecution := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ServiceProcedures" Id="{d5c2c61d-f3bf-5e9a-80ad-98bd73369806}">
+      <Declaration><![CDATA[METHOD PUBLIC ServiceProcedures
+VAR_INPUT
+    stContext : ST_CycleContext;
+END_VAR
+VAR
+    childCycle : ST_CycleContext;
+    identity : ST_ComponentIdentity;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// 1. LIVE PROCEDURE INPUTS
+// ============================================================================
+// Bindings are structural and assigned in SetupProcedures(), never rebound here.
+FetchDisc.Feedback := Feedback;
+FetchDisc.bApplicationPermit := bApplicationPermit;
+DeltaToLoad.Feedback := Feedback;
+DeltaToLoad.bApplicationPermit := bApplicationPermit;
+LoadDelta.Feedback := Feedback;
+LoadDelta.bApplicationPermit := bApplicationPermit;
+Handover.Feedback := Feedback;
+Handover.bApplicationPermit := bApplicationPermit;
+AlphaPalletize.Feedback := Feedback;
+AlphaPalletize.bApplicationPermit := bApplicationPermit;
+
+// ============================================================================
+// 2. SINGLE CYCLIC OWNER FOR ALL PROCEDURE INSTANCES
+// ============================================================================
+IF NOT _proceduresSetup THEN RETURN; END_IF
+childCycle := stContext;
+identity := FetchDisc.GetIdentity();
+childCycle.nHostId := identity.nComponentId;
+FetchDisc.Cyclic(childCycle);
+identity := DeltaToLoad.GetIdentity();
+childCycle.nHostId := identity.nComponentId;
+DeltaToLoad.Cyclic(childCycle);
+identity := LoadDelta.GetIdentity();
+childCycle.nHostId := identity.nComponentId;
+LoadDelta.Cyclic(childCycle);
+identity := Handover.GetIdentity();
+childCycle.nHostId := identity.nComponentId;
+Handover.Cyclic(childCycle);
+identity := AlphaPalletize.GetIdentity();
+childCycle.nHostId := identity.nComponentId;
+AlphaPalletize.Cyclic(childCycle);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetupProcedures" Id="{5b8a3a4e-7560-564e-b4f2-55f3819896bb}">
+      <Declaration><![CDATA[METHOD PUBLIC SetupProcedures : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+VAR
+    ctx : ST_SetupContext;
+    parent, child : ST_ComponentIdentity;
+    check : ST_CheckReport;
+    request : ST_Request;
+    receipt : ST_RequestReceipt;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ApplyPermissions();
+// ============================================================================
+// 1. BIND PROCEDURES BEFORE THEIR FIRST SETUP / HMI PUBLICATION
+// ============================================================================
+IF _proceduresSetup THEN SetupProcedures := TRUE; RETURN; END_IF
+parent := GetIdentity();
+IF parent.nComponentId = 0 THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.sMessage := 'Process Setup must precede procedure setup'; RETURN;
+END_IF
+ctx.nOwnerId := parent.nComponentId;
+ctx.nCycleOwnerId := 1;
+
+// --- FetchDisc ---
+FetchDisc.SET_E := ADR(_setFetch);
+FetchDisc.Bindings := Bindings;
+FetchDisc.OWNER := THIS^;
+FetchDisc.HMI_REGISTRY := HMI_REGISTRY;
+FetchDisc.sHmiPath := CONCAT(sHmiPath, '.FetchDisc');
+FetchDisc.sHmiParameterPath := CONCAT(FetchDisc.sHmiPath, '.Param');
+ctx.stIdentity.nComponentId := 2100;
+ctx.stIdentity.sName := 'FetchDisc';
+check := FetchDisc.Setup(ctx);
+IF NOT check.bPassed THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := check.nDiagnosticId;
+    stDiagnostic.sMessage := check.sReason; RETURN;
+END_IF
+request.nCallerId := parent.nComponentId;
+request.nRequestId := FetchDisc.NextRequestId();
+receipt := FetchDisc.Config(request, FetchDisc.GetBaseSettings());
+IF NOT receipt.bAccepted THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := receipt.nDiagnosticId;
+    stDiagnostic.sMessage := receipt.sReason; RETURN;
+END_IF
+IF HMI_REGISTRY <> 0 THEN
+    child := FetchDisc.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure HMI relation rejected'; RETURN;
+    END_IF
+END_IF
+
+// --- DeltaToLoad ---
+DeltaToLoad.SET_E := ADR(_setDelta);
+DeltaToLoad.Bindings := Bindings;
+DeltaToLoad.OWNER := THIS^;
+DeltaToLoad.HMI_REGISTRY := HMI_REGISTRY;
+DeltaToLoad.sHmiPath := CONCAT(sHmiPath, '.DeltaToLoad');
+DeltaToLoad.sHmiParameterPath := CONCAT(DeltaToLoad.sHmiPath, '.Param');
+ctx.stIdentity.nComponentId := 2101;
+ctx.stIdentity.sName := 'DeltaToLoad';
+check := DeltaToLoad.Setup(ctx);
+IF NOT check.bPassed THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := check.nDiagnosticId;
+    stDiagnostic.sMessage := check.sReason; RETURN;
+END_IF
+request.nCallerId := parent.nComponentId;
+request.nRequestId := DeltaToLoad.NextRequestId();
+receipt := DeltaToLoad.Config(request, DeltaToLoad.GetBaseSettings());
+IF NOT receipt.bAccepted THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := receipt.nDiagnosticId;
+    stDiagnostic.sMessage := receipt.sReason; RETURN;
+END_IF
+IF HMI_REGISTRY <> 0 THEN
+    child := DeltaToLoad.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure HMI relation rejected'; RETURN;
+    END_IF
+END_IF
+
+// --- LoadDelta ---
+LoadDelta.SET_E := ADR(_setLoad);
+LoadDelta.Bindings := Bindings;
+LoadDelta.OWNER := THIS^;
+LoadDelta.HMI_REGISTRY := HMI_REGISTRY;
+LoadDelta.sHmiPath := CONCAT(sHmiPath, '.LoadDelta');
+LoadDelta.sHmiParameterPath := CONCAT(LoadDelta.sHmiPath, '.Param');
+ctx.stIdentity.nComponentId := 2102;
+ctx.stIdentity.sName := 'LoadDelta';
+check := LoadDelta.Setup(ctx);
+IF NOT check.bPassed THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := check.nDiagnosticId;
+    stDiagnostic.sMessage := check.sReason; RETURN;
+END_IF
+request.nCallerId := parent.nComponentId;
+request.nRequestId := LoadDelta.NextRequestId();
+receipt := LoadDelta.Config(request, LoadDelta.GetBaseSettings());
+IF NOT receipt.bAccepted THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := receipt.nDiagnosticId;
+    stDiagnostic.sMessage := receipt.sReason; RETURN;
+END_IF
+IF HMI_REGISTRY <> 0 THEN
+    child := LoadDelta.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure HMI relation rejected'; RETURN;
+    END_IF
+END_IF
+
+// --- Handover ---
+Handover.SET_E := ADR(_setHandover);
+Handover.Bindings := Bindings;
+Handover.OWNER := THIS^;
+Handover.HMI_REGISTRY := HMI_REGISTRY;
+Handover.sHmiPath := CONCAT(sHmiPath, '.Handover');
+Handover.sHmiParameterPath := CONCAT(Handover.sHmiPath, '.Param');
+ctx.stIdentity.nComponentId := 2103;
+ctx.stIdentity.sName := 'Handover';
+check := Handover.Setup(ctx);
+IF NOT check.bPassed THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := check.nDiagnosticId;
+    stDiagnostic.sMessage := check.sReason; RETURN;
+END_IF
+request.nCallerId := parent.nComponentId;
+request.nRequestId := Handover.NextRequestId();
+receipt := Handover.Config(request, Handover.GetBaseSettings());
+IF NOT receipt.bAccepted THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := receipt.nDiagnosticId;
+    stDiagnostic.sMessage := receipt.sReason; RETURN;
+END_IF
+IF HMI_REGISTRY <> 0 THEN
+    child := Handover.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure HMI relation rejected'; RETURN;
+    END_IF
+END_IF
+
+// --- AlphaPalletize ---
+AlphaPalletize.SET_E := ADR(_setPallet);
+AlphaPalletize.Bindings := Bindings;
+AlphaPalletize.OWNER := THIS^;
+AlphaPalletize.HMI_REGISTRY := HMI_REGISTRY;
+AlphaPalletize.sHmiPath := CONCAT(sHmiPath, '.AlphaPalletize');
+AlphaPalletize.sHmiParameterPath := CONCAT(AlphaPalletize.sHmiPath, '.Param');
+ctx.stIdentity.nComponentId := 2104;
+ctx.stIdentity.sName := 'AlphaPalletize';
+check := AlphaPalletize.Setup(ctx);
+IF NOT check.bPassed THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := check.nDiagnosticId;
+    stDiagnostic.sMessage := check.sReason; RETURN;
+END_IF
+request.nCallerId := parent.nComponentId;
+request.nRequestId := AlphaPalletize.NextRequestId();
+receipt := AlphaPalletize.Config(request, AlphaPalletize.GetBaseSettings());
+IF NOT receipt.bAccepted THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+    stDiagnostic.nDeviceCode := receipt.nDiagnosticId;
+    stDiagnostic.sMessage := receipt.sReason; RETURN;
+END_IF
+IF HMI_REGISTRY <> 0 THEN
+    child := AlphaPalletize.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure HMI relation rejected'; RETURN;
+    END_IF
+END_IF
+
+IF HMI_REGISTRY <> 0 THEN
+    parent := FetchDisc.GetIdentity();
+    child := Bindings.pA_Press^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pC_Change^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pC_Unstack^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pC_Pick^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pC_GoTo^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pF_Move^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    parent := DeltaToLoad.GetIdentity();
+    child := Bindings.pD_Move^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    parent := LoadDelta.GetIdentity();
+    child := Bindings.pC_Drop^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    parent := Handover.GetIdentity();
+    child := Bindings.pC_GoTo^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pF_Move^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pC_Press^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pD_Move^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pA_Landmark^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pA_Pick^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pA_GoTo^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    parent := AlphaPalletize.GetIdentity();
+    child := Bindings.pA_GoTo^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+    child := Bindings.pA_Drop^.GetIdentity();
+    IF NOT HMI_REGISTRY.Relate(parent.nComponentId, child.nComponentId, 'EXECUTION_CHILD') THEN
+        stDiagnostic.eCode := E_ExecutionError.INVALID_STATE;
+        stDiagnostic.sMessage := 'Procedure child HMI relation rejected'; RETURN;
+    END_IF
+END_IF
+
+_proceduresSetup := TRUE;
+SetupProcedures := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="StartProcedure" Id="{01041abe-1afb-57f7-ad5c-5d446dd3c87e}">
+      <Declaration><![CDATA[METHOD PRIVATE StartProcedure : BOOL
+VAR_INPUT
+    Procedure : I_ExecutableV2;
+    Component : I_Component;
+END_VAR
+VAR_OUTPUT
+    nId : ULINT;
+END_VAR
+VAR
+    request : ST_ExecutionRequest;
+    receipt : ST_ExecutionReceipt;
+    identity : ST_ComponentIdentity;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT CanSubmitChild() THEN RETURN; END_IF
+request := NewRequest();
+receipt := Procedure.StartExecution(request);
+nId := receipt.nExecutionId;
+identity := Component.GetIdentity();
+StartProcedure := RegisterExecution(Procedure, receipt, identity.nComponentId);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ApplyPermissions" Id="{10d94796-4fcf-4915-9070-9391480d68b5}">
+      <Declaration><![CDATA[METHOD PUBLIC ApplyPermissions
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Keep private procedure settings mapped before Setup and on each MAIN cycle.
+_setFetch.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
+_setFetch.nHmiCallerId := GVL_Permissions.nHmiCallerId;
+FetchDisc.bHmiManualExecutionAllowed := GVL_Permissions.bHmiManualExecutionAllowed;
+FetchDisc.bHmiParameterEditingAllowed := GVL_Permissions.bHmiParameterEditingAllowed;
+_setDelta.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
+_setDelta.nHmiCallerId := GVL_Permissions.nHmiCallerId;
+DeltaToLoad.bHmiManualExecutionAllowed := GVL_Permissions.bHmiManualExecutionAllowed;
+DeltaToLoad.bHmiParameterEditingAllowed := GVL_Permissions.bHmiParameterEditingAllowed;
+_setLoad.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
+_setLoad.nHmiCallerId := GVL_Permissions.nHmiCallerId;
+LoadDelta.bHmiManualExecutionAllowed := GVL_Permissions.bHmiManualExecutionAllowed;
+LoadDelta.bHmiParameterEditingAllowed := GVL_Permissions.bHmiParameterEditingAllowed;
+_setHandover.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
+_setHandover.nHmiCallerId := GVL_Permissions.nHmiCallerId;
+Handover.bHmiManualExecutionAllowed := GVL_Permissions.bHmiManualExecutionAllowed;
+Handover.bHmiParameterEditingAllowed := GVL_Permissions.bHmiParameterEditingAllowed;
+_setPallet.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
+_setPallet.nHmiCallerId := GVL_Permissions.nHmiCallerId;
+AlphaPalletize.bHmiManualExecutionAllowed := GVL_Permissions.bHmiManualExecutionAllowed;
+AlphaPalletize.bHmiParameterEditingAllowed := GVL_Permissions.bHmiParameterEditingAllowed;
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

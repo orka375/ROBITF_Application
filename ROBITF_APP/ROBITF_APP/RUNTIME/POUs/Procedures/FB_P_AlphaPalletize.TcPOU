@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_P_AlphaPalletize" Id="{694279fd-b75c-5299-a0ec-80b4dc401c49}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_P_AlphaPalletize EXTENDS FB_P_DemoBase
+VAR_INPUT
+    Param : ST_P_AlphaPalletize;
+END_VAR
+VAR_OUTPUT
+    bPlacementCommitted : BOOL;
+END_VAR
+VAR
+    _param : ST_P_AlphaPalletize;
+    _target : ST_Target;
+    _ownerId, _placementId, _nextPlacementId, _enableRequest : UDINT;
+    // On failure the uncertain pallet reservation remains until explicit reconciliation.
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Explicit Cyclic() service inherited from V2.
+]]></ST>
+    </Implementation>
+    <Method Name="GetHmiParameterSchema" Id="{b68eef8c-df71-514e-9606-cc2f6fe0b902}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiParameterSchema : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiParameterSchema := 'DEMO_ALPHAPALLETIZE';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="GetHmiType" Id="{411c36c5-a6e3-51a0-be24-d39467c7afd2}">
+      <Declaration><![CDATA[METHOD PROTECTED GetHmiType : STRING(32)
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetHmiType := 'DEMO_ALPHAPALLETIZE';
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnAcceptParameters" Id="{994588aa-602d-5d9b-b7cf-20099a34a9e6}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnAcceptParameters(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+_param := Param;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnDefineResources" Id="{d0b1a6a8-c145-546b-b274-fa3a0271194b}">
+      <Declaration><![CDATA[METHOD PROTECTED OnDefineResources
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RequireResource(_bindings.pAlpha^);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecute" Id="{c0bfee39-43e6-5f37-b8e4-16dec58a1be3}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecute
+VAR
+    request : ST_Request;
+    receipt : ST_RequestReceipt;
+    identity : ST_ComponentIdentity;
+    geometry : ST_PalletParameters;
+    zero : ST_Pose;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// ============================================================================
+// 1. APPLICATION PERMISSION / LIVE INTERLOCKS
+// ============================================================================
+IF NOT bApplicationPermit OR NOT Feedback.bInputsValid THEN
+    Fail('Procedure application permission or input validity lost');
+    RETURN;
+END_IF
+IF GetStepTime() >= _param.tStepTimeout THEN
+    Fail('Procedure step timeout');
+    RETURN;
+END_IF
+
+
+// ============================================================================
+// 2. SEQUENCE
+// ============================================================================
+CASE GetStep() OF
+
+    // ------------------------------------------------------------------------
+    // 10. APPLY TAUGHT PALLET ORIGIN / ENABLE GEOMETRY MANAGER
+    // ------------------------------------------------------------------------
+    10:
+        IF _bindings.pA_Pallet^.GetState() = E_ComponentState.READY THEN
+            IF _bindings.pA_Pallet^.GetCount() = 0 THEN
+                geometry := _bindings.pA_Pallet^.SET^.Param;
+                IF _bindings.pAlpha^.LoadSkillPoint(_param.sPalletStart,
+                    stTarget => geometry.stStart) <> E_Result.SUCCESS THEN
+                    Fail('Pallet start point unavailable'); RETURN;
+                END_IF
+                IF NOT _bindings.pA_Pallet^.ConfigurePallet(geometry) THEN
+                    Fail('Pallet geometry cannot be configured'); RETURN;
+                END_IF
+                _bindings.pA_Pallet^.SET^.Param := geometry;
+            END_IF
+            IF _enableRequest = 0 THEN
+                identity := GetIdentity();
+                request.nCallerId := identity.nComponentId;
+                request.nRequestId := _bindings.pA_Pallet^.NextRequestId();
+                receipt := _bindings.pA_Pallet^.Start(request);
+                _enableRequest := receipt.nRequestId;
+                IF NOT receipt.bAccepted THEN Fail('Pallet lifecycle start rejected'); END_IF
+            END_IF
+        ELSIF _bindings.pA_Pallet^.GetState() = E_ComponentState.EXECUTING THEN
+            SetStep(20, 'Reserve next pallet position');
+        ELSIF _bindings.pA_Pallet^.GetState() = E_ComponentState.FAULTED THEN
+            Fail('Pallet manager faulted');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 20. RESERVE THE NEXT POSITION
+    // ------------------------------------------------------------------------
+    20:
+        IF _nextPlacementId = UDINT#4294967295 THEN Fail('Placement ID space exhausted'); RETURN; END_IF
+        _nextPlacementId := _nextPlacementId + 1;
+        identity := GetIdentity();
+        _ownerId := identity.nComponentId;
+        _placementId := _nextPlacementId;
+        IF NOT _bindings.pA_Pallet^.ReservePosition(_ownerId, _placementId, stTarget => _target) THEN
+            Fail('Pallet position reservation rejected'); RETURN;
+        END_IF
+        SetStep(30, 'Move Alpha via PASSPOINT');
+
+    // ------------------------------------------------------------------------
+    // 30. APPROACH VIA PASSPOINT
+    // ------------------------------------------------------------------------
+    30:
+        IF NOT ChildPending() THEN _bindings.pA_GoTo^.Param.sPositionName := _param.sPassPoint; END_IF
+        IF RunChild(_bindings.pA_GoTo^, _bindings.pA_GoTo^, _bindings.pAlpha^) THEN
+            SetStep(40, 'Place on reserved pallet position');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 40. DROP AT THE RESERVED EXPLICIT TARGET
+    // ------------------------------------------------------------------------
+    40:
+        IF NOT ChildPending() THEN
+            _bindings.pA_Drop^.Param.stTarget := _target;
+            _bindings.pA_Drop^.Param.bUseExplicitTarget := TRUE;
+            _bindings.pA_Drop^.Param.stOffset := zero;
+            // Correct each reserved BLUE-top pallet target without moving the pallet grid.
+            _bindings.pA_Drop^.Param.stOffset.z :=
+                F_App_DiscHeightMm(_param.eDiscType) - _param.fTaughtDiscHeightMm;
+        END_IF
+        IF RunChild(_bindings.pA_Drop^, _bindings.pA_Drop^,
+            _bindings.pAlpha^, _bindings.pGimatic^) THEN
+            SetStep(50, 'Commit successful placement');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 50. COUNT ONLY THE SUCCESSFULLY COMPLETED PLACEMENT
+    // ------------------------------------------------------------------------
+    50:
+        // Operational placement confirmation follows the correlated successful
+        // DropAt result. It is not a fabricated object-presence sensor.
+        IF NOT _bindings.pA_Pallet^.ConfirmPlacement(_ownerId, _placementId, TRUE) THEN
+            Fail('Completed placement could not be committed'); RETURN;
+        END_IF
+        bPlacementCommitted := TRUE;
+        SetStep(60, 'Return via PASSPOINT');
+
+    // ------------------------------------------------------------------------
+    // 60. RETURN VIA PASSPOINT
+    // ------------------------------------------------------------------------
+    60:
+        IF NOT ChildPending() THEN _bindings.pA_GoTo^.Param.sPositionName := _param.sPassPoint; END_IF
+        IF RunChild(_bindings.pA_GoTo^, _bindings.pA_GoTo^, _bindings.pAlpha^) THEN
+            SetStep(70, 'Return Alpha to WAIT');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 70. RETURN TO WAIT
+    // ------------------------------------------------------------------------
+    70:
+        IF NOT ChildPending() THEN _bindings.pA_GoTo^.Param.sPositionName := _param.sWaitPoint; END_IF
+        IF RunChild(_bindings.pA_GoTo^, _bindings.pA_GoTo^, _bindings.pAlpha^) THEN
+            SetStep(80, 'Palletizing completed');
+        END_IF
+
+    // ------------------------------------------------------------------------
+    // 80. FINISH PROCEDURE
+    // ------------------------------------------------------------------------
+    80:
+        Complete();
+
+
+    // ------------------------------------------------------------------------
+    // INVALID STEP
+    // ------------------------------------------------------------------------
+    ELSE
+        Fail('Unknown procedure step');
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStart" Id="{ada69751-0673-5d8f-a8f9-b08566d97b26}">
+      <Declaration><![CDATA[METHOD PROTECTED OnStart : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT SUPER^.OnStart(stDiagnostic => stDiagnostic) THEN RETURN; END_IF
+bPlacementCommitted := FALSE;
+_enableRequest := 0;
+OnStart := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnValidateExecution" Id="{473f9b3a-a7d1-55de-979b-648406b6eaa2}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[OnValidateExecution := bApplicationPermit AND Feedback.bInputsValid AND ((Bindings.pAlpha <> 0) AND (Bindings.pGimatic <> 0) AND (Bindings.pA_Pallet <> 0) AND (Bindings.pA_GoTo <> 0) AND (Bindings.pA_Drop <> 0))
+    AND (Param.tStepTimeout > T#0S)
+    AND (F_App_DiscHeightMm(Param.eDiscType) > 0.0)
+    AND (Param.fTaughtDiscHeightMm >= 0.0) AND (Param.fTaughtDiscHeightMm <= 9.5);
+IF NOT OnValidateExecution THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'FB_P_AlphaPalletize: binding, permit, timeout, disc type or taught height invalid';
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

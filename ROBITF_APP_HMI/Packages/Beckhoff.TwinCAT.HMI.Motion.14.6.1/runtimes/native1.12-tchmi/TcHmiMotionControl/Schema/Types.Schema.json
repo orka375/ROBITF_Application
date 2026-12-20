@@ -1,0 +1,31 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema",
+    "definitions": {
+        "TcHmi.Controls.Beckhoff.TcHmiMotion.TcHmiMotionControl": {
+            "type": "object",
+            "frameworkInstanceOf": "TcHmi.Controls.System.TcHmiControl",
+            "frameworkControlType": "TcHmiMotionControl",
+            "frameworkControlNamespace": "TcHmi.Controls.Beckhoff.TcHmiMotion"
+        },
+        "TcHmiMotionControl": {
+            "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiMotion.TcHmiMotionControl"
+        },
+        "AllowedAxes": {
+            "$ref": "tchmi:framework#/definitions/TcHmi.Controls.Beckhoff.TcHmiMotion.TcHmiMotionControl.AllowedAxes"
+        },
+        "TcHmi.Controls.Beckhoff.TcHmiMotion.TcHmiMotionControl.AllowedAxes": {
+            "title": "AllowedAxes",
+            "type": "array",
+            "items": {
+                "title": "Axis ID",
+                "description": "The ID of an axis to be allowed. Axis IDs can be found in the NC configuration.",
+                "type": "integer"
+            }
+        },
+        "TcHmi.Controls.Beckhoff.TcHmiMotion.TcHmiMotionControl.DataSourceMode": {
+            "title": "DataSourceMode",
+            "type": "string",
+            "enum": ["NC", "NC & PLC"]
+        }
+    }
+}

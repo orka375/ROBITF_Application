@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_Foxtrott" Id="{761d627e-0262-5eed-bf9d-9a1261a02938}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+
+    // ------------------------------------------------------------------------
+    // 1. DEVICE / IDENTITY
+    // ------------------------------------------------------------------------
+    AXIS_FOXTROTT : FB_D3_Axis;
+    COMM_XENAX : FB_A6_Comm_Xenax;
+    TRANSPORT_XENAX : FB_A0_Transport_Xenax;
+    JS_INIT : JS_MC_Init; // Link installed drive/PDO configuration.
+
+    // ------------------------------------------------------------------------
+    // 2. SETTINGS / FEATURE COMPOSITION
+    // ------------------------------------------------------------------------
+    // COMM: endpoint, native transport limits, timeouts.
+    // MOTION: default dynamics and commissioning envelope.
+    // PM: point storage; HOME/SAFE names belong to the device settings.
+    // JOG / SAFETY / COMMAND retain their V2 defaults where V1 set nothing.
+    SET_AXIS_FOXTROTT : ST_Settings_Xenax := (
+        bEnabled := TRUE,
+        COMM := (
+            nReferenceMode := gcJS_MC.jsmcREFERENCE_MODE_DONT_CHANGE
+        ),
+        MOTION := (
+            DefaultLinearVelocity := 35.0,
+            DefaultLinearAcceleration := 100.0,
+            Limits := (
+                bAxis := TRUE,
+                bEnforceAxis := TRUE,
+                fAxisMin := 0.0,
+                fAxisMax := 400.0,
+                fMaxVelocity := 80.0,
+                fMaxAcceleration := 1000.0,
+                fMaxDeceleration := 1000.0,
+                fMaxJerk := 3000.0
+            )
+        ),
+        sHomePoint := 'HOME',
+        sSafePoint := 'SAFE'
+    );
+
+    // ------------------------------------------------------------------------
+    // 3. PM / POINT STORAGE
+    // ------------------------------------------------------------------------
+    // PM.sDirectory, sFileName, bAutoLoad, bAutoPersist are inside settings.
+    // Empty file name resolves to <device name>_saved_points.txt.
+
+    // ------------------------------------------------------------------------
+    // 4. JOG
+    // ------------------------------------------------------------------------
+    // Jog settings are inside SET_AXIS_FOXTROTT.JOG.
+
+    // ------------------------------------------------------------------------
+    // 5. SAFETY / APPLICATION INTERLOCKS
+    // ------------------------------------------------------------------------
+    // Current feedback is supplied by the physical IO integration.
+    // Configure_XX does not turn unknown feedback into valid evidence.
+
+    // ------------------------------------------------------------------------
+    // 6. COMMAND / HOMING
+    // ------------------------------------------------------------------------
+    HOMING : ST_CommandParam := (
+        fVelocity := 5.0
+    );
+
+    // ------------------------------------------------------------------------
+    // 7. MESSENGER / HMI
+    // ------------------------------------------------------------------------
+    // Use inherited sLogSource/sLogGroup and the component identity.
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

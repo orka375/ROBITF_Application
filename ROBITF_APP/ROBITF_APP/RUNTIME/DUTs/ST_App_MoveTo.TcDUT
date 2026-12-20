@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<DUT Name="ST_App_MoveTo" Id="{1781b406-06bb-537a-a95a-8f6b223198d9}">
+<Declaration><![CDATA[TYPE ST_App_MoveTo :
+STRUCT
+    sPositionName : STRING(80) := 'AAA';
+    fVelocity : LREAL := 20.0;
+    fAcceleration : LREAL := 400.0;
+    fDeceleration : LREAL;
+    fJerk : LREAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+</DUT>
+</TcPlcObject>

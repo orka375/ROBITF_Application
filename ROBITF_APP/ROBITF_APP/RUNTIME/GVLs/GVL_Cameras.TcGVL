@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+<GVL Name="GVL_Cameras" Id="{9dcc9e26-5b66-505e-95f9-8062271f9d40}">
+<Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+    // ========================================================================
+    // VERISENS — DEVICE / COMM / CALIBRATION
+    // ========================================================================
+    CAMERA_VERISENS : FB_D2_Camera;
+    COMM_VERISENS : FB_A4_Comm_Baumer;
+    TRANSPORT_VERISENS : FB_A0_Transport_Baumer;
+
+    SET_CAM_VERISENS : ST_Settings_Camera;
+    SET_COMM_VERISENS : ST_Settings_Comm_Baumer := (
+        sCameraIP := '192.168.250.40',
+        nPort := 23,
+        sTxTerminator := '$R',
+        sRxTerminator := '$R',
+        tCommandAckTimeout := T#30S,
+        tCommandStartTimeout := T#30S,
+        tCommandExecutionTimeout := T#30S
+    );
+
+    // Single calibration source, camera mounted on Alpha's flange / link 6.
+    stFlangeCamera : ST_Pose := (
+        x := 90.0, y := 25.0, z := 48.0,
+        roll := 0.0, pitch := 0.0, yaw := 0.0
+    );
+END_VAR
+]]></Declaration>
+</GVL>
+</TcPlcObject>

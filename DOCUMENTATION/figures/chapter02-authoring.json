@@ -1,11 +1,11 @@
 {
   "brief": "../thesis-chapter-02-image-placeholders.md",
-  "scope": "C2-01 through C2-38; C2-01 and C2-02 approved earlier, C2-03 through C2-38 created in this production pass",
+  "scope": "C2-01 through C2-58; the source files and thesis contain the versioned figure assets",
   "style": "A: light fills, family colors, outline icons, short English labels; no added figure titles",
-  "editable_sources": "SVG; regenerate C2-03 through C2-38 with generate-chapter02-rest.py",
+  "editable_sources": "SVG; regenerate C2-03 through C2-38 with generate-chapter02-rest.py and C2-39 through C2-58 with generate-chapter02-39-58.py",
   "previews": "PNG at 2x SVG dimensions, rendered with render-chapter02.ps1",
   "evidence": "Conceptual and explanatory drawings based on source inspection; no build, runtime capture, hardware measurement or commissioned geometry",
-  "insertion": "C2-01 through C2-38 are embedded in thesis chapter 2 as normal figures; captions and labels retained; portable PNG/SVG copies are in thesis/figures/chapter02",
+  "insertion": "C2-01 through C2-58 are embedded in thesis chapter 2 as normal figures; captions and labels retained; portable PNG/SVG copies are in thesis/figures/chapter02",
   "source_checks": [
     "DOCUMENTATION chapters 01 through 09 and 11 through 13",
     "RUNTIME MAIN: bindings of PICK to robot/gripper, cyclic order and live permission",
@@ -209,6 +209,106 @@
       "id": "C2-38",
       "svg": "chapter02-38-cell-speed.svg",
       "png": "chapter02-38-cell-speed.png"
+    },
+    {
+      "id": "C2-39",
+      "svg": "chapter02-39-application-connections.svg",
+      "png": "chapter02-39-application-connections.png"
+    },
+    {
+      "id": "C2-40",
+      "svg": "chapter02-40-application-startup.svg",
+      "png": "chapter02-40-application-startup.png"
+    },
+    {
+      "id": "C2-41",
+      "svg": "chapter02-41-application-cycle.svg",
+      "png": "chapter02-41-application-cycle.png"
+    },
+    {
+      "id": "C2-42",
+      "svg": "chapter02-42-application-permission.svg",
+      "png": "chapter02-42-application-permission.png"
+    },
+    {
+      "id": "C2-43",
+      "svg": "chapter02-43-application-pick-trace.svg",
+      "png": "chapter02-43-application-pick-trace.png"
+    },
+    {
+      "id": "C2-44",
+      "svg": "chapter02-44-diagnostic-paths.svg",
+      "png": "chapter02-44-diagnostic-paths.png"
+    },
+    {
+      "id": "C2-45",
+      "svg": "chapter02-45-diagnostic-cause.svg",
+      "png": "chapter02-45-diagnostic-cause.png"
+    },
+    {
+      "id": "C2-46",
+      "svg": "chapter02-46-stop-confirmation.svg",
+      "png": "chapter02-46-stop-confirmation.png"
+    },
+    {
+      "id": "C2-47",
+      "svg": "chapter02-47-recovery-decisions.svg",
+      "png": "chapter02-47-recovery-decisions.png"
+    },
+    {
+      "id": "C2-48",
+      "svg": "chapter02-48-relative-replay.svg",
+      "png": "chapter02-48-relative-replay.png"
+    },
+    {
+      "id": "C2-49",
+      "svg": "chapter02-49-hmi-data.svg",
+      "png": "chapter02-49-hmi-data.png"
+    },
+    {
+      "id": "C2-50",
+      "svg": "chapter02-50-hmi-request.svg",
+      "png": "chapter02-50-hmi-request.png"
+    },
+    {
+      "id": "C2-51",
+      "svg": "chapter02-51-hmi-jog-hold.svg",
+      "png": "chapter02-51-hmi-jog-hold.png"
+    },
+    {
+      "id": "C2-52",
+      "svg": "chapter02-52-hmi-acknowledgement.svg",
+      "png": "chapter02-52-hmi-acknowledgement.png"
+    },
+    {
+      "id": "C2-53",
+      "svg": "chapter02-53-hmi-overview.svg",
+      "png": "chapter02-53-hmi-overview.png"
+    },
+    {
+      "id": "C2-54",
+      "svg": "chapter02-54-simulation-paths.svg",
+      "png": "chapter02-54-simulation-paths.png"
+    },
+    {
+      "id": "C2-55",
+      "svg": "chapter02-55-simulation-point-exchange.svg",
+      "png": "chapter02-55-simulation-point-exchange.png"
+    },
+    {
+      "id": "C2-56",
+      "svg": "chapter02-56-extension-points.svg",
+      "png": "chapter02-56-extension-points.png"
+    },
+    {
+      "id": "C2-57",
+      "svg": "chapter02-57-library-delivery.svg",
+      "png": "chapter02-57-library-delivery.png"
+    },
+    {
+      "id": "C2-58",
+      "svg": "chapter02-58-capability-checks.svg",
+      "png": "chapter02-58-capability-checks.png"
     }
   ]
 }

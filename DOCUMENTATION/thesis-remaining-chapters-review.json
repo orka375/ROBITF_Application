@@ -1,0 +1,908 @@
+{
+  "scope": "Remaining active thesis chapters, terminology, abstract and appendices; chapter 2 used as reference",
+  "compilation_performed": false,
+  "pdf_generation_performed": false,
+  "runtime_tests_performed": false,
+  "source_code_edits_performed": false,
+  "existing_validation_records_read_only": true,
+  "audited_active_files": {
+    "content/01_introduction.tex": {
+      "before": {
+        "sha256": "2d988a9c59cf801d3edd5d423a0a83d01a368f28f81105083a6649f6bccc6a47",
+        "lines": 280
+      },
+      "after_sha256": "2d988a9c59cf801d3edd5d423a0a83d01a368f28f81105083a6649f6bccc6a47",
+      "lines": 280,
+      "changed": false
+    },
+    "content/03_application_development/01_application_workflow_and_interfaces.tex": {
+      "before": {
+        "sha256": "7a8c0da62d0699e44c9b1a3c4b04acf48cb10dc96daf3cff915ba9c0a600a4b9",
+        "lines": 89
+      },
+      "after_sha256": "7a8c0da62d0699e44c9b1a3c4b04acf48cb10dc96daf3cff915ba9c0a600a4b9",
+      "lines": 89,
+      "changed": false
+    },
+    "content/03_application_development/02_creating_an_application.tex": {
+      "before": {
+        "sha256": "b51403df825f3c74dd47942cb63d143b2bc8879ada2b691452ccc49816b18a2b",
+        "lines": 50
+      },
+      "after_sha256": "b51403df825f3c74dd47942cb63d143b2bc8879ada2b691452ccc49816b18a2b",
+      "lines": 50,
+      "changed": false
+    },
+    "content/03_application_development/03_executing_robot_commands.tex": {
+      "before": {
+        "sha256": "cd68d38f05623facddef97948320d16cc300256d412cd9c88aecba9bb4571fbb",
+        "lines": 30
+      },
+      "after_sha256": "cd68d38f05623facddef97948320d16cc300256d412cd9c88aecba9bb4571fbb",
+      "lines": 30,
+      "changed": false
+    },
+    "content/03_application_development/04_positions_tools_and_recipes.tex": {
+      "before": {
+        "sha256": "cbdc022534483f35e85942374d8d955e4909f7a22d0a45f3e490116bae6dc817",
+        "lines": 21
+      },
+      "after_sha256": "cbdc022534483f35e85942374d8d955e4909f7a22d0a45f3e490116bae6dc817",
+      "lines": 21,
+      "changed": false
+    },
+    "content/03_application_development/05_using_the_hmi.tex": {
+      "before": {
+        "sha256": "2581892634289476f09eb6035e45d422f4660b08f313f81534f1483dabfdaccc",
+        "lines": 15
+      },
+      "after_sha256": "2581892634289476f09eb6035e45d422f4660b08f313f81534f1483dabfdaccc",
+      "lines": 15,
+      "changed": false
+    },
+    "content/03_application_development/06_application_integration.tex": {
+      "before": {
+        "sha256": "6478388c25c7023f894b6a830b285d3d9d12b74a1d96ed7cbe11c1855cf610c5",
+        "lines": 81
+      },
+      "after_sha256": "6478388c25c7023f894b6a830b285d3d9d12b74a1d96ed7cbe11c1855cf610c5",
+      "lines": 81,
+      "changed": false
+    },
+    "content/03_application_development/08_fana_engineering_workflow.tex": {
+      "before": {
+        "sha256": "287d891a0f417ecb8d7144c2f865fd977a023d33facbcbab01a10444395f6a88",
+        "lines": 69
+      },
+      "after_sha256": "287d891a0f417ecb8d7144c2f865fd977a023d33facbcbab01a10444395f6a88",
+      "lines": 69,
+      "changed": false
+    },
+    "content/03_application_development.tex": {
+      "before": {
+        "sha256": "4f5a17b7c73803cfac1a2c86d3ba28eabb4a3a666784d41400763b6aec3f7e9e",
+        "lines": 7
+      },
+      "after_sha256": "0f4ecd338a2f31e0e66d9d2324f36580cd2319f23a53977a4cf78b38a1651831",
+      "lines": 10,
+      "changed": true
+    },
+    "content/04_simulation.tex": {
+      "before": {
+        "sha256": "5e0e44876d31f10c8c36af34fb4c87ff52d0551b9c94a0beb3eb2f25a3a933ed",
+        "lines": 245
+      },
+      "after_sha256": "8621ea849eab90a46196035652e4196d4e2abcb26e756eb33c497107c7413434",
+      "lines": 253,
+      "changed": true
+    },
+    "content/05_extending/01_extension_case.tex": {
+      "before": {
+        "sha256": "487e7bc13dfcaa4b21ce11255fccc4940ad20f4d9d74c25954015a4f99c14e19",
+        "lines": 30
+      },
+      "after_sha256": "487e7bc13dfcaa4b21ce11255fccc4940ad20f4d9d74c25954015a4f99c14e19",
+      "lines": 30,
+      "changed": false
+    },
+    "content/05_extending/02_robot_specialization.tex": {
+      "before": {
+        "sha256": "d71917e8d92318b5f4f86a2e2ebf151c1efd4b63da78b460b54bf6ed3151e13b",
+        "lines": 33
+      },
+      "after_sha256": "d71917e8d92318b5f4f86a2e2ebf151c1efd4b63da78b460b54bf6ed3151e13b",
+      "lines": 33,
+      "changed": false
+    },
+    "content/05_extending/03_communication_adapter.tex": {
+      "before": {
+        "sha256": "d71b5db1c70689fffa41545995257bd6359c184853d9c410ea45a5cac9e345b0",
+        "lines": 127
+      },
+      "after_sha256": "d71b5db1c70689fffa41545995257bd6359c184853d9c410ea45a5cac9e345b0",
+      "lines": 127,
+      "changed": false
+    },
+    "content/05_extending/03_slowpull_skill.tex": {
+      "before": {
+        "sha256": "d3d590eb11dda003074735cf289f774e0066a3cd1205c5e7aef16b382df3dcd3",
+        "lines": 350
+      },
+      "after_sha256": "d3d590eb11dda003074735cf289f774e0066a3cd1205c5e7aef16b382df3dcd3",
+      "lines": 350,
+      "changed": false
+    },
+    "content/05_extending/04_application_configuration.tex": {
+      "before": {
+        "sha256": "c093df287d2b8e6b77611b225d01530ad8438ae3999669cba396a8690ade4729",
+        "lines": 106
+      },
+      "after_sha256": "c093df287d2b8e6b77611b225d01530ad8438ae3999669cba396a8690ade4729",
+      "lines": 106,
+      "changed": false
+    },
+    "content/05_extending/05_hmi_integration.tex": {
+      "before": {
+        "sha256": "8c5317710d429d8908f3723da6f5b18c2efa39eeb23818d019e50f6a4be0534d",
+        "lines": 65
+      },
+      "after_sha256": "8c5317710d429d8908f3723da6f5b18c2efa39eeb23818d019e50f6a4be0534d",
+      "lines": 65,
+      "changed": false
+    },
+    "content/05_extending.tex": {
+      "before": {
+        "sha256": "5b36878d0597a42833a4559a0c7836969d203234aab0c1e45665c57755e68753",
+        "lines": 6
+      },
+      "after_sha256": "60a32613be592faea7854eb57a482f50853e2411d6bf2b23eb06cc11f6e515ab",
+      "lines": 9,
+      "changed": true
+    },
+    "content/06_discussion/00_overview.tex": {
+      "before": {
+        "sha256": "78549f1e0ad46ad70f7a21fafe1ddbd4bf00abd9be7847e7bcdb08f65ab3e91e",
+        "lines": 32
+      },
+      "after_sha256": "2836fadf723bb77f0bd04d14d42833ff1359c6d2ab1214b2bc44b9dd54c65c97",
+      "lines": 30,
+      "changed": true
+    },
+    "content/06_discussion/01_stopping_recovery_and_diagnostics.tex": {
+      "before": {
+        "sha256": "032c22ec8171d8acf46ce11749fdcd731c6fd29c7df8f0d0243b3f70d87fa658",
+        "lines": 98
+      },
+      "after_sha256": "7fb38f0e2ffee45ab0147ddb30089f097200efd8e7cdfff020a43bf2a85121a8",
+      "lines": 96,
+      "changed": true
+    },
+    "content/06_discussion/01a_skill_execution.tex": {
+      "before": {
+        "sha256": "46eb5d912e9025c010ab2e39de6c554f7c549ea3bc7f7a0d7b82db3c291f33b5",
+        "lines": 60
+      },
+      "after_sha256": "7b2ab8a5c4191de98815224f7df41c95197abc6954cabdb958fa33fb12f9494b",
+      "lines": 43,
+      "changed": true
+    },
+    "content/06_discussion/01b_communication_features.tex": {
+      "before": {
+        "sha256": "49b31f16eb51cee863c1c0dd7b60f0e370683f2c13036f1f5a9fbe9515257fce",
+        "lines": 35
+      },
+      "after_sha256": "f127ab99c5377aa3d0c87689093765ecf436f2458f19650cc0c02f1bd4c5fa72",
+      "lines": 26,
+      "changed": true
+    },
+    "content/06_discussion/02_lifecycle_and_state_machines.tex": {
+      "before": {
+        "sha256": "4a7ff680b9d9f7c1131cb6a2a9865f53cd2ac060b8dde49ac75480d9dd805aaf",
+        "lines": 32
+      },
+      "after_sha256": "d9367c3ad05d176195a70b87cd10ed92d354062a8df5f7e41247b43830e2d47f",
+      "lines": 31,
+      "changed": true
+    },
+    "content/06_discussion/06_physical_ai_points_and_sequences.tex": {
+      "before": {
+        "sha256": "c7dcdfd268d7bfe8d66249a3343d4f7da44ad371d46fafe43e69e55c3ff1f5f7",
+        "lines": 34
+      },
+      "after_sha256": "203498a957d40ece4db39d26d6e2f866ef370d0221c740a13789bdfdc8752053",
+      "lines": 32,
+      "changed": true
+    },
+    "content/06_discussion.tex": {
+      "before": {
+        "sha256": "c7bb7a3632edeac960a9c04d0e9ecdb51428e8f1a1d93bdc525095e70a45bbec",
+        "lines": 10
+      },
+      "after_sha256": "c7bb7a3632edeac960a9c04d0e9ecdb51428e8f1a1d93bdc525095e70a45bbec",
+      "lines": 10,
+      "changed": false
+    },
+    "content/07_conclusion.tex": {
+      "before": {
+        "sha256": "fb301db7d1b0fc6210400ce10c3a52463138d82c7efbf8bb55bbdb6256edcda9",
+        "lines": 195
+      },
+      "after_sha256": "906c68c4f467ff61c956216aed7c1ed41d26e81fc08923b969548eab1be6e5a7",
+      "lines": 199,
+      "changed": true
+    },
+    "content/abstract.tex": {
+      "before": {
+        "sha256": "ba0460dd4cc4880ac42a09f12e6994fb52c5c49cf80c6c4b078b1df3c98f308c",
+        "lines": 28
+      },
+      "after_sha256": "ba0460dd4cc4880ac42a09f12e6994fb52c5c49cf80c6c4b078b1df3c98f308c",
+      "lines": 28,
+      "changed": false
+    },
+    "content/appendix_ai_development.tex": {
+      "before": {
+        "sha256": "109322379001da253c9f25416f6aef61861924119a38cefbf0012e8c6cbdd47c",
+        "lines": 58
+      },
+      "after_sha256": "2f7655c09e60229d3aa716cce0994b378545f1baf4eea32a34181edc028b3e96",
+      "lines": 55,
+      "changed": true
+    },
+    "content/appendix_application_reference.tex": {
+      "before": {
+        "sha256": "06a0d62dd901740ec702d934f2974b05839727f61538307c21059c604f2fb34f",
+        "lines": 545
+      },
+      "after_sha256": "44afbc360fd7efebaf64cd5c70fba8c1102d7420612d322d260e7a3b7b566f43",
+      "lines": 548,
+      "changed": true
+    },
+    "content/appendix_implementation_checklists.tex": {
+      "before": {
+        "sha256": "48deb37e7e24b7b874b9ff9a17f4c38a2e2ee0f458c1310427b7f4fcdbd4fd17",
+        "lines": 72
+      },
+      "after_sha256": "45ca05892029ade12908af9e362b336ad734723cc73ec9245071f192d8a5e0ae",
+      "lines": 75,
+      "changed": true
+    },
+    "content/appendix_simulation_reference.tex": {
+      "before": {
+        "sha256": "ca11e0589d58923c0db782aedf817bb8f02aed0fba08ad7f102c10f4fe92fe13",
+        "lines": 81
+      },
+      "after_sha256": "b45d995d5f11876ade7db7a728c4dee835498222f75af145f5e12058a1e14f31",
+      "lines": 82,
+      "changed": true
+    },
+    "content/terminology.tex": {
+      "before": {
+        "sha256": "ca7b8132edf83f2df80e2474a4559ae7151e1426f069a7d82e22f94e8525dc2d",
+        "lines": 70
+      },
+      "after_sha256": "144fb03930b328cdfc87ed1e52eb1dae398534f61f2b7e00bd402bf989f9eb97",
+      "lines": 70,
+      "changed": true
+    },
+    "robotinterface.tex": {
+      "before": {
+        "sha256": "37f39cb71279fa677d213c2d8acfdca24a00ac4b2f89a4f9ca4fae4985796507",
+        "lines": 190
+      },
+      "after_sha256": "37f39cb71279fa677d213c2d8acfdca24a00ac4b2f89a4f9ca4fae4985796507",
+      "lines": 190,
+      "changed": false
+    }
+  },
+  "excluded_discussion_drafts_reviewed": [
+    {
+      "path": "content/06_discussion/03_inheritance_composition_and_hooks.tex",
+      "sha256": "ab06587f4fa66d037acd2e1a108b4b534557a2ea92eac9e06a5facdd746a9f06"
+    },
+    {
+      "path": "content/06_discussion/04_generalizing_the_component_model.tex",
+      "sha256": "22890f61728a1706fc8d13ba1cd87ed71be99e275c51c5b63bc8d14bce8eb5c0"
+    },
+    {
+      "path": "content/06_discussion/05_execution_abstractions_and_interfaces.tex",
+      "sha256": "678b5c51aee666d775e5bc946aac35a9501944cabaa57a27689e67b48c39b313"
+    }
+  ],
+  "active_input_graph_files": 47,
+  "checks": {
+    "missing_inputs": [],
+    "unresolved_references": [
+      {
+        "path": "content/03_application_development/01_application_workflow_and_interfaces.tex",
+        "line": 77,
+        "label": "sec:architecture_commands"
+      },
+      {
+        "path": "content/03_application_development/02_creating_an_application.tex",
+        "line": 38,
+        "label": "sec:architecture_skills"
+      },
+      {
+        "path": "content/03_application_development/04_positions_tools_and_recipes.tex",
+        "line": 19,
+        "label": "sec:architecture_points"
+      },
+      {
+        "path": "content/03_application_development/05_using_the_hmi.tex",
+        "line": 13,
+        "label": "sec:architecture_hmi_command_walkthrough"
+      },
+      {
+        "path": "content/03_application_development/03_executing_robot_commands.tex",
+        "line": 15,
+        "label": "sec:architecture_commands"
+      },
+      {
+        "path": "content/03_application_development/03_executing_robot_commands.tex",
+        "line": 25,
+        "label": "sec:architecture_recovery"
+      },
+      {
+        "path": "content/05_extending/03_communication_adapter.tex",
+        "line": 82,
+        "label": "sec:architecture_commands"
+      },
+      {
+        "path": "content/05_extending/03_communication_adapter.tex",
+        "line": 126,
+        "label": "sec:architecture_results"
+      },
+      {
+        "path": "content/05_extending/03_slowpull_skill.tex",
+        "line": 141,
+        "label": "sec:architecture_commands"
+      },
+      {
+        "path": "content/appendix_application_reference.tex",
+        "line": 69,
+        "label": "sec:architecture_commands"
+      },
+      {
+        "path": "content/appendix_application_reference.tex",
+        "line": 73,
+        "label": "sec:architecture_safety"
+      },
+      {
+        "path": "content/appendix_application_reference.tex",
+        "line": 464,
+        "label": "sec:architecture_commands"
+      }
+    ],
+    "duplicate_labels": {},
+    "missing_citations": [],
+    "environment_errors": [],
+    "brace_errors_outside_listings": []
+  },
+  "source_files": [
+    {
+      "path": "Masterproject2/10_Twincat/RobotInterface_Application_Example/RobotInterface_Application_Example/RUNTIME/POUs/Robots/Staubli/FB_2_COMM_STAUBLI.TcPOU",
+      "sha256": "d7d64063cd94e902944f71b66bdd968e69a547f18e648748d32e1379dad493bd"
+    },
+    {
+      "path": "Masterproject2/10_Twincat/RobotInterface_Application_Example/RobotInterface_Application_Example/RUNTIME/POUs/Robots/Staubli/ROBOT_STAUBLI.TcPOU",
+      "sha256": "894ee112e256ba16da4f0e4da14989591d462fd0cb7db070badd78588e8a9f98"
+    },
+    {
+      "path": "Masterproject2/10_Twincat/RobotInterface_Application_Example/RobotInterface_Application_Example/RUNTIME/POUs/Robots/Staubli/ST_Settings_Comm_Staubli.TcDUT",
+      "sha256": "2157efe97e98c0b0db901c181ac799bcfe1bc1fb90f8adf5c641f772302a5bb8"
+    },
+    {
+      "path": "Masterproject2/10_Twincat/RobotInterface_Application_Example/RobotInterface_Application_Example/RUNTIME/POUs/Skills/Skill_SlowPull/Skill_SlowPull.TcPOU",
+      "sha256": "52b3d7dd7b9c62d49e458445eb0e7b3b4fc18a324ffc0ce6380230b059b82c5e"
+    },
+    {
+      "path": "Masterproject2/10_Twincat/RobotInterface_Application_Example/RobotInterface_Application_Example/RUNTIME/POUs/Skills/Skill_SlowPull/stParam_SlowPull.TcDUT",
+      "sha256": "8096d14472e1bfb93432c9d04b6cb808adff28f7ee79676441fd1e317322ea0d"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/DUTs/ST_CELL_DEVICE_INPUT.TcDUT",
+      "sha256": "841fe89b7e40ca264a62ceb5074268d7f39c43327a799bf787a4ad5869a046e2"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/DUTs/ST_CellMotionProfile.TcDUT",
+      "sha256": "94e0cc5e82bf07d002b967fb184698088425f23f174ed3d6e0d373d1f9ec2ae6"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/DUTs/ST_RUNTIME_STATUS.TcDUT",
+      "sha256": "185915761a47060d3862baa0008df0943d63f46037157106b82a367401993c6e"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_RUNTIME.TcGVL",
+      "sha256": "db4d7568fd76ce665d71152fb25ef3e9bcabb789ad2658263216a64bbde34506"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/GVLs/GVL_SETTINGS.TcGVL",
+      "sha256": "a5651c906aaf4b5919a4e5a581f0858d7508c6c6e0f973c87e1c8c0368727c07"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/POUs/FB_CellMotionProfile.TcPOU",
+      "sha256": "7ef5282298430312ca8d51835cc21e3f7c102fd9a1c7024a5c9ffecde6109034"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/POUs/MAIN.TcPOU",
+      "sha256": "fa8d9b58e3f0028473b94f7638c2427f9eb41cf30db4baf6fa284801ec900394"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/PlcTask.TcTTO",
+      "sha256": "9504f6fcadd8cc0398646c8918b98e58d5a10cd11bb7f091b5ffe747ba3c37a1"
+    },
+    {
+      "path": "ROBITF_Application/Application Project1/RUNTIME/RUNTIME.plcproj",
+      "sha256": "19189ac1b24ae2366540aa8dc12b0bec1449e17bbd5ddf33375b98e3a70477cb"
+    },
+    {
+      "path": "ROBITF_Application/JOG-Nachpruefung.md",
+      "sha256": "21ea43376a362c52a36d8ffb769703c5215b2a1b01a0fe1f615d1c569ca2a2bd"
+    },
+    {
+      "path": "ROBITF_Application/PickAt-Simulation.md",
+      "sha256": "965fec653be99dd4748cb3cafd191c73fa504f529bf213588d5bc58e6f68e22c"
+    },
+    {
+      "path": "ROBITF_Application_Cell/.demo-validation/run-20261220-013037-013/library-source-manifest.json",
+      "sha256": "3eb1956ab438227f9a66179cdebe40ac1f38beb8c004bf7671f4f543ba6518f6"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/DUTs/E_DemoDiscType.TcDUT",
+      "sha256": "e57959cd31a1281310c21af37c0cceb274ece66f8c2341d3687df48544c360fb"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/DUTs/ST_CELL_DEVICE_INPUT.TcDUT",
+      "sha256": "841fe89b7e40ca264a62ceb5074268d7f39c43327a799bf787a4ad5869a046e2"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/DUTs/ST_DemoState.TcDUT",
+      "sha256": "b309c1ebf37dfeaf958a3387be0078935f07a710f3e3d2ca44a6cfd7a82494c8"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/DUTs/ST_MECA_NATIVE_IN.TcDUT",
+      "sha256": "892f1b9eb5e4cd1d525a60abc0911702ece1e7ca977f85d9dd7c405937b7c31a"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/DUTs/ST_MECA_NATIVE_OUT.TcDUT",
+      "sha256": "e810fc243f758a00269532245f4c66ba7b2907b28529ec452828d71613ae2e7e"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/DUTs/ST_Recipe_Demo.TcDUT",
+      "sha256": "18a11aeddc73f4af3fa44d81a0edbbcbb5e9cf1b4abda161e13817c5cfbc42c7"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/DUTs/ST_V1_MOTION_CONFIG.TcDUT",
+      "sha256": "7cd579be35603f2e30b96a9fbbe071d1bcf6e39c75e8bea1a9ed9e9978525c60"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/GVLs/GVL_RUNTIME.TcGVL",
+      "sha256": "29250faf6119a675cc293d336ce3766c1ef6393d45e7a6bb75af0a54e55ba369"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/GVLs/GVL_SETTINGS.TcGVL",
+      "sha256": "2a1a6fe9898d7876a16a4de0de99f26801287594bcf2a49a370fadc360fbb935"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/FB_DemoFetchWork.TcPOU",
+      "sha256": "5e73335dca958e32b4b98d810a28ec1fe01d5b6d128909e392b452a893939c01"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/FB_DemoTask.TcPOU",
+      "sha256": "ea85b8585cb0f29a6509a7ac260a1bb21f36f9b79d984fde864c6b37b5a1d6cc"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/F_DemoAtPoint.TcPOU",
+      "sha256": "b6ea9909460384b72d552d3fb7ea701759f340c9d492b8498c6a62edca1ca603"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/Process_Demo.TcPOU",
+      "sha256": "414b49f978972317d5428cafc80ad8569e0b89814021584ad0de15f0f2a06d8d"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/Task_AlphaPalletize.TcPOU",
+      "sha256": "5337b8c67bc5f3262a50df1799ba51b286d4a0771b701bcd9dc3ebb09cab8562"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/Task_CharlieFetchDisc.TcPOU",
+      "sha256": "e21cede55439a64c3247f2684501afb9faeabcf3e3cab3c36f2116d421b9b7d3"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/Task_DeltaToLoad.TcPOU",
+      "sha256": "c1bdcec8b26677a602b57bdb45bc0e51dc46e582df72f424d243f42c1bfbe642"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/Task_HandoverDeltaToAlpha.TcPOU",
+      "sha256": "d5bfe66a759cd4b2e20d14737bca2a980eb9b88909cec1d1ecb30b75629130c6"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/Demo/Task_LoadDelta.TcPOU",
+      "sha256": "f95870be450e6b113ffdccdfa99090caf543abb79ecbd76483697f7ac5136722"
+    },
+    {
+      "path": "ROBITF_Application_Cell/Application Project1/RUNTIME/POUs/MAIN.TcPOU",
+      "sha256": "232f397cea53293b32f7c2928bbc54c1c60c97d0e6ff5e164ca0087e6a8e1a71"
+    },
+    {
+      "path": "ROBITF_Application_Cell/DEMO-V2.md",
+      "sha256": "a3463141ccfbad0afec9780aab32ab8982b4255a9fd673d8cb92895e9e51c620"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DiagnosticsManager.js",
+      "sha256": "80f71f3e8d5908a29e7519249ba5c713dd61badd084fffcb4d73a3139d23cc45"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/DraftManager.js",
+      "sha256": "d58067a89cc89275ad91b078f0cfec95f9dc95d6b2707a424436f4dc7ffdcd8e"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/ExecutionManager.js",
+      "sha256": "d1c86fc3fd4c1812897a767eb263f437e173a82985706c51357b9fcc5136eef5"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/Scripts/RequestManager.js",
+      "sha256": "cacc1992e76359a12c03ef8321424caba8b8f2f0446996613ff8d078d40e3b70"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/UserControl/Features/Points/UC_PointManager.usercontrol",
+      "sha256": "3f5c0ea1f1fa23b17a60f19c48d58b1dc52fcfd7b39b991f43709f9cc976893e"
+    },
+    {
+      "path": "ROBITF_HMI/ROBHMI/UserControl/Parameters/UC_PointEditor.usercontrol",
+      "sha256": "ca94404529bd08810b99dc73be4fc9776ea4dd58c2c46ff89d2a6206663daaf5"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/config.yaml",
+      "sha256": "0bffdc0eb0d94cd8ff17f0cc478e573eb79daf7a4740c4a872422ea959e81e02"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/frame_ads.py",
+      "sha256": "29305ad2bd3b5d9f533bb598f6fbcf4bccb818c2032882aa87774abcb5a9d0c9"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/meca_ads.py",
+      "sha256": "845bcb99fffa0992c6544023d24c9e07f0bde24e45d5bf248ff6eb33f320c9a1"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/plc_pose.py",
+      "sha256": "411c4a9536a58b3b3600ed0d60d3d311d40546cb4344bcdd3aa86f7d369f7fa2"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/point_store.py",
+      "sha256": "5936ac197f87204cea2eb115c1f779a9c277810a0a569228552b07c1e5740f19"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/point_sync.py",
+      "sha256": "abda1bfe762179f362debd5020c3bf54cfc35b650e55ae8e169bf1633288215a"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/runtime_ads.py",
+      "sha256": "9fc761ebc059b35510b8651095943feaa0b1d5b829196b9652516a5aa77ef050"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/sim.py",
+      "sha256": "b39480000eba7c89130a3fed50c760873ce5715265b597f08d78043619d4f12a"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/tool_ads.py",
+      "sha256": "e41c4dfb540b1cddd3c80945a4ec3475e58bbb15bdd63b79ba594548a4b31922"
+    },
+    {
+      "path": "ROBITF_Library/Simulation/UR_RoboDK/tool_sync.py",
+      "sha256": "db5c01e211a60b11f49796c5979f533d974e380cb5405e41f17507006f84c492"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/ADAPTER.plcproj",
+      "sha256": "6f5ceb7c1c1bd622116f8576852863a89d11d774101b084771654fe70cca5287"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A5_Comm_Beckhoff.TcPOU",
+      "sha256": "1c1bf6440b6d63797690adc62a349b3130d6f2886bc19365955de651c65de9dd"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Axis/FB_A6_Comm_Xenax.TcPOU",
+      "sha256": "976731ba5dcbe6ab26a07cdfe5647a0c6a7828e32a57c1e63b7c377c6d081872"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Camera/FB_A4_Comm_Baumer.TcPOU",
+      "sha256": "36f3a1efc538c69186fc3755fe32658ac1ab1e9e127cc5b5155212a6c3411319"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_Transport_UR.TcPOU",
+      "sha256": "f6fd3a093cd04ead6cd66de1d1b22b09aef913a26213b658742f96952f84927d"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Dashboard.TcPOU",
+      "sha256": "c8bfb3a0396b54f993421a0c7313fddb58676f1c918a2b700f2d57e6196fc09a"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_RTDE.TcPOU",
+      "sha256": "731a7ae9af71b665f38acdab605e1253908bf15067039739c174fdd6e163c8b2"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A0_UR_Script.TcPOU",
+      "sha256": "61b9ca2946b4a6c27a9a979276165a62c2dfdaab097fb95e0c98d0ca31713924"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A4_Robot_UR.TcPOU",
+      "sha256": "d963ee98111f6067efd2f21739586d7bb3cfb94b63d4c3c10fd8aff3a19d289f"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A5_Comm_Mecademic.TcPOU",
+      "sha256": "9f718e0056f25b32e66a0f0de2e5f9da4fa9c9319287401432226cbc37d5e646"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/ADAPTER/POUs/Robot/FB_A5_Comm_UR.TcPOU",
+      "sha256": "55016dff86e2470c62b32399d67e5d7f3560f87a3bd6129acabf457d800255db"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/CELL.plcproj",
+      "sha256": "2a4705ef815f76b8ac800d633966fbd5ddce0a72a5e8be93e3c69d70d5e061d3"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/DUTs/E_CellMode.TcDUT",
+      "sha256": "42649a9af605329ac1df6dfea24cca96b5891cf41857c331971ce64b51399a3b"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/DUTs/ST_Settings_Cell.TcDUT",
+      "sha256": "203ae30d481b6a5e03f45d7712a03ec1286b4ec4a5a519bb115a112592a48c0e"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CELL/POUs/FB_1_Cell.TcPOU",
+      "sha256": "6a00a51dc3ed95913fded14183eb070b6ea873316b5da77d2a93c238fb6ec128"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/COMMON.plcproj",
+      "sha256": "760b138e528e2a23b178ce4412cb1ef3145a3203d65d97d3d9ec010776b3199a"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Component/ST_SetupContext.TcDUT",
+      "sha256": "331bf587e29699e91c1a5432a450c6952e5970858517429ede0b043d7d0d8e45"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Execution/ST_ExecutionReceipt.TcDUT",
+      "sha256": "6283a1186ad3d0376b260cc98f2a40b75694a19733605bf394041e0e94be3644"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Execution/ST_ExecutionRequest.TcDUT",
+      "sha256": "178946f105bfa7a37f8db16634f3db6b879c26eed32141aedf4cf7bcf1b00814"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Geometry/E_JointTargetMode.TcDUT",
+      "sha256": "f25d2f2f6d406c9f9737da1d47926185410d8fbd028bf3fa098dbf31a7c99c7c"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Geometry/ST_StoredPoint.TcDUT",
+      "sha256": "a5d3d4c23272c2aa040f72f4184b9c0f93f4a93681971efa312cb7fa183ea14a"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Geometry/ST_Target.TcDUT",
+      "sha256": "4acb77ba51028d79d1219c797ce12c6d6811ec1b6f3125d5cc7252e1bea07728"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Component/ST_HMI_COMPONENT_C.TcDUT",
+      "sha256": "f08b8327a5bcdf1f9f21b13829549c8cbe4ffefc38b43a77ffa8692ccfc18a68"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Diagnostics/ST_HMI_MESSENGER_C.TcDUT",
+      "sha256": "bed2f1e8f539304a3b7d17941a99f321abea0e511ba57fed9e2123dcf63344f1"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Execution/ST_HMI_EXECUTABLE_V2_C.TcDUT",
+      "sha256": "d1ec7d7475e0b49ce920f09da46e06740cbb2b3461c13d6842962ffac09d1756"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Execution/ST_HMI_EXECUTABLE_V2_S.TcDUT",
+      "sha256": "415aaded1e8ad25525043e71720dd2208abf67bb421105506b27200475d50edf"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/HMI/Features/Jog/ST_HMI_JOG_C.TcDUT",
+      "sha256": "45a46ec07afe100ce20ceb685cf5550def7bef3c40fea78dacf5d4c088621891"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Request/ST_Request.TcDUT",
+      "sha256": "98b2f195ba816e548963b64086006b97cb26d38014db25f8152a5844220e8ed8"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Comm_UR.TcDUT",
+      "sha256": "9b749390bfbd488c8cd8df1914c67b3877800885acc8e5b8d9117ae0f11ab297"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Motion.TcDUT",
+      "sha256": "5dc78feb1d6f2b88598282eac81c20591eb234809c4b5eea3bd995c6c581101d"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_MotionDevice.TcDUT",
+      "sha256": "6593aa5384c9a5fe7df4e723f1b519720848ccdf59d4e75b07d85eb27a888f8d"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_Robot.TcDUT",
+      "sha256": "d22644ef210174a9f4b87175404a84a5f480f9d5ea17691144e5b3362443975c"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/Settings/ST_Settings_UR.TcDUT",
+      "sha256": "17757c43399a9dfa3d8b14d1a3876d80e22c3b4a6d5c2e3666200c298bebad63"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/DUTs/StateMachine/ST_CycleContext.TcDUT",
+      "sha256": "380081d2734d1db666ca055091aa52adebbb94978dd3646b25b7e7b6b371257f"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/POUs/Geometry/F_OffsetTargetTool.TcPOU",
+      "sha256": "a7f971da646041020c10336d35f9175449d1d6fb79e98bbaf4eed9fd3d62660e"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/COMMON/POUs/Geometry/F_PoseToTransform.TcPOU",
+      "sha256": "511548a5fa097c972fd1146ea894bc5c198cccf6fe4c28df45a3583b8590cfac"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/CORE.plcproj",
+      "sha256": "df332f112b0f610b8caab648549993c2c55d995742c6944c7f21e6745328f9f6"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Component/FB_0_Component.TcPOU",
+      "sha256": "909e6d8c9a48243391516e51f619cca91cfe15bed95208137b80277c266c1490"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Diagnostics/FB_U_Messenger.TcPOU",
+      "sha256": "ea4433b67620312b95dc77aeecf2a03b13fca0ed616c1198d30e4ceb6c2e9383"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Request/FB_U_RequestManager.TcPOU",
+      "sha256": "2d63405ce9a0859c3afcab2990f478b30c3a2eff67bf6172495598a2671c2f40"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/Resource/FB_U_Resource.TcPOU",
+      "sha256": "55c3df25149d4f3041a7702121ce62e875e91a76ac7f44b7d2952f9002b0ae46"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/StateMachine/FB_U_StateMachine.TcPOU",
+      "sha256": "ebc6a3bdb9f1f420baef53895adf1afbddee1ef017a065a66fdd22f5d32caf81"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/CORE/POUs/StateMachine/FB_U_TransitionManager.TcPOU",
+      "sha256": "73c4c25df588aabcaae60edb174ad18d916c8f8d30bd0ebcc01de58817803720"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/DEVICES.plcproj",
+      "sha256": "55be925953abb77b9dac142d48a8e5c9797ab7dcec92aafc4dcb35bdbc4d540d"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D2_MotionDevice.TcPOU",
+      "sha256": "e5ee10a84acee17d6736a8b59295f779c4a950cdcac68e4db32959aeb0dbea7d"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Axis.TcPOU",
+      "sha256": "a259136c2dee0c00e2c25f44ed139dbfa44f5ab03b3294583cb0e3942f6b1dae"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D3_Robot.TcPOU",
+      "sha256": "2f5fdbebb2573ecf7c68d50c197467babf528d9a1540dce3bb21954870fcc9e5"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_D4_Manipulator.TcPOU",
+      "sha256": "48e99b96ab7d405a382478dcba3cb7e9f0dceb941e8fbcd1de165624b980d93d"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/DEVICES/POUs/Motion/FB_U_FrameManager.TcPOU",
+      "sha256": "9cc59981003938cbbdc8caa7303bafd9314e9db9544dcc1448b379990b5c652e"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/EXECUTION.plcproj",
+      "sha256": "14171410874c02d50217cdd52eb21cb642f5354e6c298cbd1f2c1d4dc6d955e8"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E1_Executable.TcPOU",
+      "sha256": "ce2503fc6b3c5a153110676e2713a6c16bfd8a113a93ee53f56fa5d4c7ba54cb"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Base/FB_E2_Sequence.TcPOU",
+      "sha256": "257a4a9d88507ed2d70850a7e3de244284b7ec4e1906b4079d67972bddff75d2"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Procedures/FB_E3_Procedure.TcPOU",
+      "sha256": "a4dd7cf1c737a920b9faf14e86a7c6efb019f8eba5340bca9ab8e5c31727e31b"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Processes/FB_E3_Process.TcPOU",
+      "sha256": "1b41b9f6d619984cc9a92674734d7c76bb391249d9783e658ccd4fbe5408efb3"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E3_Skill.TcPOU",
+      "sha256": "f60a6cb34c12c11e9485cf7088b16872a7b3d2444c4858a86c8ea2d1ec76d7cc"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_ChangeTool.TcPOU",
+      "sha256": "e0316a7e6661ca97147ab61de29d63548c8d36843f90119854959030c4d45ba0"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DetectColor.TcPOU",
+      "sha256": "5780ca539a7e52e7cee5314396957356be75a94ea18ffdcbedd0f316200d1b21"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_DropAt.TcPOU",
+      "sha256": "a89c2cf44fa16ca8bae3d91e87efa8e35cd7a95110b47370b46ca18887228283"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_FindObjectZ.TcPOU",
+      "sha256": "4d66349b594e48e81b592f7c2009f686851a5d23aaf8123f4971b8546f2674af"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Landmark.TcPOU",
+      "sha256": "0932bf1316867d1232c5279ae1ee8a23ad0700c4c308040152cc9a959164e938"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickAt.TcPOU",
+      "sha256": "6d6d72d9008c6388d45d4d5c16a4f8ccea2f571abd04e50d78102715d7d563cd"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PickPlace.TcPOU",
+      "sha256": "364356c6a79f18c470b9ac3bc24e405a549024d80eed66a980fe44852e3cb5cc"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PlaceAt.TcPOU",
+      "sha256": "2300bd423cc5689c2d4e3c76aa60e24c2468ecf4fef603cb4f08bd6b0c9913bc"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_PressButton.TcPOU",
+      "sha256": "52a010f2ba5d991c3b6bb2234c56e26c412c457e49c0edacefd51bf98c4dc53c"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/EXECUTION/POUs/Skills/FB_E4_Unstack.TcPOU",
+      "sha256": "01b44e12c00d7deed3e70c426843ea5b2480577b13de164ffde444e24bf941da"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/FEATURES.plcproj",
+      "sha256": "987d694376a14192e6371c655d2fad46169c104e5a5b948bfbace9cf9d1fde64"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F2_Communication.TcPOU",
+      "sha256": "29a8de7e24c5697d41fd5f0212c03c5264cfcb2b265c7f22c17dbf9479c9a237"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Communication/FB_F3_UnitCommunication.TcPOU",
+      "sha256": "f52d1038811997322471df17fd2205762efb2f76c0a65a33bacd5480dc15a71a"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Jog/FB_F2_Jog.TcPOU",
+      "sha256": "84a49bf7c294b9273353f51459244acac7ab7d631358eb9efbcff71eb2fdad8f"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Motion/FB_F2_MotionManager.TcPOU",
+      "sha256": "f24ccf4eecf19938b887e5ad49678b034cc32b6c08fbb501f0fcccfe9f7e1b50"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PalletManager.TcPOU",
+      "sha256": "94e71fd3972d60f1df4c9f1b5be1b53040efe6b8df8eeb69dc6a1daede29cd13"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Points/FB_F2_PointManager.TcPOU",
+      "sha256": "e35a19a3235d186d236910d20021e4c95ead05f8505a04c9635887a066dacada"
+    },
+    {
+      "path": "ROBITF_Library/TwinCAT Project1/FEATURES/POUs/Safety/FB_F2_RobotSafety.TcPOU",
+      "sha256": "b7621b03d52967e849c278a33b2df32c8fc4812a3c0b719189659ac96928b7bf"
+    },
+    {
+      "path": "ROBITF_Library/Update-ROBLIB-v3.ps1",
+      "sha256": "238dbd82a5e8cfdd66d819b7a7812146c2213b28bb0805f779848fd32ee8482a"
+    },
+    {
+      "path": "ROBITF_Library/docs/library-update.md",
+      "sha256": "654401e98bc083d6a24d8f6d4dd0d4ca5ee267fc1e5b030861516ce977022eae"
+    }
+  ],
+  "source_drift_since_chapter_02_review": [],
+  "remaining_major_migrations": [
+    "Chapter 3 application interfaces, HMI and current cell process",
+    "Chapter 5 Staubli/SlowPull adapter and skill examples",
+    "Appendix B application and extension reference"
+  ],
+  "limitations": [
+    "Static source and document review only; no new compiler or runtime evidence",
+    "Existing cell compiler report uses an adapted validation copy",
+    "Standards passages retained without renewed normative verification",
+    "No proof of complete simulation or hardware acceptance"
+  ]
+}

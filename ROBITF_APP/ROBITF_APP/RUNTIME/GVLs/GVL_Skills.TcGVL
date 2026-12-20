@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_Skills" Id="{b71468b9-2aa3-5e20-8d73-868dcdbf1394}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+
+    // ========================================================================
+    // ALPHA
+    // ========================================================================
+
+    // --- S_A_Drop ------------------------------------------------------
+    S_A_Drop : FB_E4_DropAt;
+    SET_S_A_Drop : ST_Settings_Executable;
+    S_A_Drop_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'Place',
+        eApproachDirection := E_Directions.Zplus,
+        fApproachDistance := 10.0,
+        fSlowVelocity := 10.0
+    );
+
+    // --- S_A_LM ------------------------------------------------------
+    S_A_LM : FB_E4_Landmark;
+    SET_S_A_LM : ST_Settings_Executable;
+    S_A_LM_pp : ST_App_Landmark := (
+        sPhotoPoint := 'PHOTO_STATION1',
+        nScene := 2,
+        fCameraDistanceMm := 400.0,
+        fLinearVelocity := 30.0,
+        fJointVelocity := 0.0,
+        fTargetHeightMm := 30.0,
+        stQRToCRF := (
+            yaw := 0.0
+        )
+    );
+
+    // --- S_A_P ------------------------------------------------------
+    S_A_P : FB_F2_PalletManager;
+    SET_S_A_P : ST_Settings_PalletManager;
+    S_A_P_pp : ST_PalletParameters := (
+        nSizeX := 2,
+        nSizeY := 2,
+        nSizeZ := 1,
+        fOffsetX := 47.0,
+        fOffsetY := 47.0,
+        fOffsetZ := 0.0,
+        eFillOrder := E_PalletFillOrder.XYZ
+    );
+
+    // --- S_A_Pick ------------------------------------------------------
+    S_A_Pick : FB_E4_PickAt;
+    SET_S_A_Pick : ST_Settings_Executable;
+    S_A_Pick_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'Pick',
+        eApproachDirection := E_Directions.Zplus,
+        fApproachDistance := 10.0,
+        fSlowVelocity := 10.0
+    );
+
+
+    // --- S_A_PP ------------------------------------------------------
+    S_A_PP : FB_E4_PickPlace;
+    SET_S_A_PP : ST_Settings_Executable;
+    S_A_PP_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'Pick',
+        eApproachDirection := E_Directions.Zminus,
+        fApproachDistance := 50.0,
+        fSlowVelocity := 40.0,
+        sSecondPoint := 'Place',
+        eSecondApproachDirection := E_Directions.Zminus,
+        fSecondApproachDistance := 50.0,
+        bUseMiddle := FALSE,
+        sMiddlePoint := 'Middle',
+        fApproachJointVelocity := 0.0
+    );
+
+    // --- S_A_PB ------------------------------------------------------
+    S_A_PB : FB_App_PressButton;
+    SET_S_A_PB : ST_Settings_Executable;
+    S_A_PB_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'BUTTON',
+        fApproachDistance := 10.0,
+        fSlowVelocity := 10.0,
+        bRequirePressFeedback := TRUE
+    );
+
+    // --- S_A_Place ------------------------------------------------------
+    S_A_Place : FB_E4_PlaceAt;
+    SET_S_A_Place : ST_Settings_Executable;
+    S_A_Place_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'Place',
+        eApproachDirection := E_Directions.Zminus,
+        fApproachDistance := 10.0,
+        fSlowVelocity := 10.0
+    );
+
+    // --- S_A_GoTo ------------------------------------------------------
+    S_A_GoTo : FB_App_GoTo;
+    SET_S_A_GoTo : ST_Settings_Executable;
+    S_A_GoTo_pp : ST_App_GoTo := (
+        sPositionName := 'HOME',
+        eJointMode := E_JointTargetMode.PreferStored
+    );
+
+    // --- S_A_3Points ------------------------------------------------------
+//     S_A_3Points : FB_App_URProgram;
+//     SET_S_A_3Points : ST_Settings_Executable;
+//     S_A_3Points_pp : ST_App_URProgram := (
+//         sProgramPath := 'FNA/skill_3p.urp',
+//         tStartTimeout := T#30S
+//     );
+
+    // ========================================================================
+    // CHARLIE
+    // ========================================================================
+
+    // --- S_C_CT ------------------------------------------------------
+    S_C_CT : FB_E4_ChangeTool;
+    SET_S_C_CT : ST_Settings_Executable;
+    S_C_CT_pp : ST_App_ChangeTool := (
+        sChangePoint := 'CHANGER',
+        sApproachPoint := 'CHANGER_APPROACH',
+        nTargetToolId := 602,
+        fRobotVelocity := 0.0,
+        tStepTimeout := T#60S
+    );
+
+    // --- S_C_Drop ------------------------------------------------------
+    S_C_Drop : FB_E4_DropAt;
+    SET_S_C_Drop : ST_Settings_Executable;
+    S_C_Drop_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'DROP',
+        eApproachDirection := E_Directions.Zplus,
+        fApproachDistance := 10.0,
+        fSlowVelocity := 10.0
+    );
+
+    // --- S_C_FZ ------------------------------------------------------
+    S_C_FZ : FB_E4_FindObjectZ;
+    SET_S_C_FZ : ST_Settings_Executable;
+    S_C_FZ_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'FIND_START',
+        nSensorToolId := 602,
+        eSearchDirection := E_Directions.Zplus,
+        fSearchDistance := 0.0,
+        fSensorOffset := 0.0
+    );
+
+    // --- S_C_Pick ------------------------------------------------------
+    S_C_Pick : FB_E4_PickAt;
+    SET_S_C_Pick : ST_Settings_Executable;
+    S_C_Pick_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'PICK',
+        eApproachDirection := E_Directions.Zplus,
+        fApproachDistance := 30.0,
+        fSlowVelocity := 10.0
+    );
+
+    // --- S_C_PP ------------------------------------------------------
+    S_C_PP : FB_E4_PickPlace;
+    SET_S_C_PP : ST_Settings_Executable;
+    S_C_PP_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'PICK',
+        eApproachDirection := E_Directions.Zminus,
+        fApproachDistance := 30.0,
+        fSlowVelocity := 25.0,
+        sSecondPoint := 'DROP',
+        eSecondApproachDirection := E_Directions.Zminus,
+        fSecondApproachDistance := 30.0,
+        bUseMiddle := TRUE,
+        sMiddlePoint := 'MIDDLE',
+        fApproachJointVelocity := 0.0
+    );
+
+    // --- S_C_PB ------------------------------------------------------
+    S_C_PB : FB_App_PressButton;
+    SET_S_C_PB : ST_Settings_Executable;
+    S_C_PB_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'BUTTON',
+        fApproachDistance := 10.0,
+        fSlowVelocity := 10.0,
+        bRequirePressFeedback := TRUE
+    );
+
+    // --- S_C_Place ------------------------------------------------------
+    S_C_Place : FB_E4_PlaceAt;
+    SET_S_C_Place : ST_Settings_Executable;
+    S_C_Place_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'Place',
+        eApproachDirection := E_Directions.Zminus,
+        fApproachDistance := 10.0,
+        fSlowVelocity := 10.0
+    );
+
+    // --- S_C_GoTo ------------------------------------------------------
+    S_C_GoTo : FB_App_GoTo;
+    SET_S_C_GoTo : ST_Settings_Executable;
+    S_C_GoTo_pp : ST_App_GoTo := (
+        sPositionName := 'HOME',
+        eJointMode := E_JointTargetMode.Automatic
+    );
+
+    // --- S_C_US ------------------------------------------------------
+    S_C_US : FB_E4_Unstack;
+    SET_S_C_US : ST_Settings_Executable;
+    S_C_US_pp : ST_ManipulationParameters := (
+        sTargetPoint := 'FIND_START',
+        nSensorToolId := 602,
+        eSearchDirection := E_Directions.Zplus,
+        fSearchDistance := 50.0,
+        fSensorOffset := 0.0,
+        sSavePointName := 'UNSTACK_FOUND',
+        fSlowVelocity := 4.0,
+        fRetractVelocity := 4.0
+    );
+
+    // ========================================================================
+    // DELTA
+    // ========================================================================
+
+    // --- S_D_MT ------------------------------------------------------
+    S_D_MT : FB_App_MoveTo;
+    SET_S_D_MT : ST_Settings_Executable;
+    S_D_MT_pp : ST_App_MoveTo := (
+        sPositionName := 'AAA',
+        fVelocity := 20.0,
+        fAcceleration := 400.0,
+        fDeceleration := 100.0,
+        fJerk := 1000.0
+    );
+
+    // ========================================================================
+    // FOXTROTT
+    // ========================================================================
+
+    // --- S_F_MT ------------------------------------------------------
+    S_F_MT : FB_App_MoveTo;
+    SET_S_F_MT : ST_Settings_Executable;
+    S_F_MT_pp : ST_App_MoveTo := (
+        sPositionName := 'AAA',
+        fVelocity := 35.0,
+        fAcceleration := 400.0,
+        fDeceleration := 100.0,
+        fJerk := 1000.0
+    );
+
+    // ========================================================================
+    // CAMERAS
+    // ========================================================================
+
+    // --- S_V_DetectDiscType ------------------------------------------------------
+    S_V_DetectDiscType : FB_E4_DetectColor;
+    SET_S_V_DetectDiscType : ST_Settings_Executable;
+    S_V_DetectDiscType_pp : ST_ManipulationParameters := (
+        nScene := 1
+    );
+
+END_VAR
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

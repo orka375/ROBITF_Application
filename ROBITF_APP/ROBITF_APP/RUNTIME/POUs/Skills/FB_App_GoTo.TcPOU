@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="FB_App_GoTo" Id="{0635694c-f95e-5727-81c6-bd00bc26ceec}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_App_GoTo EXTENDS FB_E3_Skill
+VAR_INPUT
+    ROBOT : I_MotionCommands;
+    ROBOT_RESOURCE : I_Resource;
+    ROBOT_FEEDBACK : I_OperationMotion;
+    Param : ST_App_GoTo;
+    bApplicationPermit : BOOL;
+END_VAR
+VAR
+    _robot : I_MotionCommands;
+    _resource : I_Resource;
+    _feedback : I_OperationMotion;
+    _command : ST_CommandParam;
+    _id : ULINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Explicit Cyclic() service is inherited; no implicit FB work.
+]]></ST>
+    </Implementation>
+    <Method Name="OnAcceptParameters" Id="{675bee8b-022b-55f5-9286-94f4e2ffefd6}">
+      <Declaration><![CDATA[METHOD PROTECTED OnAcceptParameters : BOOL
+VAR_OUTPUT stDiagnostic : ST_ExecutionError; END_VAR
+VAR empty : ST_CommandParam; END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_robot := ROBOT;
+_resource := ROBOT_RESOURCE;
+_feedback := ROBOT_FEEDBACK;
+_command := empty;
+IF _feedback.LoadSkillPoint(Param.sPositionName, stTarget => _command.stTarget,
+    stDiagnostic => stDiagnostic) <> E_Result.SUCCESS THEN RETURN; END_IF
+_command.fVelocity := Param.fVelocity;
+_command.fAcceleration := Param.fAcceleration;
+_command.stTarget.eJointMode := Param.eJointMode;
+OnAcceptParameters := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnDefineResources" Id="{5afa472d-cebf-5cf1-9872-591b7dc728bc}">
+      <Declaration><![CDATA[METHOD PROTECTED OnDefineResources
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RequireResource(_resource);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnExecute" Id="{3b7bdcbe-7495-528c-8b19-af1c160d695e}">
+      <Declaration><![CDATA[METHOD PROTECTED OnExecute
+VAR receipt : ST_ExecutionReceipt; END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT bApplicationPermit THEN Fail('Application motion permission lost'); RETURN; END_IF
+CASE GetStep() OF
+    0:
+        IF IsFirstScan() THEN
+            receipt := _robot.MoveJ(NewRequest(), _command, 0);
+            _id := receipt.nExecutionId;
+            IF NOT RegisterExecution(_robot, receipt) THEN RETURN; END_IF
+        END_IF
+        IF WaitForExecution(_robot, _id) THEN Complete(); END_IF
+    ELSE Fail('Unknown named-point move step');
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnStart" Id="{5be6ffb6-ac9d-51e3-98cc-407fbdd04788}">
+      <Declaration><![CDATA[METHOD PROTECTED OnStart : BOOL
+VAR_OUTPUT stDiagnostic : ST_ExecutionError; END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_id := 0;
+OnStart := SetStep(0, 'Move to named point', stDiagnostic => stDiagnostic);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnValidateExecution" Id="{d6bc1ac4-cecc-5955-bb02-80b642f4b98f}">
+      <Declaration><![CDATA[METHOD PROTECTED OnValidateExecution : BOOL
+VAR_OUTPUT
+    stDiagnostic : ST_ExecutionError;
+END_VAR
+VAR
+    robotIdentity : ST_ComponentIdentity;
+    feedbackIdentity : ST_ComponentIdentity;
+    robotReservation : ST_ResourceReservation;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT bApplicationPermit OR (ROBOT = 0) OR (ROBOT_RESOURCE = 0) OR (ROBOT_FEEDBACK = 0) THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'Command, feedback, resource and application permit required';
+    RETURN;
+END_IF
+robotIdentity := ROBOT.GetIdentity(); feedbackIdentity := ROBOT_FEEDBACK.GetIdentity(); robotReservation := ROBOT_RESOURCE.GetReservation();
+OnValidateExecution := (robotIdentity.nComponentId <> 0) AND (robotIdentity.nComponentId = feedbackIdentity.nComponentId)
+    AND (robotIdentity.nComponentId = robotReservation.nResourceId);
+IF NOT OnValidateExecution THEN
+    stDiagnostic.eCode := E_ExecutionError.INVALID_PARAMETERS;
+    stDiagnostic.sMessage := 'Command, feedback and resource must refer to the same device';
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>
