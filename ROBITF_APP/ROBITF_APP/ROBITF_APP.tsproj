@@ -2299,6 +2299,38 @@ External Setpoint Generation:
 					<Vars VarGrpType="1">
 						<Name>PlcTask Inputs</Name>
 						<Var>
+							<Name>GVL_Delta.nDriveStatusword</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Foxtrott.nDriveStatusword</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity1</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity2</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity3</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity4</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity5</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity6</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
 							<Name>GVL_Delta.bDriveWcState</Name>
 							<Type>BOOL</Type>
 						</Var>
@@ -4261,9 +4293,16 @@ Bit 8 - 15 : reserved]]></Comment>
 		</OwnerA>
 		<OwnerA Name="TIPC^RUNTIME^RUNTIME Instance">
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
+				<Link VarA="PlcTask Inputs^GVL_Delta.nDriveStatusword" VarB="DRV Statusword^Statusword"/>
 				<Link VarA="PlcTask Inputs^GVL_Delta.bDriveWcState" VarB="WcState^WcState"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Box 7 (Meca500)">
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity1" VarB="Dynamic Data 0^Value 0"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity2" VarB="Dynamic Data 0^Value 1"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity3" VarB="Dynamic Data 0^Value 2"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity4" VarB="Dynamic Data 0^Value 3"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity5" VarB="Dynamic Data 0^Value 4"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity6" VarB="Dynamic Data 0^Value 5"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bMecaWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampSeconds" VarB="Robot Timestamp^Timestamp Seconds"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampMicroseconds" VarB="Robot Timestamp^Timestamp Microseconds"/>
@@ -4331,6 +4370,7 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument6" VarB="Move^SubIndex 006"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Drive 6 (Xvi)">
+				<Link VarA="PlcTask Inputs^GVL_Foxtrott.nDriveStatusword" VarB="2. TxPDO CSP Extended^Statusword"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.bDriveWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^bWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^diProcessStatusRegister_I2006" VarB="2. TxPDO CSP Extended^Process Status Register"/>

@@ -109,6 +109,12 @@ VAR_GLOBAL
     nInCheckpointDiscarded AT %I* : UINT;
     nInCheckpointReached AT %I* : UINT;
     nInDynamicType0 AT %I* : UDINT;
+    rInJointVelocity1 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
+    rInJointVelocity2 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
+    rInJointVelocity3 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
+    rInJointVelocity4 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
+    rInJointVelocity5 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
+    rInJointVelocity6 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
     nInDynamicType1 AT %I* : UDINT;
     nInDynamicType2 AT %I* : UDINT;
     nInDynamicType3 AT %I* : UDINT;

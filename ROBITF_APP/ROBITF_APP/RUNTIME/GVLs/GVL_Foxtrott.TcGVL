@@ -71,6 +71,7 @@ VAR_GLOBAL
     // ------------------------------------------------------------------------
     // Use inherited sLogSource/sLogGroup and the component identity.
     bDriveWcState AT %I* : BOOL;
+    nDriveStatusword AT %I* : UINT;
 END_VAR
 ]]></Declaration>
 </GVL>
