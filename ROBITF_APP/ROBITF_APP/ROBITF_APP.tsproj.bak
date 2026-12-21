@@ -1424,6 +1424,70 @@ External Setpoint Generation:
 			</Relations>
 		</DataType>
 		<DataType>
+			<Name GUID="{B6FACE3A-C9BE-26AE-0A70-F1C3C30F51E8}" Namespace="Jenny_Science_Motion_Control_Library_TwinCAT3" AutoDeleteType="true">JS_MC_XENAX_TxPDO</Name>
+			<BitSize>320</BitSize>
+			<SubItem>
+				<Name>udiS_CurveProfile_I2000</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>uiControlword_I6040</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>udiFollowingErrorWindow_I6065</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>64</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>udiPositionWindow_I6067</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>96</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>uiLimit_I_Force_I6073</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>128</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>diTargetPosition_I607A</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000009}">DINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>160</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>udiProfileVelocity_I6081</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>192</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>udiProfileAcceleration_I6083</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>224</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>udiPhysicalOutputs_I60FE_S01</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>256</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>diLimit_Force_I2009</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000009}">DINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>288</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
 			<Name GUID="{5C1917EF-131A-B49B-4E66-6E5B8787D287}" Namespace="Jenny_Science_Motion_Control_Library_TwinCAT3" AutoDeleteType="true">JS_MC_XENAX_RxPDO</Name>
 			<BitSize>320</BitSize>
 			<SubItem>
@@ -1546,70 +1610,6 @@ External Setpoint Generation:
 			<Comment><![CDATA[ TwinCAT AMS network address. ]]></Comment>
 			<BitSize>64</BitSize>
 			<BaseType GUID="{18071995-0000-0000-0000-000000000042}">AMSADDR</BaseType>
-		</DataType>
-		<DataType>
-			<Name GUID="{B6FACE3A-C9BE-26AE-0A70-F1C3C30F51E8}" Namespace="Jenny_Science_Motion_Control_Library_TwinCAT3" AutoDeleteType="true">JS_MC_XENAX_TxPDO</Name>
-			<BitSize>320</BitSize>
-			<SubItem>
-				<Name>udiS_CurveProfile_I2000</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>0</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>uiControlword_I6040</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>32</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>udiFollowingErrorWindow_I6065</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>64</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>udiPositionWindow_I6067</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>96</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>uiLimit_I_Force_I6073</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>128</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>diTargetPosition_I607A</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000009}">DINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>160</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>udiProfileVelocity_I6081</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>192</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>udiProfileAcceleration_I6083</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>224</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>udiPhysicalOutputs_I60FE_S01</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>256</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>diLimit_Force_I2009</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000009}">DINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>288</BitOffs>
-			</SubItem>
 		</DataType>
 		<DataType>
 			<Name GUID="{18071995-0000-0000-0000-002000000004}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..3] OF BIT</Name>
@@ -1944,7 +1944,7 @@ External Setpoint Generation:
 						</Vars>
 					</Encoder>
 					<Drive Name="Drive" DrvType="16">
-						<DrvPara MaxCount="#xffffffff" DriveControlDWord="#x00020000">
+						<DrvPara MaxCount="#xffffffff">
 							<Analog TorqueSetpointScale="10" ScaleFactorActTorque="0.1"/>
 							<TimeComp TaskDelayCycles="1"/>
 						</DrvPara>
@@ -2163,219 +2163,34 @@ External Setpoint Generation:
 		</Motion>
 		<Plc>
 			<Project GUID="{A4320FFD-33B4-496E-BCF5-D29F0376555F}" Name="RUNTIME" PrjFilePath="RUNTIME\RUNTIME.plcproj" TmcFilePath="RUNTIME\RUNTIME.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{17799F17-BD65-E60F-3AB8-0FB9B32892CE}" TmcPath="RUNTIME\RUNTIME.tmc">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{82FE91C7-CC22-7103-C563-0C6FF20F0DBB}" TmcPath="RUNTIME\RUNTIME.tmc">
 					<Name>RUNTIME Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
-					<Vars VarGrpType="2" AreaNo="1">
-						<Name>PlcTask Outputs</Name>
-						<Var>
-							<Name>GVL_Cell.SAFETY_CELL_EnableActors</Name>
-							<Comment><![CDATA[ ========================================================================
- PHYSICAL CELL IO — map to the commissioned hardware
- ========================================================================]]></Comment>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.qEMag</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bLEDBlue</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Delta.NC_AXIS.PlcToNc</Name>
-							<Type GUID="{96B75FEB-2D84-43BE-A3EC-D9A681F27D52}" Namespace="MC">PLCTONC_AXIS_REF</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutActivate</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutBrakesControlAllowed</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutBrakesEngaged</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutClearMove</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutDeactivate</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutDisableEtherCAT</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutHome</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutPause</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutRecoveryMode</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutResetError</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutResume</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutSetPoint</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutMoveId</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType0</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType1</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType2</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType3</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutHostTime</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutMotionCommand</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument1</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument2</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument3</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument4</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument5</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument6</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Foxtrott.JS_INIT.IS.AxisRef.PlcToNc</Name>
-							<Type GUID="{96B75FEB-2D84-43BE-A3EC-D9A681F27D52}" Namespace="MC">PLCTONC_AXIS_REF</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Foxtrott.JS_INIT.TxPDO</Name>
-							<Type GUID="{B6FACE3A-C9BE-26AE-0A70-F1C3C30F51E8}" Namespace="Jenny_Science_Motion_Control_Library_TwinCAT3">JS_MC_XENAX_TxPDO</Type>
-						</Var>
-					</Vars>
 					<Vars VarGrpType="1">
 						<Name>PlcTask Inputs</Name>
 						<Var>
-							<Name>GVL_Cell.SAFETY_CELL_DoorClosedSensor</Name>
+							<Name>GVL_Delta.bDriveWcState</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_Cell.SAFETY_CELL_CharlieSafeButton</Name>
+							<Name>GVL_Foxtrott.bDriveWcState</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_Cell.SAFETY_CELL_AlphaSafeButton</Name>
+							<Name>GVL_Charlie.bMecaWcState</Name>
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
-							<Name>GVL_Cell.bEStopActive</Name>
-							<Type>BOOL</Type>
+							<Name>GVL_Charlie.nTimestampSeconds</Name>
+							<Type>UDINT</Type>
 						</Var>
 						<Var>
-							<Name>GVL_Cell.bAlphaDocked</Name>
-							<Comment><![CDATA[ ========================================================================
- PROCESS IO
- ========================================================================]]></Comment>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bSearchSensor</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bButtonStart</Name>
-							<Comment><![CDATA[ Physical panel process image (raw signals; no command or reset logic here).]]></Comment>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bButtonReset</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bKeyLeft</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Delta.bHomingSensor</Name>
-							<Comment><![CDATA[ ------------------------------------------------------------------------
- 7. MESSENGER / HMI
- ------------------------------------------------------------------------
- Use inherited sLogSource/sLogGroup and the component identity.
- Physical home switch, not equivalent to a confirmed homed state.]]></Comment>
-							<Type>BOOL</Type>
+							<Name>GVL_Charlie.nTimestampMicroseconds</Name>
+							<Type>UDINT</Type>
 						</Var>
 						<Var>
 							<Name>GVL_Charlie.bInActivated</Name>
-							<Comment><![CDATA[ ------------------------------------------------------------------------
- 3. PM / POINT STORAGE
- ------------------------------------------------------------------------
- PM.sDirectory, sFileName, bAutoLoad, bAutoPersist are inside settings.
- Empty file name resolves to <device name>_saved_points.txt.
- ------------------------------------------------------------------------
- 4. JOG
- ------------------------------------------------------------------------
- Jog settings are inside SET_MECA_CHARLIE.JOG.
- ------------------------------------------------------------------------
- 5. SAFETY / APPLICATION INTERLOCKS
- ------------------------------------------------------------------------
- Current feedback is supplied by the physical IO integration.
- Configure_XX does not turn unknown feedback into valid evidence.
- ------------------------------------------------------------------------
- 6. COMMAND / HOMING
- ------------------------------------------------------------------------
- ------------------------------------------------------------------------
- 7. MESSENGER / HMI
- ------------------------------------------------------------------------
- Use inherited sLogSource/sLogGroup and the component identity.
- EtherCAT process image for the physical Mecademic robot.]]></Comment>
 							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Delta.NC_AXIS.NcToPlc</Name>
-							<Type GUID="{25521FAA-EA5F-4C7F-8864-BBCCDACD2E98}" Namespace="MC">NCTOPLC_AXIS_REF</Type>
 						</Var>
 						<Var>
 							<Name>GVL_Charlie.bInBusy</Name>
@@ -2522,6 +2337,53 @@ External Setpoint Generation:
 							<Type>REAL</Type>
 						</Var>
 						<Var>
+							<Name>GVL_Delta.bHomingSensor</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bButtonReset</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bButtonStart</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bKeyLeft</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.SAFETY_CELL_DoorClosedSensor</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.SAFETY_CELL_CharlieSafeButton</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.SAFETY_CELL_AlphaSafeButton</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bEStopActive</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bAlphaDocked</Name>
+							<Comment><![CDATA[ ========================================================================
+ PROCESS IO
+ ========================================================================]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bSearchSensor</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Delta.NC_AXIS.NcToPlc</Name>
+							<Type GUID="{25521FAA-EA5F-4C7F-8864-BBCCDACD2E98}" Namespace="MC">NCTOPLC_AXIS_REF</Type>
+						</Var>
+						<Var>
 							<Name>GVL_Foxtrott.JS_INIT.IS.AxisRef.NcToPlc</Name>
 							<Type GUID="{25521FAA-EA5F-4C7F-8864-BBCCDACD2E98}" Namespace="MC">NCTOPLC_AXIS_REF</Type>
 						</Var>
@@ -2532,6 +2394,136 @@ External Setpoint Generation:
 						<Var>
 							<Name>GVL_Foxtrott.JS_INIT.stSlaveAmsAddr</Name>
 							<Type GUID="{C92AF341-7BD6-622A-489B-93F78F170DEA}" Namespace="Tc2_System">ST_AmsAddr</Type>
+						</Var>
+					</Vars>
+					<Vars VarGrpType="2" AreaNo="1">
+						<Name>PlcTask Outputs</Name>
+						<Var>
+							<Name>GVL_Charlie.bOutActivate</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutBrakesControlAllowed</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutBrakesEngaged</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutClearMove</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutDeactivate</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutDisableEtherCAT</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutHome</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutPause</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutRecoveryMode</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutResetError</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutResume</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bOutSetPoint</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nOutDynamicType0</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nOutDynamicType1</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nOutDynamicType2</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nOutDynamicType3</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nOutHostTime</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nOutMotionCommand</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nOutMoveId</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rOutArgument1</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rOutArgument2</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rOutArgument3</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rOutArgument4</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rOutArgument5</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rOutArgument6</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bLEDBlue</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.SAFETY_CELL_EnableActors</Name>
+							<Comment><![CDATA[ ========================================================================
+ PHYSICAL CELL IO — map to the commissioned hardware
+ ========================================================================]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.qEMag</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Delta.NC_AXIS.PlcToNc</Name>
+							<Type GUID="{96B75FEB-2D84-43BE-A3EC-D9A681F27D52}" Namespace="MC">PLCTONC_AXIS_REF</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Foxtrott.JS_INIT.IS.AxisRef.PlcToNc</Name>
+							<Type GUID="{96B75FEB-2D84-43BE-A3EC-D9A681F27D52}" Namespace="MC">PLCTONC_AXIS_REF</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Foxtrott.JS_INIT.TxPDO</Name>
+							<Type GUID="{B6FACE3A-C9BE-26AE-0A70-F1C3C30F51E8}" Namespace="Jenny_Science_Motion_Control_Library_TwinCAT3">JS_MC_XENAX_TxPDO</Type>
 						</Var>
 					</Vars>
 					<Contexts>
@@ -4221,12 +4213,8 @@ Bit 8 - 15 : reserved]]></Comment>
 		</Io>
 	</Project>
 	<Mappings>
-		<MappingInfo Identifier="{00000000-2001-0850-0020-500821000403}" Id="#x02030030"/>
 		<MappingInfo Identifier="{00000000-0010-0304-3000-040310000403}" Id="#x02030010"/>
-		<MappingInfo Identifier="{00000000-0040-0304-3000-040342000403}" Id="#x02030040"/>
-		<MappingInfo Identifier="{08502001-0010-0304-0020-500810000403}" Id="#x02030020" Watchdog="00000000000000000000000000000000"/>
-		<MappingInfo Identifier="{08502001-0040-0304-0020-500840000403}" Id="#x02030050" Watchdog="00000000000000000000000000000000"/>
-		<MappingInfo Identifier="{05000010-2001-0850-3000-040300205008}" Id="#x02030060" Watchdog="14000000040000000400000004000000"/>
+		<MappingInfo Identifier="{00000000-0040-0304-3000-040342000403}" Id="#x02030020"/>
 		<OwnerA Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
 				<Link VarA="Drive^Inputs^In^nDcOutputTime" VarB="InfoData^DcOutputShift"/>
@@ -4292,6 +4280,7 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInResetReady" VarB="Safety Status^Reset Ready"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInVMotorOn" VarB="Safety Status^Vmotor on"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInWorkZone" VarB="Robot Status^WorkZoneStatus"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.bMecaWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInCheckpointDiscarded" VarB="Motion Status^DiscardedCheckpointId"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInCheckpointReached" VarB="Motion Status^ReachedCheckPointId"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInDynamicType0" VarB="Dynamic Data 0^Dynamic Type"/>
@@ -4301,6 +4290,8 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInErrorCode" VarB="Robot Status^Error"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInFifoSpace" VarB="Motion Status^FIFO Space"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInMoveId" VarB="Motion Status^Move ID"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampMicroseconds" VarB="Robot Timestamp^Timestamp Microseconds"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampSeconds" VarB="Robot Timestamp^Timestamp Seconds"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint1" VarB="Joint Set^SubIndex 001"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint2" VarB="Joint Set^SubIndex 002"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint3" VarB="Joint Set^SubIndex 003"/>
@@ -4344,6 +4335,10 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^diProcessStatusRegister_I2006" VarB="2. TxPDO CSP Extended^Process Status Register"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^uiStatusword_I6041" VarB="2. TxPDO CSP Extended^Statusword"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.stSlaveAmsAddr" VarB="InfoData^AdsAddr"/>
+				<Link VarA="PlcTask Inputs^GVL_Foxtrott.bDriveWcState" VarB="WcState^WcState"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
+				<Link VarA="PlcTask Inputs^GVL_Delta.bDriveWcState" VarB="WcState^WcState"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 3 (EL2008)">
 				<Link VarA="PlcTask Outputs^GVL_Cell.SAFETY_CELL_EnableActors" VarB="Channel 4^Output"/>
