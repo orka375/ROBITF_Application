@@ -30,6 +30,11 @@ VAR_GLOBAL
     bSearchSensor AT %I* : BOOL;
     bSearchSensorValid : BOOL;
     qEMag AT %Q* : BOOL;
+    // Physical panel process image (raw signals; no command or reset logic here).
+    bButtonStart AT %I* : BOOL;
+    bButtonReset AT %I* : BOOL;
+    bKeyLeft AT %I* : BOOL;
+    bLEDBlue AT %Q* : BOOL;
 END_VAR
 ]]></Declaration>
 </GVL>
