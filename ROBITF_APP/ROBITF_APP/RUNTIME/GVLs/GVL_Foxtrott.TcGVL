@@ -70,6 +70,7 @@ VAR_GLOBAL
     // 7. MESSENGER / HMI
     // ------------------------------------------------------------------------
     // Use inherited sLogSource/sLogGroup and the component identity.
+    bDriveWcState AT %I* : BOOL;
 END_VAR
 ]]></Declaration>
 </GVL>

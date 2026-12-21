@@ -72,6 +72,7 @@ VAR_GLOBAL
     // Use inherited sLogSource/sLogGroup and the component identity.
     // Physical home switch, not equivalent to a confirmed homed state.
     bHomingSensor AT %I* : BOOL;
+    bDriveWcState AT %I* : BOOL;
 END_VAR
 ]]></Declaration>
 </GVL>

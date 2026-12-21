@@ -15,6 +15,14 @@ VAR
     aAutoConnectConfigResult : ARRAY[1..5] OF ST_RequestResult;
     aAutoConnectReceipt : ARRAY[1..5] OF ST_RequestReceipt;
     aAutoConnectResult : ARRAY[1..5] OF ST_RequestResult;
+    // Native feedback indices: Delta, Foxtrott, Charlie.
+    aNativeFeedbackValid : ARRAY[1..3] OF BOOL;
+    aNativeFeedbackSequence : ARRAY[1..3] OF UDINT;
+    aNativeTimestampSeen : ARRAY[1..3] OF BOOL;
+    aNativeSampleSeen : ARRAY[1..3] OF BOOL;
+    aNativeLastTimestampHi : ARRAY[1..3] OF UDINT;
+    aNativeLastTimestampLo : ARRAY[1..3] OF UDINT;
+    aNativeFeedbackWatch : ARRAY[1..3] OF TON;
 END_VAR
 VAR CONSTANT
     cApplicationId : UDINT := 1;
@@ -46,6 +54,7 @@ END_IF
 // ============================================================================
 IF bSetupOK THEN
     UpdateCycleContext();
+    UpdateNativeFeedback();
     UpdateCellPermissions();
 
     // Devices service their own composed features.
@@ -861,6 +870,9 @@ GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpRz := GVL_Charlie.rInTcpRz;
 GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpX := GVL_Charlie.rInTcpX;
 GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpY := GVL_Charlie.rInTcpY;
 GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpZ := GVL_Charlie.rInTcpZ;
+GVL_Charlie.TRANSPORT_MECADEMIC.bInProcessDataValid := aNativeFeedbackValid[3];
+GVL_Charlie.TRANSPORT_MECADEMIC.nNativeSampleSequence := aNativeFeedbackSequence[3];
+GVL_Charlie.TRANSPORT_MECADEMIC.bJointFeedbackValid := aNativeFeedbackValid[3];
 GVL_Charlie.TRANSPORT_MECADEMIC(stRequest := GVL_Charlie.COMM_MECADEMIC.stNativeOut);
 GVL_Charlie.bOutActivate := GVL_Charlie.TRANSPORT_MECADEMIC.bOutActivate;
 GVL_Charlie.bOutBrakesControlAllowed := GVL_Charlie.TRANSPORT_MECADEMIC.bOutBrakesControlAllowed;
@@ -899,7 +911,9 @@ GVL_Charlie.MECA_CHARLIE.ServiceCycle(stCycle);
       <Declaration><![CDATA[METHOD PRIVATE Cycle_Delta
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[GVL_Delta.TRANSPORT_BECKHOFF(stRequest := GVL_Delta.COMM_BECKHOFF.stNativeOut, Axis := GVL_Delta.NC_AXIS);
+        <ST><![CDATA[GVL_Delta.TRANSPORT_BECKHOFF.bNativeFeedbackValid := aNativeFeedbackValid[1];
+GVL_Delta.TRANSPORT_BECKHOFF.nNativeSampleSequence := aNativeFeedbackSequence[1];
+GVL_Delta.TRANSPORT_BECKHOFF(stRequest := GVL_Delta.COMM_BECKHOFF.stNativeOut, Axis := GVL_Delta.NC_AXIS);
 GVL_Delta.COMM_BECKHOFF.stNativeIn := GVL_Delta.TRANSPORT_BECKHOFF.stFeedback;
 stCycle.nHostId := 201;
 GVL_Delta.COMM_BECKHOFF.ServiceCycle(stCycle);
@@ -913,6 +927,8 @@ GVL_Delta.AXIS_DELTA.ServiceCycle(stCycle);
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[GVL_Foxtrott.TRANSPORT_XENAX.bMotionPermitted := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
+GVL_Foxtrott.TRANSPORT_XENAX.bNativeFeedbackValid := aNativeFeedbackValid[2];
+GVL_Foxtrott.TRANSPORT_XENAX.nNativeSampleSequence := aNativeFeedbackSequence[2];
 GVL_Foxtrott.TRANSPORT_XENAX(stRequest := GVL_Foxtrott.COMM_XENAX.stNativeOut, Init := GVL_Foxtrott.JS_INIT);
 GVL_Foxtrott.COMM_XENAX.stNativeIn := GVL_Foxtrott.TRANSPORT_XENAX.stFeedback;
 stCycle.nHostId := 401;
@@ -1109,14 +1125,88 @@ stCycle.tCycleTime := cTaskCycleTime;
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="ObserveNativeFeedback" Id="{75c89170-6f54-4c70-861b-1bb68c82dd80}">
+      <Declaration><![CDATA[METHOD PRIVATE ObserveNativeFeedback
+VAR_INPUT
+    nIndex : UINT;
+    bLinkValid : BOOL;
+    nTimestampHi : UDINT;
+    nTimestampLo : UDINT;
+END_VAR
+VAR
+    bNewSample : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// A live link alone is not proof that a new native sample was received.
+IF NOT bLinkValid THEN
+    aNativeTimestampSeen[nIndex] := FALSE;
+    aNativeSampleSeen[nIndex] := FALSE;
+    aNativeFeedbackValid[nIndex] := FALSE;
+    aNativeFeedbackWatch[nIndex](IN := FALSE, PT := T#100MS);
+    RETURN;
+END_IF
+
+bNewSample := aNativeTimestampSeen[nIndex] AND
+    ((nTimestampHi <> aNativeLastTimestampHi[nIndex]) OR
+     (nTimestampLo <> aNativeLastTimestampLo[nIndex]));
+aNativeLastTimestampHi[nIndex] := nTimestampHi;
+aNativeLastTimestampLo[nIndex] := nTimestampLo;
+aNativeTimestampSeen[nIndex] := TRUE;
+
+IF bNewSample THEN
+    aNativeSampleSeen[nIndex] := TRUE;
+    IF aNativeFeedbackSequence[nIndex] = 16#FFFFFFFF THEN
+        aNativeFeedbackSequence[nIndex] := 1;
+    ELSE
+        aNativeFeedbackSequence[nIndex] := aNativeFeedbackSequence[nIndex] + 1;
+    END_IF
+END_IF
+
+aNativeFeedbackWatch[nIndex](IN := NOT bNewSample, PT := T#100MS);
+aNativeFeedbackValid[nIndex] := aNativeSampleSeen[nIndex] AND NOT aNativeFeedbackWatch[nIndex].Q;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateNativeFeedback" Id="{bafbe0d3-67f8-49c9-a9c9-f68f44ddc7d3}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdateNativeFeedback
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// NC StateDWord bit 30 indicates invalid IO data. Require actual NC and drive feedback.
+ObserveNativeFeedback(nIndex := 1,
+    bLinkValid := NOT GVL_Delta.bDriveWcState AND
+        (GVL_Delta.NC_AXIS.NcToPlc.AxisId = 1) AND
+        NOT GVL_Delta.NC_AXIS.NcToPlc.StateDWord.30,
+    nTimestampHi := 0, nTimestampLo := GVL_Delta.NC_AXIS.NcToPlc.DcTimeStamp);
+
+IF GVL_Foxtrott.JS_INIT.Valid AND (GVL_Foxtrott.JS_INIT.pstAxis <> 0) THEN
+    ObserveNativeFeedback(nIndex := 2,
+        bLinkValid := NOT GVL_Foxtrott.bDriveWcState AND
+            (GVL_Foxtrott.JS_INIT.pstAxis^.AxisRef.NcToPlc.AxisId = 3) AND
+            NOT GVL_Foxtrott.JS_INIT.pstAxis^.AxisRef.NcToPlc.StateDWord.30,
+        nTimestampHi := 0,
+        nTimestampLo := GVL_Foxtrott.JS_INIT.pstAxis^.AxisRef.NcToPlc.DcTimeStamp);
+ELSE
+    ObserveNativeFeedback(nIndex := 2, bLinkValid := FALSE, nTimestampHi := 0, nTimestampLo := 0);
+END_IF
+
+// The robot itself provides both timestamp fields in its cyclic PDO.
+ObserveNativeFeedback(nIndex := 3,
+    bLinkValid := NOT GVL_Charlie.bMecaWcState AND NOT GVL_Charlie.bInConnectionDropped AND
+        (GVL_Charlie.nTimestampMicroseconds < 1000000),
+    nTimestampHi := GVL_Charlie.nTimestampSeconds,
+    nTimestampLo := GVL_Charlie.nTimestampMicroseconds);
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="UpdateInputs" Id="{ecbe26c5-dc7f-5523-9fb2-fcf078d536bc}">
       <Declaration><![CDATA[METHOD PRIVATE UpdateInputs
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[// Link physical inputs in the TwinCAT IO configuration.
-// Per-device PDOs, NC/JS_MC axis references, transport feedback validity,
-// sample sequences and explicit hardware authorizations are mapped directly
-// to the device/transport instances. They must not be generated from scan IDs.
+// Per-device PDOs and NC/JS_MC axis references are mapped directly.
+// UpdateNativeFeedback derives freshness only from changed native timestamps.
+// Hardware authorizations remain explicit.
 // GVL_Cell.bSafetyInputsValid and bSearchSensorValid come from that IO owner.
 // No input or authorization is forced TRUE here.
 ]]></ST>
