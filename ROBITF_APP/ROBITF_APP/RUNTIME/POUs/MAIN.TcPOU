@@ -873,6 +873,25 @@ GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpZ := GVL_Charlie.rInTcpZ;
 GVL_Charlie.TRANSPORT_MECADEMIC.bInProcessDataValid := aNativeFeedbackValid[3];
 GVL_Charlie.TRANSPORT_MECADEMIC.nNativeSampleSequence := aNativeFeedbackSequence[3];
 GVL_Charlie.TRANSPORT_MECADEMIC.bJointFeedbackValid := aNativeFeedbackValid[3];
+// Type 42 is actual joint velocity in deg/s; transport expects rad/s.
+GVL_Charlie.TRANSPORT_MECADEMIC.bVelocityFeedbackValid := aNativeFeedbackValid[3] AND (GVL_Charlie.nInDynamicType0 = 42) AND
+    (ABS(GVL_Charlie.rInJointVelocity1) <= 1.0E6) AND
+    (ABS(GVL_Charlie.rInJointVelocity2) <= 1.0E6) AND
+    (ABS(GVL_Charlie.rInJointVelocity3) <= 1.0E6) AND
+    (ABS(GVL_Charlie.rInJointVelocity4) <= 1.0E6) AND
+    (ABS(GVL_Charlie.rInJointVelocity5) <= 1.0E6) AND
+    (ABS(GVL_Charlie.rInJointVelocity6) <= 1.0E6);
+IF GVL_Charlie.TRANSPORT_MECADEMIC.bVelocityFeedbackValid THEN
+    GVL_Charlie.TRANSPORT_MECADEMIC.nVelocitySampleSequence := aNativeFeedbackSequence[3];
+    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint1 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity1) * 0.0174532925199433;
+    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint2 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity2) * 0.0174532925199433;
+    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint3 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity3) * 0.0174532925199433;
+    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint4 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity4) * 0.0174532925199433;
+    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint5 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity5) * 0.0174532925199433;
+    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint6 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity6) * 0.0174532925199433;
+ELSE
+    GVL_Charlie.TRANSPORT_MECADEMIC.nVelocitySampleSequence := 0;
+END_IF
 GVL_Charlie.TRANSPORT_MECADEMIC(stRequest := GVL_Charlie.COMM_MECADEMIC.stNativeOut);
 GVL_Charlie.bOutActivate := GVL_Charlie.TRANSPORT_MECADEMIC.bOutActivate;
 GVL_Charlie.bOutBrakesControlAllowed := GVL_Charlie.TRANSPORT_MECADEMIC.bOutBrakesControlAllowed;
@@ -913,6 +932,10 @@ GVL_Charlie.MECA_CHARLIE.ServiceCycle(stCycle);
       <Implementation>
         <ST><![CDATA[GVL_Delta.TRANSPORT_BECKHOFF.bNativeFeedbackValid := aNativeFeedbackValid[1];
 GVL_Delta.TRANSPORT_BECKHOFF.nNativeSampleSequence := aNativeFeedbackSequence[1];
+// Verified drive status, independent of the requested power state (not a safety signal).
+GVL_Delta.TRANSPORT_BECKHOFF.bControllerDisabledConfirmed := aNativeFeedbackValid[1] AND
+    (((UINT_TO_WORD(GVL_Delta.nDriveStatusword) AND WORD#16#004F) = WORD#16#0040) OR
+     ((UINT_TO_WORD(GVL_Delta.nDriveStatusword) AND WORD#16#004F) = WORD#16#0001));
 GVL_Delta.TRANSPORT_BECKHOFF(stRequest := GVL_Delta.COMM_BECKHOFF.stNativeOut, Axis := GVL_Delta.NC_AXIS);
 GVL_Delta.COMM_BECKHOFF.stNativeIn := GVL_Delta.TRANSPORT_BECKHOFF.stFeedback;
 stCycle.nHostId := 201;
@@ -929,6 +952,10 @@ GVL_Delta.AXIS_DELTA.ServiceCycle(stCycle);
         <ST><![CDATA[GVL_Foxtrott.TRANSPORT_XENAX.bMotionPermitted := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
 GVL_Foxtrott.TRANSPORT_XENAX.bNativeFeedbackValid := aNativeFeedbackValid[2];
 GVL_Foxtrott.TRANSPORT_XENAX.nNativeSampleSequence := aNativeFeedbackSequence[2];
+// Verified drive status, independent of the requested power state (not a safety signal).
+GVL_Foxtrott.TRANSPORT_XENAX.bControllerDisabledConfirmed := aNativeFeedbackValid[2] AND
+    (((UINT_TO_WORD(GVL_Foxtrott.nDriveStatusword) AND WORD#16#004F) = WORD#16#0040) OR
+     ((UINT_TO_WORD(GVL_Foxtrott.nDriveStatusword) AND WORD#16#006F) = WORD#16#0021));
 GVL_Foxtrott.TRANSPORT_XENAX(stRequest := GVL_Foxtrott.COMM_XENAX.stNativeOut, Init := GVL_Foxtrott.JS_INIT);
 GVL_Foxtrott.COMM_XENAX.stNativeIn := GVL_Foxtrott.TRANSPORT_XENAX.stFeedback;
 stCycle.nHostId := 401;

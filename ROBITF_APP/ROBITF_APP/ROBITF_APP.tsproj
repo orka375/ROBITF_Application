@@ -1612,7 +1612,7 @@ External Setpoint Generation:
 			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{18071995-0000-0000-0000-002000000004}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..3] OF BIT</Name>
+			<Name GUID="{18071995-0000-0000-0000-002000000004}" IecBaseType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..3] OF BIT</Name>
 			<BitSize>4</BitSize>
 			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
 			<ArrayInfo>
@@ -1621,7 +1621,7 @@ External Setpoint Generation:
 			</ArrayInfo>
 		</DataType>
 		<DataType>
-			<Name GUID="{18071995-0000-0000-0000-00200000000D}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..12] OF BIT</Name>
+			<Name GUID="{18071995-0000-0000-0000-00200000000D}" IecBaseType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..12] OF BIT</Name>
 			<BitSize>13</BitSize>
 			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
 			<ArrayInfo>
@@ -1630,7 +1630,7 @@ External Setpoint Generation:
 			</ArrayInfo>
 		</DataType>
 		<DataType>
-			<Name GUID="{18071995-0000-0000-0000-002000000002}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..1] OF BIT</Name>
+			<Name GUID="{18071995-0000-0000-0000-002000000002}" IecBaseType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..1] OF BIT</Name>
 			<BitSize>2</BitSize>
 			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
 			<ArrayInfo>
@@ -2299,6 +2299,38 @@ External Setpoint Generation:
 					<Vars VarGrpType="1">
 						<Name>PlcTask Inputs</Name>
 						<Var>
+							<Name>GVL_Delta.nDriveStatusword</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Foxtrott.nDriveStatusword</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity1</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity2</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity3</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity4</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity5</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.rInJointVelocity6</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
 							<Name>GVL_Delta.bDriveWcState</Name>
 							<Type>BOOL</Type>
 						</Var>
@@ -2545,7 +2577,7 @@ External Setpoint Generation:
 			</Project>
 		</Plc>
 		<Io>
-			<Device Id="1" DevType="111" DevFlags="#x0003" AmsPort="28673" AmsNetId="192.168.250.100.2.1" RemoteName="Device 1 (EtherCAT)" InfoImageId="4">
+			<Device Id="1" DevType="111" DevFlags="#x0003" AmsPort="28673" AmsNetId="192.168.250.100.2.1" RemoteName="Device 1 (EtherCAT)" InfoImageId="2">
 				<Name>Device 1 (EtherCAT)</Name>
 				<AddressInfo>
 					<Pnp>
@@ -2556,9 +2588,6 @@ External Setpoint Generation:
 				</AddressInfo>
 				<Image Id="1" AddrType="9" ImageType="3">
 					<Name>Image</Name>
-				</Image>
-				<Image Id="2" AddrType="10" ImageType="3">
-					<Name>Image-2</Name>
 				</Image>
 				<Box Id="1" BoxType="9099">
 					<Name>Term 1 (EK1100)</Name>
@@ -4214,7 +4243,7 @@ Bit 8 - 15 : reserved]]></Comment>
 	</Project>
 	<Mappings>
 		<MappingInfo Identifier="{00000000-0010-0304-3000-040310000403}" Id="#x02030010"/>
-		<MappingInfo Identifier="{00000000-0040-0304-3000-040342000403}" Id="#x02030020"/>
+		<MappingInfo Identifier="{00000000-0020-0304-3000-040321000403}" Id="#x02030020"/>
 		<OwnerA Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
 				<Link VarA="Drive^Inputs^In^nDcOutputTime" VarB="InfoData^DcOutputShift"/>
@@ -4263,7 +4292,20 @@ Bit 8 - 15 : reserved]]></Comment>
 			</OwnerB>
 		</OwnerA>
 		<OwnerA Name="TIPC^RUNTIME^RUNTIME Instance">
+			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
+				<Link VarA="PlcTask Inputs^GVL_Delta.nDriveStatusword" VarB="DRV Statusword^Statusword"/>
+				<Link VarA="PlcTask Inputs^GVL_Delta.bDriveWcState" VarB="WcState^WcState"/>
+			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Box 7 (Meca500)">
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity1" VarB="Dynamic Data 0^Value 0"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity2" VarB="Dynamic Data 0^Value 1"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity3" VarB="Dynamic Data 0^Value 2"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity4" VarB="Dynamic Data 0^Value 3"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity5" VarB="Dynamic Data 0^Value 4"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity6" VarB="Dynamic Data 0^Value 5"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.bMecaWcState" VarB="WcState^WcState"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampSeconds" VarB="Robot Timestamp^Timestamp Seconds"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampMicroseconds" VarB="Robot Timestamp^Timestamp Microseconds"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInActivated" VarB="Robot Status^Activated"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInBusy" VarB="Robot Status^Busy"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInCleared" VarB="Motion Status^FIFO Cleared"/>
@@ -4280,7 +4322,6 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInResetReady" VarB="Safety Status^Reset Ready"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInVMotorOn" VarB="Safety Status^Vmotor on"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInWorkZone" VarB="Robot Status^WorkZoneStatus"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bMecaWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInCheckpointDiscarded" VarB="Motion Status^DiscardedCheckpointId"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInCheckpointReached" VarB="Motion Status^ReachedCheckPointId"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInDynamicType0" VarB="Dynamic Data 0^Dynamic Type"/>
@@ -4290,8 +4331,6 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInErrorCode" VarB="Robot Status^Error"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInFifoSpace" VarB="Motion Status^FIFO Space"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.nInMoveId" VarB="Motion Status^Move ID"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampMicroseconds" VarB="Robot Timestamp^Timestamp Microseconds"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampSeconds" VarB="Robot Timestamp^Timestamp Seconds"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint1" VarB="Joint Set^SubIndex 001"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint2" VarB="Joint Set^SubIndex 002"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint3" VarB="Joint Set^SubIndex 003"/>
@@ -4331,29 +4370,27 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument6" VarB="Move^SubIndex 006"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Drive 6 (Xvi)">
+				<Link VarA="PlcTask Inputs^GVL_Foxtrott.nDriveStatusword" VarB="2. TxPDO CSP Extended^Statusword"/>
+				<Link VarA="PlcTask Inputs^GVL_Foxtrott.bDriveWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^bWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^diProcessStatusRegister_I2006" VarB="2. TxPDO CSP Extended^Process Status Register"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^uiStatusword_I6041" VarB="2. TxPDO CSP Extended^Statusword"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.stSlaveAmsAddr" VarB="InfoData^AdsAddr"/>
-				<Link VarA="PlcTask Inputs^GVL_Foxtrott.bDriveWcState" VarB="WcState^WcState"/>
-			</OwnerB>
-			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
-				<Link VarA="PlcTask Inputs^GVL_Delta.bDriveWcState" VarB="WcState^WcState"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 3 (EL2008)">
 				<Link VarA="PlcTask Outputs^GVL_Cell.SAFETY_CELL_EnableActors" VarB="Channel 4^Output"/>
-				<Link VarA="PlcTask Outputs^GVL_Cell.bLEDBlue" VarB="Channel 2^Output"/>
 				<Link VarA="PlcTask Outputs^GVL_Cell.qEMag" VarB="Channel 1^Output"/>
+				<Link VarA="PlcTask Outputs^GVL_Cell.bLEDBlue" VarB="Channel 2^Output"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 4 (EL1809)">
+				<Link VarA="PlcTask Inputs^GVL_Delta.bHomingSensor" VarB="Channel 10^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.SAFETY_CELL_AlphaSafeButton" VarB="Channel 1^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.SAFETY_CELL_CharlieSafeButton" VarB="Channel 9^Input"/>
+				<Link VarA="PlcTask Inputs^GVL_Cell.bSearchSensor" VarB="Channel 2^Input"/>
+				<Link VarA="PlcTask Inputs^GVL_Cell.bEStopActive" VarB="Channel 4^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.bButtonReset" VarB="Channel 11^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.bButtonStart" VarB="Channel 3^Input"/>
-				<Link VarA="PlcTask Inputs^GVL_Cell.bEStopActive" VarB="Channel 4^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.bKeyLeft" VarB="Channel 12^Input"/>
-				<Link VarA="PlcTask Inputs^GVL_Cell.bSearchSensor" VarB="Channel 2^Input"/>
-				<Link VarA="PlcTask Inputs^GVL_Delta.bHomingSensor" VarB="Channel 10^Input"/>
 			</OwnerB>
 			<OwnerB Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
 				<Link VarA="PlcTask Inputs^GVL_Delta.NC_AXIS.NcToPlc" VarB="Outputs^ToPlc"/>

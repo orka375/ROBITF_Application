@@ -22,7 +22,7 @@ VAR_GLOBAL
     SET_AXIS_DELTA : ST_Settings_Beckhoff := (
         bEnabled := TRUE,
         COMM := (
-
+            fStopVelocityTolerance := 0.1
         ),
         MOTION := (
             DefaultLinearVelocity := 50.0,
@@ -73,6 +73,7 @@ VAR_GLOBAL
     // Physical home switch, not equivalent to a confirmed homed state.
     bHomingSensor AT %I* : BOOL;
     bDriveWcState AT %I* : BOOL;
+    nDriveStatusword AT %I* : UINT;
 END_VAR
 ]]></Declaration>
 </GVL>
