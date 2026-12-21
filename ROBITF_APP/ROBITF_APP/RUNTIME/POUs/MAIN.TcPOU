@@ -215,12 +215,21 @@ END_IF
 IF aConnectConfigRequestId[nIndex] = 0 THEN RETURN; END_IF
 result := Comm.GetRequestResult(aConnectConfigRequestId[nIndex]);
 IF NOT result.bValid OR (result.eState = E_RequestState.Pending) THEN RETURN; END_IF
-aAutoConnectConfigResult[nIndex] := result;
 IF (result.eState <> E_RequestState.Completed) OR (result.eResult <> E_Result.SUCCESS) THEN
     // Configuration failed: do not issue a connection request.
+    aAutoConnectConfigResult[nIndex] := result;
     aAutoConnectHandled[nIndex] := TRUE;
     RETURN;
 END_IF
+
+// FB_F2_Communication.ServiceCycle consumes the base Config result at
+// the beginning of its NEXT service cycle. Do not call Connect in the
+// scan that first observes completion at the end of the base lifecycle.
+IF NOT aAutoConnectConfigResult[nIndex].bValid THEN
+    aAutoConnectConfigResult[nIndex] := result;
+    RETURN;
+END_IF
+aAutoConnectConfigResult[nIndex] := result;
 
 IF NOT bDeviceEnabled OR NOT GVL_Permissions.bHardwareEnabled THEN RETURN; END_IF
 eLink := Comm.GetConnectionState();
