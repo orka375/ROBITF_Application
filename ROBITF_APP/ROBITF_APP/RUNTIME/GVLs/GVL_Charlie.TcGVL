@@ -21,7 +21,7 @@ VAR_GLOBAL
     SET_MECA_CHARLIE : ST_Settings_Mecademic := (
         bEnabled := TRUE,
         COMM := (
-
+            nFifoCapacity := 13000 // Meca500 v11.3 cyclic motion FIFO capacity.
         ),
         MOTION := (
             DefaultLinearVelocity := 130.0,
