@@ -9,6 +9,12 @@ VAR
     stSetupResult : ST_CheckReport; // First failed setup, retained in MAIN.
     stReceipt : ST_RequestReceipt; // First rejected configuration ticket.
     stDiagnostic : ST_ExecutionError;
+    // Startup communication order: Alpha, Delta, Charlie, Foxtrott, VeriSens.
+    aConnectConfigRequestId : ARRAY[1..5] OF UDINT;
+    aAutoConnectHandled : ARRAY[1..5] OF BOOL;
+    aAutoConnectConfigResult : ARRAY[1..5] OF ST_RequestResult;
+    aAutoConnectReceipt : ARRAY[1..5] OF ST_RequestReceipt;
+    aAutoConnectResult : ARRAY[1..5] OF ST_RequestResult;
 END_VAR
 VAR CONSTANT
     cApplicationId : UDINT := 1;
@@ -48,6 +54,7 @@ IF bSetupOK THEN
     Cycle_Charlie();
     Cycle_Foxtrott();
     Cycle_Cameras();
+    AutoConnectDevices();
 
     Cycle_Tools();
     UpdateSkillInputs();
@@ -169,6 +176,70 @@ GVL_Processes.P_DEMO.sHmiParameterPath := 'GVL_Processes.P_DEMO_pp';
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="AutoConnectDevices" Id="{0fc87a50-5e04-4cd7-be68-6f69581c2421}">
+      <Declaration><![CDATA[METHOD PRIVATE AutoConnectDevices
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Poll independently; one unavailable device must not block the others.
+AutoConnectOne(Comm := GVL_Alpha.UR_ALPHA.UR_COMM, nIndex := 1, bDeviceEnabled := GVL_Alpha.SET_UR_ALPHA.bEnabled);
+AutoConnectOne(Comm := GVL_Delta.COMM_BECKHOFF, nIndex := 2, bDeviceEnabled := GVL_Delta.SET_AXIS_DELTA.bEnabled);
+AutoConnectOne(Comm := GVL_Charlie.COMM_MECADEMIC, nIndex := 3, bDeviceEnabled := GVL_Charlie.SET_MECA_CHARLIE.bEnabled);
+AutoConnectOne(Comm := GVL_Foxtrott.COMM_XENAX, nIndex := 4, bDeviceEnabled := GVL_Foxtrott.SET_AXIS_FOXTROTT.bEnabled);
+AutoConnectOne(Comm := GVL_Cameras.COMM_VERISENS, nIndex := 5, bDeviceEnabled := GVL_Cameras.SET_CAM_VERISENS.bEnabled);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="AutoConnectOne" Id="{7013a4d1-5b46-4f8c-9066-0e17fda02936}">
+      <Declaration><![CDATA[METHOD PRIVATE AutoConnectOne
+VAR_INPUT
+    Comm : I_Communication;
+    nIndex : UINT;
+    bDeviceEnabled : BOOL;
+END_VAR
+VAR
+    request : ST_Request;
+    result : ST_RequestResult;
+    eLink : E_CommState;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[// Retain the startup receipt and asynchronous outcome for online diagnosis.
+IF aAutoConnectHandled[nIndex] THEN
+    IF aAutoConnectReceipt[nIndex].bAccepted THEN
+        result := Comm.GetRequestResult(aAutoConnectReceipt[nIndex].nRequestId);
+        IF result.bValid THEN aAutoConnectResult[nIndex] := result; END_IF
+    END_IF
+    RETURN;
+END_IF
+
+IF aConnectConfigRequestId[nIndex] = 0 THEN RETURN; END_IF
+result := Comm.GetRequestResult(aConnectConfigRequestId[nIndex]);
+IF NOT result.bValid OR (result.eState = E_RequestState.Pending) THEN RETURN; END_IF
+aAutoConnectConfigResult[nIndex] := result;
+IF (result.eState <> E_RequestState.Completed) OR (result.eResult <> E_Result.SUCCESS) THEN
+    // Configuration failed: do not issue a connection request.
+    aAutoConnectHandled[nIndex] := TRUE;
+    RETURN;
+END_IF
+
+IF NOT bDeviceEnabled OR NOT GVL_Permissions.bHardwareEnabled THEN RETURN; END_IF
+eLink := Comm.GetConnectionState();
+IF eLink <> E_CommState.eDisconnected THEN
+    // Do not compete with a connection already initiated by an operator.
+    aAutoConnectHandled[nIndex] := TRUE;
+    RETURN;
+END_IF
+
+request.nCallerId := cApplicationId;
+request.nRequestId := Comm.NextRequestId();
+request.nExecutionId := 0;
+aAutoConnectReceipt[nIndex] := Comm.Connect(request);
+// Issue once; preserve failures and leave subsequent recovery/manual disconnects
+// to the existing communication lifecycle and operator controls.
+aAutoConnectHandled[nIndex] := TRUE;
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Configure_Alpha" Id="{226a0078-5298-5741-bda5-7738754cae70}">
       <Declaration><![CDATA[METHOD PRIVATE Configure_Alpha : BOOL
 VAR
@@ -188,6 +259,7 @@ IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA, GVL_Alpha.UR_ALPHA.GetBaseSettings
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Alpha.UR_ALPHA.UR_COMM.NextRequestId();
 stReceipt := GVL_Alpha.UR_ALPHA.UR_COMM.ConfigConnection(request, GVL_Alpha.UR_ALPHA.UR_COMM.GetCommunicationSettings());
+IF stReceipt.bAccepted THEN aConnectConfigRequestId[1] := stReceipt.nRequestId; END_IF
 IF NOT stReceipt.bAccepted THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA.MOTION, GVL_Alpha.UR_ALPHA.MOTION.GetBaseSettings()) THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA.SAFETY, GVL_Alpha.UR_ALPHA.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
@@ -218,6 +290,7 @@ IF NOT ConfigureComponent(GVL_Cameras.CAMERA_VERISENS, GVL_Cameras.CAMERA_VERISE
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Cameras.COMM_VERISENS.NextRequestId();
 stReceipt := GVL_Cameras.COMM_VERISENS.ConfigConnection(request, GVL_Cameras.SET_COMM_VERISENS);
+IF stReceipt.bAccepted THEN aConnectConfigRequestId[5] := stReceipt.nRequestId; END_IF
 Configure_Cameras := stReceipt.bAccepted;
 ]]></ST>
       </Implementation>
@@ -269,6 +342,7 @@ IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE, GVL_Charlie.MECA_CHARLIE.Get
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Charlie.COMM_MECADEMIC.NextRequestId();
 stReceipt := GVL_Charlie.COMM_MECADEMIC.ConfigConnection(request, GVL_Charlie.COMM_MECADEMIC.GetCommunicationSettings());
+IF stReceipt.bAccepted THEN aConnectConfigRequestId[3] := stReceipt.nRequestId; END_IF
 IF NOT stReceipt.bAccepted THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE.MOTION, GVL_Charlie.MECA_CHARLIE.MOTION.GetBaseSettings()) THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE.SAFETY, GVL_Charlie.MECA_CHARLIE.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
@@ -304,6 +378,7 @@ IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA, GVL_Delta.AXIS_DELTA.GetBaseSett
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Delta.COMM_BECKHOFF.NextRequestId();
 stReceipt := GVL_Delta.COMM_BECKHOFF.ConfigConnection(request, GVL_Delta.COMM_BECKHOFF.GetCommunicationSettings());
+IF stReceipt.bAccepted THEN aConnectConfigRequestId[2] := stReceipt.nRequestId; END_IF
 IF NOT stReceipt.bAccepted THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA.MOTION, GVL_Delta.AXIS_DELTA.MOTION.GetBaseSettings()) THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA.SAFETY, GVL_Delta.AXIS_DELTA.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
@@ -339,6 +414,7 @@ IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT, GVL_Foxtrott.AXIS_FOXTROTT
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Foxtrott.COMM_XENAX.NextRequestId();
 stReceipt := GVL_Foxtrott.COMM_XENAX.ConfigConnection(request, GVL_Foxtrott.COMM_XENAX.GetCommunicationSettings());
+IF stReceipt.bAccepted THEN aConnectConfigRequestId[4] := stReceipt.nRequestId; END_IF
 IF NOT stReceipt.bAccepted THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT.MOTION, GVL_Foxtrott.AXIS_FOXTROTT.MOTION.GetBaseSettings()) THEN RETURN; END_IF
 IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT.SAFETY, GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
