@@ -87,6 +87,9 @@ VAR_GLOBAL
     // ------------------------------------------------------------------------
     // Use inherited sLogSource/sLogGroup and the component identity.
     // EtherCAT process image for the physical Mecademic robot.
+    bMecaWcState AT %I* : BOOL;
+    nTimestampSeconds AT %I* : UDINT;
+    nTimestampMicroseconds AT %I* : UDINT;
     bInActivated AT %I* : BOOL;
     bInBusy AT %I* : BOOL;
     bInCleared AT %I* : BOOL;

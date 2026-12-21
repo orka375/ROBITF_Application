@@ -2299,6 +2299,26 @@ External Setpoint Generation:
 					<Vars VarGrpType="1">
 						<Name>PlcTask Inputs</Name>
 						<Var>
+							<Name>GVL_Delta.bDriveWcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Foxtrott.bDriveWcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.bMecaWcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nTimestampSeconds</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.nTimestampMicroseconds</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
 							<Name>GVL_Charlie.bInActivated</Name>
 							<Type>BOOL</Type>
 						</Var>
@@ -4240,7 +4260,13 @@ Bit 8 - 15 : reserved]]></Comment>
 			</OwnerB>
 		</OwnerA>
 		<OwnerA Name="TIPC^RUNTIME^RUNTIME Instance">
+			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
+				<Link VarA="PlcTask Inputs^GVL_Delta.bDriveWcState" VarB="WcState^WcState"/>
+			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Box 7 (Meca500)">
+				<Link VarA="PlcTask Inputs^GVL_Charlie.bMecaWcState" VarB="WcState^WcState"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampSeconds" VarB="Robot Timestamp^Timestamp Seconds"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampMicroseconds" VarB="Robot Timestamp^Timestamp Microseconds"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInActivated" VarB="Robot Status^Activated"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInBusy" VarB="Robot Status^Busy"/>
 				<Link VarA="PlcTask Inputs^GVL_Charlie.bInCleared" VarB="Motion Status^FIFO Cleared"/>
@@ -4305,6 +4331,7 @@ Bit 8 - 15 : reserved]]></Comment>
 				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument6" VarB="Move^SubIndex 006"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Drive 6 (Xvi)">
+				<Link VarA="PlcTask Inputs^GVL_Foxtrott.bDriveWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^bWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^diProcessStatusRegister_I2006" VarB="2. TxPDO CSP Extended^Process Status Register"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^uiStatusword_I6041" VarB="2. TxPDO CSP Extended^Statusword"/>
