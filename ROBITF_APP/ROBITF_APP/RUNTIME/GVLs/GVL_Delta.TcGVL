@@ -7,9 +7,7 @@ VAR_GLOBAL
     // ------------------------------------------------------------------------
     // 1. DEVICE / IDENTITY
     // ------------------------------------------------------------------------
-    AXIS_DELTA : FB_D3_Axis;
-    COMM_BECKHOFF : FB_A5_Comm_Beckhoff;
-    TRANSPORT_BECKHOFF : FB_A0_Transport_Beckhoff;
+    AXIS_DELTA : FB_A4_Axis_Beckhoff;
     NC_AXIS : AXIS_REF; // Link to the real NC axis.
 
     // ------------------------------------------------------------------------
@@ -72,8 +70,6 @@ VAR_GLOBAL
     // Use inherited sLogSource/sLogGroup and the component identity.
     // Physical home switch, not equivalent to a confirmed homed state.
     bHomingSensor AT %I* : BOOL;
-    bDriveWcState AT %I* : BOOL;
-    nDriveStatusword AT %I* : UINT;
 END_VAR
 ]]></Declaration>
 </GVL>

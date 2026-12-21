@@ -51,7 +51,8 @@ VAR_GLOBAL
     SET_TOOL_SENS : ST_Settings_Tool := (
         TCPOffset := (x := -20.0, y := -20.0, z := 25.0),
         bHasGripFeedback := FALSE,
-        bHasReleaseFeedback := FALSE
+        bHasReleaseFeedback := FALSE,
+        bHasRawSensor := TRUE
     );
 
     // DELTA / FOXTROTT: no own tools configured in V1 MAIN.

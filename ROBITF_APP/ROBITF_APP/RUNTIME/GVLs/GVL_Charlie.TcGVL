@@ -7,9 +7,7 @@ VAR_GLOBAL
     // ------------------------------------------------------------------------
     // 1. DEVICE / IDENTITY
     // ------------------------------------------------------------------------
-    MECA_CHARLIE : FB_D4_Manipulator;
-    COMM_MECADEMIC : FB_A5_Comm_Mecademic;
-    TRANSPORT_MECADEMIC : FB_A0_Transport_Mecademic;
+    MECA_CHARLIE : FB_A5_Robot_Mecademic;
 
     // ------------------------------------------------------------------------
     // 2. SETTINGS / FEATURE COMPOSITION
@@ -86,78 +84,6 @@ VAR_GLOBAL
     // 7. MESSENGER / HMI
     // ------------------------------------------------------------------------
     // Use inherited sLogSource/sLogGroup and the component identity.
-    // EtherCAT process image for the physical Mecademic robot.
-    bMecaWcState AT %I* : BOOL;
-    nTimestampSeconds AT %I* : UDINT;
-    nTimestampMicroseconds AT %I* : UDINT;
-    bInActivated AT %I* : BOOL;
-    bInBusy AT %I* : BOOL;
-    bInCleared AT %I* : BOOL;
-    bInCollision AT %I* : BOOL;
-    bInConnectionDropped AT %I* : BOOL;
-    bInEStop AT %I* : BOOL;
-    bInEob AT %I* : BOOL;
-    bInEom AT %I* : BOOL;
-    bInExcessiveTorque AT %I* : BOOL;
-    bInHomed AT %I* : BOOL;
-    bInMonitoringMode AT %I* : BOOL;
-    bInPStop2 AT %I* : BOOL;
-    bInPaused AT %I* : BOOL;
-    bInResetReady AT %I* : BOOL;
-    bInVMotorOn AT %I* : BOOL;
-    bInWorkZone AT %I* : BOOL;
-    nInCheckpointDiscarded AT %I* : UINT;
-    nInCheckpointReached AT %I* : UINT;
-    nInDynamicType0 AT %I* : UDINT;
-    rInJointVelocity1 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
-    rInJointVelocity2 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
-    rInJointVelocity3 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
-    rInJointVelocity4 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
-    rInJointVelocity5 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
-    rInJointVelocity6 AT %I* : REAL; // Dynamic Data 0, type 42, deg/s.
-    nInDynamicType1 AT %I* : UDINT;
-    nInDynamicType2 AT %I* : UDINT;
-    nInDynamicType3 AT %I* : UDINT;
-    nInErrorCode AT %I* : UINT;
-    nInFifoSpace AT %I* : UINT;
-    nInMoveId AT %I* : UINT;
-    rInJoint1 AT %I* : REAL;
-    rInJoint2 AT %I* : REAL;
-    rInJoint3 AT %I* : REAL;
-    rInJoint4 AT %I* : REAL;
-    rInJoint5 AT %I* : REAL;
-    rInJoint6 AT %I* : REAL;
-    rInTcpRx AT %I* : REAL;
-    rInTcpRy AT %I* : REAL;
-    rInTcpRz AT %I* : REAL;
-    rInTcpX AT %I* : REAL;
-    rInTcpY AT %I* : REAL;
-    rInTcpZ AT %I* : REAL;
-    bOutActivate AT %Q* : BOOL;
-    bOutBrakesControlAllowed AT %Q* : BOOL;
-    bOutBrakesEngaged AT %Q* : BOOL;
-    bOutClearMove AT %Q* : BOOL;
-    bOutDeactivate AT %Q* : BOOL;
-    bOutDisableEtherCAT AT %Q* : BOOL;
-    bOutHome AT %Q* : BOOL;
-    bOutPause AT %Q* : BOOL;
-    bOutRecoveryMode AT %Q* : BOOL;
-    bOutResetError AT %Q* : BOOL;
-    bOutResume AT %Q* : BOOL;
-    bOutSetPoint AT %Q* : BOOL;
-    nOutDynamicType0 AT %Q* : UDINT;
-    nOutDynamicType1 AT %Q* : UDINT;
-    nOutDynamicType2 AT %Q* : UDINT;
-    nOutDynamicType3 AT %Q* : UDINT;
-    nOutHostTime AT %Q* : UDINT;
-    nOutMotionCommand AT %Q* : UDINT;
-    nOutMoveId AT %Q* : UINT;
-    rOutArgument1 AT %Q* : REAL;
-    rOutArgument2 AT %Q* : REAL;
-    rOutArgument3 AT %Q* : REAL;
-    rOutArgument4 AT %Q* : REAL;
-    rOutArgument5 AT %Q* : REAL;
-    rOutArgument6 AT %Q* : REAL;
 END_VAR
 ]]></Declaration>
 </GVL>

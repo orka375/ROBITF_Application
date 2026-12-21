@@ -5,6 +5,7 @@
 VAR_GLOBAL
     // Discovery entry point shared with the HMI client.
     Registry : FB_U_HmiRegistry;
+    RobotWorkspace : FB_App_HmiRobotWorkspace;
 END_VAR
 ]]></Declaration>
 </GVL>

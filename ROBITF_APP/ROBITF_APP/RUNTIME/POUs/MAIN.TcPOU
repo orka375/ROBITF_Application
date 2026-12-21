@@ -6,27 +6,13 @@ VAR
     bSetupAttempted : BOOL;
     bSetupOK : BOOL;
     stCycle : ST_CycleContext;
-    stSetupResult : ST_CheckReport; // First failed setup, retained in MAIN.
+    componentSetup : FB_C0_ComponentSetup;
     stReceipt : ST_RequestReceipt; // First rejected configuration ticket.
     stDiagnostic : ST_ExecutionError;
-    // Startup communication order: Alpha, Delta, Charlie, Foxtrott, VeriSens.
-    aConnectConfigRequestId : ARRAY[1..5] OF UDINT;
-    aAutoConnectHandled : ARRAY[1..5] OF BOOL;
-    aAutoConnectConfigResult : ARRAY[1..5] OF ST_RequestResult;
-    aAutoConnectReceipt : ARRAY[1..5] OF ST_RequestReceipt;
-    aAutoConnectResult : ARRAY[1..5] OF ST_RequestResult;
-    // Native feedback indices: Delta, Foxtrott, Charlie.
-    aNativeFeedbackValid : ARRAY[1..3] OF BOOL;
-    aNativeFeedbackSequence : ARRAY[1..3] OF UDINT;
-    aNativeTimestampSeen : ARRAY[1..3] OF BOOL;
-    aNativeSampleSeen : ARRAY[1..3] OF BOOL;
-    aNativeLastTimestampHi : ARRAY[1..3] OF UDINT;
-    aNativeLastTimestampLo : ARRAY[1..3] OF UDINT;
-    aNativeFeedbackWatch : ARRAY[1..3] OF TON;
+    permissions : ST_DevicePermissions;
 END_VAR
 VAR CONSTANT
     cApplicationId : UDINT := 1;
-    cTaskCycleTime : TIME := T#10MS; // Set to the real PLC task period.
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -42,7 +28,7 @@ GVL_Processes.P_DEMO.Feedback.bCharlieButton := GVL_Cell.SAFETY_CELL_CharlieSafe
 GVL_Processes.P_DEMO.Feedback.bAlphaDocked := GVL_Cell.bAlphaDocked;
 
 // ============================================================================
-// 2. ONE-TIME SETUP — explicit configuration; no automatic configuration flags
+// 2. ONE-TIME BINDING AND MANAGED DEVICE SETUP
 // ============================================================================
 IF NOT bSetupAttempted THEN
     bSetupAttempted := TRUE;
@@ -53,17 +39,15 @@ END_IF
 // 3. CYCLIC APPLICATION SERVICE — one owner per component
 // ============================================================================
 IF bSetupOK THEN
-    UpdateCycleContext();
-    UpdateNativeFeedback();
+    stCycle := F_ComponentCycleContext(cApplicationId);
     UpdateCellPermissions();
 
     // Devices service their own composed features.
-    Cycle_Alpha();
-    Cycle_Delta();
-    Cycle_Charlie();
-    Cycle_Foxtrott();
-    Cycle_Cameras();
-    AutoConnectDevices();
+    GVL_Alpha.UR_ALPHA.RunManaged(stCycle);
+    GVL_Delta.AXIS_DELTA.RunManaged(stCycle, GVL_Delta.NC_AXIS);
+    GVL_Charlie.MECA_CHARLIE.RunManaged(stCycle);
+    GVL_Foxtrott.AXIS_FOXTROTT.RunManaged(stCycle, GVL_Foxtrott.JS_INIT);
+    GVL_Cameras.CAMERA_VERISENS.RunManaged(stCycle);
 
     Cycle_Tools();
     UpdateSkillInputs();
@@ -72,6 +56,8 @@ IF bSetupOK THEN
     UpdateCellMotionFeedback();
     Cycle_Cell();
 END_IF
+
+GVL_HMI.RobotWorkspace(bApplicationReady := bSetupOK, Registry := GVL_HMI.Registry.HMI_REGISTRY_S);
 
 // ============================================================================
 // 4. PHYSICAL OUTPUTS
@@ -88,20 +74,12 @@ GVL_Alpha.UR_ALPHA.HMI_REGISTRY := GVL_HMI.Registry;
 GVL_Alpha.UR_ALPHA.sHmiPath := 'GVL_Alpha.UR_ALPHA';
 GVL_Delta.AXIS_DELTA.HMI_REGISTRY := GVL_HMI.Registry;
 GVL_Delta.AXIS_DELTA.sHmiPath := 'GVL_Delta.AXIS_DELTA';
-GVL_Delta.COMM_BECKHOFF.HMI_REGISTRY := GVL_HMI.Registry;
-GVL_Delta.COMM_BECKHOFF.sHmiPath := 'GVL_Delta.COMM_BECKHOFF';
 GVL_Charlie.MECA_CHARLIE.HMI_REGISTRY := GVL_HMI.Registry;
 GVL_Charlie.MECA_CHARLIE.sHmiPath := 'GVL_Charlie.MECA_CHARLIE';
-GVL_Charlie.COMM_MECADEMIC.HMI_REGISTRY := GVL_HMI.Registry;
-GVL_Charlie.COMM_MECADEMIC.sHmiPath := 'GVL_Charlie.COMM_MECADEMIC';
 GVL_Foxtrott.AXIS_FOXTROTT.HMI_REGISTRY := GVL_HMI.Registry;
 GVL_Foxtrott.AXIS_FOXTROTT.sHmiPath := 'GVL_Foxtrott.AXIS_FOXTROTT';
-GVL_Foxtrott.COMM_XENAX.HMI_REGISTRY := GVL_HMI.Registry;
-GVL_Foxtrott.COMM_XENAX.sHmiPath := 'GVL_Foxtrott.COMM_XENAX';
 GVL_Cameras.CAMERA_VERISENS.HMI_REGISTRY := GVL_HMI.Registry;
 GVL_Cameras.CAMERA_VERISENS.sHmiPath := 'GVL_Cameras.CAMERA_VERISENS';
-GVL_Cameras.COMM_VERISENS.HMI_REGISTRY := GVL_HMI.Registry;
-GVL_Cameras.COMM_VERISENS.sHmiPath := 'GVL_Cameras.COMM_VERISENS';
 GVL_Tools.TOOL_GIMATIC.HMI_REGISTRY := GVL_HMI.Registry;
 GVL_Tools.TOOL_GIMATIC.sHmiPath := 'GVL_Tools.TOOL_GIMATIC';
 GVL_Tools.TOOL_TeachTool.HMI_REGISTRY := GVL_HMI.Registry;
@@ -185,141 +163,13 @@ GVL_Processes.P_DEMO.sHmiParameterPath := 'GVL_Processes.P_DEMO_pp';
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="AutoConnectDevices" Id="{0fc87a50-5e04-4cd7-be68-6f69581c2421}">
-      <Declaration><![CDATA[METHOD PRIVATE AutoConnectDevices
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// Poll independently; one unavailable device must not block the others.
-AutoConnectOne(Comm := GVL_Alpha.UR_ALPHA.UR_COMM, nIndex := 1, bDeviceEnabled := GVL_Alpha.SET_UR_ALPHA.bEnabled);
-AutoConnectOne(Comm := GVL_Delta.COMM_BECKHOFF, nIndex := 2, bDeviceEnabled := GVL_Delta.SET_AXIS_DELTA.bEnabled);
-AutoConnectOne(Comm := GVL_Charlie.COMM_MECADEMIC, nIndex := 3, bDeviceEnabled := GVL_Charlie.SET_MECA_CHARLIE.bEnabled);
-AutoConnectOne(Comm := GVL_Foxtrott.COMM_XENAX, nIndex := 4, bDeviceEnabled := GVL_Foxtrott.SET_AXIS_FOXTROTT.bEnabled);
-AutoConnectOne(Comm := GVL_Cameras.COMM_VERISENS, nIndex := 5, bDeviceEnabled := GVL_Cameras.SET_CAM_VERISENS.bEnabled);
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="AutoConnectOne" Id="{7013a4d1-5b46-4f8c-9066-0e17fda02936}">
-      <Declaration><![CDATA[METHOD PRIVATE AutoConnectOne
-VAR_INPUT
-    Comm : I_Communication;
-    nIndex : UINT;
-    bDeviceEnabled : BOOL;
-END_VAR
-VAR
-    request : ST_Request;
-    result : ST_RequestResult;
-    eLink : E_CommState;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// Retain the startup receipt and asynchronous outcome for online diagnosis.
-IF aAutoConnectHandled[nIndex] THEN
-    IF aAutoConnectReceipt[nIndex].bAccepted THEN
-        result := Comm.GetRequestResult(aAutoConnectReceipt[nIndex].nRequestId);
-        IF result.bValid THEN aAutoConnectResult[nIndex] := result; END_IF
-    END_IF
-    RETURN;
-END_IF
-
-IF aConnectConfigRequestId[nIndex] = 0 THEN RETURN; END_IF
-result := Comm.GetRequestResult(aConnectConfigRequestId[nIndex]);
-IF NOT result.bValid OR (result.eState = E_RequestState.Pending) THEN RETURN; END_IF
-IF (result.eState <> E_RequestState.Completed) OR (result.eResult <> E_Result.SUCCESS) THEN
-    // Configuration failed: do not issue a connection request.
-    aAutoConnectConfigResult[nIndex] := result;
-    aAutoConnectHandled[nIndex] := TRUE;
-    RETURN;
-END_IF
-
-// FB_F2_Communication.ServiceCycle consumes the base Config result at
-// the beginning of its NEXT service cycle. Do not call Connect in the
-// scan that first observes completion at the end of the base lifecycle.
-IF NOT aAutoConnectConfigResult[nIndex].bValid THEN
-    aAutoConnectConfigResult[nIndex] := result;
-    RETURN;
-END_IF
-aAutoConnectConfigResult[nIndex] := result;
-
-IF NOT bDeviceEnabled OR NOT GVL_Permissions.bHardwareEnabled THEN RETURN; END_IF
-eLink := Comm.GetConnectionState();
-IF eLink <> E_CommState.eDisconnected THEN
-    // Do not compete with a connection already initiated by an operator.
-    aAutoConnectHandled[nIndex] := TRUE;
-    RETURN;
-END_IF
-
-request.nCallerId := cApplicationId;
-request.nRequestId := Comm.NextRequestId();
-request.nExecutionId := 0;
-aAutoConnectReceipt[nIndex] := Comm.Connect(request);
-// Issue once; preserve failures and leave subsequent recovery/manual disconnects
-// to the existing communication lifecycle and operator controls.
-aAutoConnectHandled[nIndex] := TRUE;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Configure_Alpha" Id="{226a0078-5298-5741-bda5-7738754cae70}">
-      <Declaration><![CDATA[METHOD PRIVATE Configure_Alpha : BOOL
-VAR
-    request : ST_Request;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// 1. BIND SETTINGS / COMMUNICATION
-GVL_Alpha.UR_ALPHA.SET_UR := ADR(GVL_Alpha.SET_UR_ALPHA);
-IF NOT SetupComponent(GVL_Alpha.UR_ALPHA, 100, 'UR_ALPHA') THEN RETURN; END_IF
-
-// 2. SET UP COMPOSED FEATURES
-IF NOT GVL_Alpha.UR_ALPHA.SetupFeatures(102, 103, 104, 105, cApplicationId, stDiagnostic => stDiagnostic) THEN RETURN; END_IF
-
-// 3. EXPLICIT CONFIGURATION
-IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA, GVL_Alpha.UR_ALPHA.GetBaseSettings()) THEN RETURN; END_IF
-request.nCallerId := cApplicationId;
-request.nRequestId := GVL_Alpha.UR_ALPHA.UR_COMM.NextRequestId();
-stReceipt := GVL_Alpha.UR_ALPHA.UR_COMM.ConfigConnection(request, GVL_Alpha.UR_ALPHA.UR_COMM.GetCommunicationSettings());
-IF stReceipt.bAccepted THEN aConnectConfigRequestId[1] := stReceipt.nRequestId; END_IF
-IF NOT stReceipt.bAccepted THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA.MOTION, GVL_Alpha.UR_ALPHA.MOTION.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA.SAFETY, GVL_Alpha.UR_ALPHA.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA.PM, GVL_Alpha.UR_ALPHA.PM.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Alpha.UR_ALPHA.JOG, GVL_Alpha.UR_ALPHA.JOG.GetBaseSettings()) THEN RETURN; END_IF
-
-Configure_Alpha := TRUE;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Configure_Cameras" Id="{6328793c-e053-54b3-84b4-9cb250854da9}">
-      <Declaration><![CDATA[METHOD PRIVATE Configure_Cameras : BOOL
-VAR
-    request : ST_Request;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[GVL_Cameras.CAMERA_VERISENS.SET_CAM := ADR(GVL_Cameras.SET_CAM_VERISENS);
-GVL_Cameras.COMM_VERISENS.SET_BAUMER := ADR(GVL_Cameras.SET_COMM_VERISENS);
-GVL_Cameras.TRANSPORT_VERISENS.SET_BAUMER := ADR(GVL_Cameras.SET_COMM_VERISENS);
-GVL_Cameras.COMM_VERISENS.bTransportBound := TRUE;
-GVL_Cameras.CAMERA_VERISENS.COMM := GVL_Cameras.COMM_VERISENS;
-
-IF NOT SetupComponent(GVL_Cameras.COMM_VERISENS, 501, 'VERISENS_COMM', 500) THEN RETURN; END_IF
-IF NOT SetupComponent(GVL_Cameras.CAMERA_VERISENS, 500, 'CAMERA_VERISENS') THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Cameras.CAMERA_VERISENS, GVL_Cameras.CAMERA_VERISENS.GetBaseSettings()) THEN RETURN; END_IF
-
-request.nCallerId := cApplicationId;
-request.nRequestId := GVL_Cameras.COMM_VERISENS.NextRequestId();
-stReceipt := GVL_Cameras.COMM_VERISENS.ConfigConnection(request, GVL_Cameras.SET_COMM_VERISENS);
-IF stReceipt.bAccepted THEN aConnectConfigRequestId[5] := stReceipt.nRequestId; END_IF
-Configure_Cameras := stReceipt.bAccepted;
-]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Configure_Cell" Id="{e0aa5317-ad38-50f0-ac69-e470eba87390}">
       <Declaration><![CDATA[METHOD PRIVATE Configure_Cell : BOOL
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[GVL_Cell.CELL.SET_CELL := ADR(GVL_Cell.SET_CELL);
-IF NOT SetupComponent(GVL_Cell.CELL, 10, 'CELL') THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Cell.CELL, GVL_Cell.CELL.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Cell.CELL, 10, 'CELL') THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Cell.CELL, GVL_Cell.CELL.GetBaseSettings()) THEN RETURN; END_IF
 IF NOT GVL_Cell.CELL.RegisterDevice(GVL_Alpha.UR_ALPHA, stError => stDiagnostic) THEN RETURN; END_IF
 IF NOT GVL_Cell.CELL.RegisterDevice(GVL_Delta.AXIS_DELTA, stError => stDiagnostic) THEN RETURN; END_IF
 IF NOT GVL_Cell.CELL.RegisterDevice(GVL_Charlie.MECA_CHARLIE, stError => stDiagnostic) THEN RETURN; END_IF
@@ -332,114 +182,6 @@ IF NOT GVL_Cell.CELL.RegisterDevice(GVL_Tools.TOOL_EMAG, bRequired := FALSE, stE
 IF NOT GVL_Cell.CELL.RegisterDevice(GVL_Tools.TOOL_SENS, bRequired := FALSE, stError => stDiagnostic) THEN RETURN; END_IF
 IF NOT GVL_Cell.CELL.RegisterProcess(pProcess := ADR(GVL_Processes.P_DEMO), stError => stDiagnostic) THEN RETURN; END_IF
 Configure_Cell := TRUE;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Configure_Charlie" Id="{43223da0-8238-5d80-b932-a28868d4d6ee}">
-      <Declaration><![CDATA[METHOD PRIVATE Configure_Charlie : BOOL
-VAR
-    request : ST_Request;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// 1. BIND SETTINGS / COMMUNICATION
-GVL_Charlie.MECA_CHARLIE.SET_R := ADR(GVL_Charlie.SET_MECA_CHARLIE);
-GVL_Charlie.COMM_MECADEMIC.SET_MECADEMIC := ADR(GVL_Charlie.SET_MECA_CHARLIE.COMM);
-GVL_Charlie.TRANSPORT_MECADEMIC.SET_MECADEMIC := ADR(GVL_Charlie.SET_MECA_CHARLIE.COMM);
-GVL_Charlie.MECA_CHARLIE.COMM := GVL_Charlie.COMM_MECADEMIC;
-GVL_Charlie.COMM_MECADEMIC.bTransportBound := TRUE;
-IF NOT GVL_Charlie.COMM_MECADEMIC.BindMotionAuthority(GVL_Charlie.MECA_CHARLIE, stDiagnostic => stDiagnostic) THEN RETURN; END_IF
-IF NOT SetupComponent(GVL_Charlie.COMM_MECADEMIC, 301, 'MECA_CHARLIE_COMM', 300) THEN RETURN; END_IF
-IF NOT SetupComponent(GVL_Charlie.MECA_CHARLIE, 300, 'MECA_CHARLIE') THEN RETURN; END_IF
-
-// 2. SET UP COMPOSED FEATURES
-IF NOT GVL_Charlie.MECA_CHARLIE.SetupFeatures(302, 303, 304, 305, cApplicationId, stDiagnostic => stDiagnostic) THEN RETURN; END_IF
-
-// 3. EXPLICIT CONFIGURATION
-IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE, GVL_Charlie.MECA_CHARLIE.GetBaseSettings()) THEN RETURN; END_IF
-request.nCallerId := cApplicationId;
-request.nRequestId := GVL_Charlie.COMM_MECADEMIC.NextRequestId();
-stReceipt := GVL_Charlie.COMM_MECADEMIC.ConfigConnection(request, GVL_Charlie.COMM_MECADEMIC.GetCommunicationSettings());
-IF stReceipt.bAccepted THEN aConnectConfigRequestId[3] := stReceipt.nRequestId; END_IF
-IF NOT stReceipt.bAccepted THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE.MOTION, GVL_Charlie.MECA_CHARLIE.MOTION.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE.SAFETY, GVL_Charlie.MECA_CHARLIE.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE.PM, GVL_Charlie.MECA_CHARLIE.PM.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Charlie.MECA_CHARLIE.JOG, GVL_Charlie.MECA_CHARLIE.JOG.GetBaseSettings()) THEN RETURN; END_IF
-
-Configure_Charlie := TRUE;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Configure_Delta" Id="{e45dff45-88d1-530f-af59-a016136a35bf}">
-      <Declaration><![CDATA[METHOD PRIVATE Configure_Delta : BOOL
-VAR
-    request : ST_Request;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// 1. BIND SETTINGS / COMMUNICATION
-GVL_Delta.AXIS_DELTA.SET_MD := ADR(GVL_Delta.SET_AXIS_DELTA);
-GVL_Delta.COMM_BECKHOFF.SET_BECKHOFF := ADR(GVL_Delta.SET_AXIS_DELTA.COMM);
-GVL_Delta.TRANSPORT_BECKHOFF.SET_BECKHOFF := ADR(GVL_Delta.SET_AXIS_DELTA.COMM);
-GVL_Delta.AXIS_DELTA.COMM := GVL_Delta.COMM_BECKHOFF;
-GVL_Delta.COMM_BECKHOFF.bTransportBound := TRUE;
-IF NOT GVL_Delta.COMM_BECKHOFF.BindMotionAuthority(GVL_Delta.AXIS_DELTA, stDiagnostic => stDiagnostic) THEN RETURN; END_IF
-IF NOT SetupComponent(GVL_Delta.COMM_BECKHOFF, 201, 'AXIS_DELTA_COMM', 200) THEN RETURN; END_IF
-IF NOT SetupComponent(GVL_Delta.AXIS_DELTA, 200, 'AXIS_DELTA') THEN RETURN; END_IF
-
-// 2. SET UP COMPOSED FEATURES
-IF NOT GVL_Delta.AXIS_DELTA.SetupFeatures(202, 203, 204, 205, cApplicationId, stDiagnostic => stDiagnostic) THEN RETURN; END_IF
-
-// 3. EXPLICIT CONFIGURATION
-IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA, GVL_Delta.AXIS_DELTA.GetBaseSettings()) THEN RETURN; END_IF
-request.nCallerId := cApplicationId;
-request.nRequestId := GVL_Delta.COMM_BECKHOFF.NextRequestId();
-stReceipt := GVL_Delta.COMM_BECKHOFF.ConfigConnection(request, GVL_Delta.COMM_BECKHOFF.GetCommunicationSettings());
-IF stReceipt.bAccepted THEN aConnectConfigRequestId[2] := stReceipt.nRequestId; END_IF
-IF NOT stReceipt.bAccepted THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA.MOTION, GVL_Delta.AXIS_DELTA.MOTION.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA.SAFETY, GVL_Delta.AXIS_DELTA.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA.PM, GVL_Delta.AXIS_DELTA.PM.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Delta.AXIS_DELTA.JOG, GVL_Delta.AXIS_DELTA.JOG.GetBaseSettings()) THEN RETURN; END_IF
-
-Configure_Delta := TRUE;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Configure_Foxtrott" Id="{ea2af2b8-c291-5ba1-badf-edef1ab9bccc}">
-      <Declaration><![CDATA[METHOD PRIVATE Configure_Foxtrott : BOOL
-VAR
-    request : ST_Request;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// 1. BIND SETTINGS / COMMUNICATION
-GVL_Foxtrott.AXIS_FOXTROTT.SET_MD := ADR(GVL_Foxtrott.SET_AXIS_FOXTROTT);
-GVL_Foxtrott.COMM_XENAX.SET_XENAX := ADR(GVL_Foxtrott.SET_AXIS_FOXTROTT.COMM);
-GVL_Foxtrott.TRANSPORT_XENAX.SET_XENAX := ADR(GVL_Foxtrott.SET_AXIS_FOXTROTT.COMM);
-GVL_Foxtrott.AXIS_FOXTROTT.COMM := GVL_Foxtrott.COMM_XENAX;
-GVL_Foxtrott.COMM_XENAX.bTransportBound := TRUE;
-IF NOT GVL_Foxtrott.COMM_XENAX.BindMotionAuthority(GVL_Foxtrott.AXIS_FOXTROTT, stDiagnostic => stDiagnostic) THEN RETURN; END_IF
-IF NOT SetupComponent(GVL_Foxtrott.COMM_XENAX, 401, 'AXIS_FOXTROTT_COMM', 400) THEN RETURN; END_IF
-IF NOT SetupComponent(GVL_Foxtrott.AXIS_FOXTROTT, 400, 'AXIS_FOXTROTT') THEN RETURN; END_IF
-
-// 2. SET UP COMPOSED FEATURES
-IF NOT GVL_Foxtrott.AXIS_FOXTROTT.SetupFeatures(402, 403, 404, 405, cApplicationId, stDiagnostic => stDiagnostic) THEN RETURN; END_IF
-
-// 3. EXPLICIT CONFIGURATION
-IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT, GVL_Foxtrott.AXIS_FOXTROTT.GetBaseSettings()) THEN RETURN; END_IF
-request.nCallerId := cApplicationId;
-request.nRequestId := GVL_Foxtrott.COMM_XENAX.NextRequestId();
-stReceipt := GVL_Foxtrott.COMM_XENAX.ConfigConnection(request, GVL_Foxtrott.COMM_XENAX.GetCommunicationSettings());
-IF stReceipt.bAccepted THEN aConnectConfigRequestId[4] := stReceipt.nRequestId; END_IF
-IF NOT stReceipt.bAccepted THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT.MOTION, GVL_Foxtrott.AXIS_FOXTROTT.MOTION.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT.SAFETY, GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT.PM, GVL_Foxtrott.AXIS_FOXTROTT.PM.GetBaseSettings()) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Foxtrott.AXIS_FOXTROTT.JOG, GVL_Foxtrott.AXIS_FOXTROTT.JOG.GetBaseSettings()) THEN RETURN; END_IF
-
-Configure_Foxtrott := TRUE;
 ]]></ST>
       </Implementation>
     </Method>
@@ -471,8 +213,8 @@ GVL_Processes.P_DEMO.Bindings.pC_Change := ADR(GVL_Skills.S_C_CT);
 GVL_Processes.P_DEMO.Bindings.pC_Unstack := ADR(GVL_Skills.S_C_US);
 GVL_Processes.P_DEMO.Bindings.pD_Move := ADR(GVL_Skills.S_D_MT);
 GVL_Processes.P_DEMO.Bindings.pF_Move := ADR(GVL_Skills.S_F_MT);
-IF NOT SetupComponent(GVL_Processes.P_DEMO, 2000, 'P_DEMO', 10) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Processes.P_DEMO, GVL_Processes.P_DEMO.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Processes.P_DEMO, 2000, 'P_DEMO', 10) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Processes.P_DEMO, GVL_Processes.P_DEMO.GetBaseSettings()) THEN RETURN; END_IF
 Configure_Processes := GVL_Processes.P_DEMO.SetupProcedures(stDiagnostic => stDiagnostic);
 ]]></ST>
       </Implementation>
@@ -503,8 +245,8 @@ GVL_Skills.S_A_Drop.ROBOT_TOOL := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_Drop.GRIPPER := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_Drop.GRIPPER_RESOURCE := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_Drop.GRIPPER_FEEDBACK := GVL_Tools.TOOL_GIMATIC;
-IF NOT SetupComponent(GVL_Skills.S_A_Drop, 1000, 'S_A_Drop', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_Drop, GVL_Skills.S_A_Drop.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_Drop, 1000, 'S_A_Drop', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_Drop, GVL_Skills.S_A_Drop.GetBaseSettings()) THEN RETURN; END_IF
 
 // ALPHA / S_A_LM
 GVL_Skills.S_A_LM.SET_E := ADR(GVL_Skills.SET_S_A_LM);
@@ -514,14 +256,14 @@ GVL_Skills.S_A_LM.ROBOT_FEEDBACK := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_LM.MANIPULATOR := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_LM.CAMERA := GVL_Cameras.CAMERA_VERISENS;
 GVL_Skills.S_A_LM.CAMERA_RESOURCE := GVL_Cameras.CAMERA_VERISENS;
-IF NOT SetupComponent(GVL_Skills.S_A_LM, 1001, 'S_A_LM', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_LM, GVL_Skills.S_A_LM.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_LM, 1001, 'S_A_LM', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_LM, GVL_Skills.S_A_LM.GetBaseSettings()) THEN RETURN; END_IF
 
 // ALPHA / S_A_P
 GVL_Skills.S_A_P.SET := ADR(GVL_Skills.SET_S_A_P);
 GVL_Skills.SET_S_A_P.Param := GVL_Skills.S_A_P_pp;
-IF NOT SetupComponent(GVL_Skills.S_A_P, 1002, 'S_A_P', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_P, GVL_Skills.S_A_P.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_P, 1002, 'S_A_P', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_P, GVL_Skills.S_A_P.GetBaseSettings()) THEN RETURN; END_IF
 
 // ALPHA / S_A_Pick
 GVL_Skills.S_A_Pick.SET_E := ADR(GVL_Skills.SET_S_A_Pick);
@@ -532,8 +274,8 @@ GVL_Skills.S_A_Pick.ROBOT_FEEDBACK := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_Pick.GRIPPER := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_Pick.GRIPPER_RESOURCE := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_Pick.GRIPPER_FEEDBACK := GVL_Tools.TOOL_GIMATIC;
-IF NOT SetupComponent(GVL_Skills.S_A_Pick, 1003, 'S_A_Pick', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_Pick, GVL_Skills.S_A_Pick.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_Pick, 1003, 'S_A_Pick', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_Pick, GVL_Skills.S_A_Pick.GetBaseSettings()) THEN RETURN; END_IF
 
 
 // ALPHA / S_A_PP
@@ -546,8 +288,8 @@ GVL_Skills.S_A_PP.ROBOT_TOOL := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_PP.GRIPPER := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_PP.GRIPPER_RESOURCE := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_PP.GRIPPER_FEEDBACK := GVL_Tools.TOOL_GIMATIC;
-IF NOT SetupComponent(GVL_Skills.S_A_PP, 1005, 'S_A_PP', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_PP, GVL_Skills.S_A_PP.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_PP, 1005, 'S_A_PP', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_PP, GVL_Skills.S_A_PP.GetBaseSettings()) THEN RETURN; END_IF
 
 // ALPHA / S_A_PB
 GVL_Skills.S_A_PB.SET_E := ADR(GVL_Skills.SET_S_A_PB);
@@ -555,8 +297,8 @@ GVL_Skills.S_A_PB.Param := GVL_Skills.S_A_PB_pp;
 GVL_Skills.S_A_PB.ROBOT := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_PB.ROBOT_RESOURCE := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_PB.ROBOT_FEEDBACK := GVL_Alpha.UR_ALPHA;
-IF NOT SetupComponent(GVL_Skills.S_A_PB, 1006, 'S_A_PB', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_PB, GVL_Skills.S_A_PB.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_PB, 1006, 'S_A_PB', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_PB, GVL_Skills.S_A_PB.GetBaseSettings()) THEN RETURN; END_IF
 
 // ALPHA / S_A_Place
 GVL_Skills.S_A_Place.SET_E := ADR(GVL_Skills.SET_S_A_Place);
@@ -568,8 +310,8 @@ GVL_Skills.S_A_Place.ROBOT_TOOL := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_Place.GRIPPER := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_Place.GRIPPER_RESOURCE := GVL_Tools.TOOL_GIMATIC;
 GVL_Skills.S_A_Place.GRIPPER_FEEDBACK := GVL_Tools.TOOL_GIMATIC;
-IF NOT SetupComponent(GVL_Skills.S_A_Place, 1007, 'S_A_Place', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_Place, GVL_Skills.S_A_Place.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_Place, 1007, 'S_A_Place', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_Place, GVL_Skills.S_A_Place.GetBaseSettings()) THEN RETURN; END_IF
 
 // ALPHA / S_A_GoTo
 GVL_Skills.S_A_GoTo.SET_E := ADR(GVL_Skills.SET_S_A_GoTo);
@@ -577,16 +319,16 @@ GVL_Skills.S_A_GoTo.Param := GVL_Skills.S_A_GoTo_pp;
 GVL_Skills.S_A_GoTo.ROBOT := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_GoTo.ROBOT_RESOURCE := GVL_Alpha.UR_ALPHA;
 GVL_Skills.S_A_GoTo.ROBOT_FEEDBACK := GVL_Alpha.UR_ALPHA;
-IF NOT SetupComponent(GVL_Skills.S_A_GoTo, 1008, 'S_A_GoTo', 100) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_A_GoTo, GVL_Skills.S_A_GoTo.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_GoTo, 1008, 'S_A_GoTo', 100) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_GoTo, GVL_Skills.S_A_GoTo.GetBaseSettings()) THEN RETURN; END_IF
 
 // ALPHA / S_A_3Points
 // GVL_Skills.S_A_3Points.SET_E := ADR(GVL_Skills.SET_S_A_3Points);
 // GVL_Skills.S_A_3Points.Param := GVL_Skills.S_A_3Points_pp;
 // GVL_Skills.S_A_3Points.ROBOT := GVL_Alpha.UR_ALPHA;
 // GVL_Skills.S_A_3Points.ROBOT_RESOURCE := GVL_Alpha.UR_ALPHA;
-// IF NOT SetupComponent(GVL_Skills.S_A_3Points, 1009, 'S_A_3Points', 100) THEN RETURN; END_IF
-// IF NOT ConfigureComponent(GVL_Skills.S_A_3Points, GVL_Skills.S_A_3Points.GetBaseSettings()) THEN RETURN; END_IF
+// IF NOT componentSetup.SetupComponent(GVL_Skills.S_A_3Points, 1009, 'S_A_3Points', 100) THEN RETURN; END_IF
+// IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_A_3Points, GVL_Skills.S_A_3Points.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_CT
 GVL_Skills.S_C_CT.SET_E := ADR(GVL_Skills.SET_S_C_CT);
@@ -597,8 +339,8 @@ GVL_Skills.S_C_CT.MANIPULATOR := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_CT.TOOL_A := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_CT.TOOL_B := GVL_Tools.TOOL_SENS;
 // Reviewed contract: no FOXTROTT / AXIS binding.
-IF NOT SetupComponent(GVL_Skills.S_C_CT, 1010, 'S_C_CT', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_CT, GVL_Skills.S_C_CT.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_CT, 1010, 'S_C_CT', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_CT, GVL_Skills.S_C_CT.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_Drop
 GVL_Skills.S_C_Drop.SET_E := ADR(GVL_Skills.SET_S_C_Drop);
@@ -610,8 +352,8 @@ GVL_Skills.S_C_Drop.ROBOT_TOOL := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_Drop.GRIPPER := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_Drop.GRIPPER_RESOURCE := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_Drop.GRIPPER_FEEDBACK := GVL_Tools.TOOL_EMAG;
-IF NOT SetupComponent(GVL_Skills.S_C_Drop, 1011, 'S_C_Drop', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_Drop, GVL_Skills.S_C_Drop.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_Drop, 1011, 'S_C_Drop', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_Drop, GVL_Skills.S_C_Drop.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_FZ
 GVL_Skills.S_C_FZ.SET_E := ADR(GVL_Skills.SET_S_C_FZ);
@@ -620,8 +362,8 @@ GVL_Skills.S_C_FZ.ROBOT := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_FZ.ROBOT_RESOURCE := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_FZ.ROBOT_FEEDBACK := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_FZ.ROBOT_TOOL := GVL_Charlie.MECA_CHARLIE;
-IF NOT SetupComponent(GVL_Skills.S_C_FZ, 1012, 'S_C_FZ', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_FZ, GVL_Skills.S_C_FZ.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_FZ, 1012, 'S_C_FZ', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_FZ, GVL_Skills.S_C_FZ.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_Pick
 GVL_Skills.S_C_Pick.SET_E := ADR(GVL_Skills.SET_S_C_Pick);
@@ -632,8 +374,8 @@ GVL_Skills.S_C_Pick.ROBOT_FEEDBACK := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_Pick.GRIPPER := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_Pick.GRIPPER_RESOURCE := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_Pick.GRIPPER_FEEDBACK := GVL_Tools.TOOL_EMAG;
-IF NOT SetupComponent(GVL_Skills.S_C_Pick, 1013, 'S_C_Pick', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_Pick, GVL_Skills.S_C_Pick.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_Pick, 1013, 'S_C_Pick', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_Pick, GVL_Skills.S_C_Pick.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_PP
 GVL_Skills.S_C_PP.SET_E := ADR(GVL_Skills.SET_S_C_PP);
@@ -645,8 +387,8 @@ GVL_Skills.S_C_PP.ROBOT_TOOL := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_PP.GRIPPER := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_PP.GRIPPER_RESOURCE := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_PP.GRIPPER_FEEDBACK := GVL_Tools.TOOL_EMAG;
-IF NOT SetupComponent(GVL_Skills.S_C_PP, 1014, 'S_C_PP', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_PP, GVL_Skills.S_C_PP.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_PP, 1014, 'S_C_PP', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_PP, GVL_Skills.S_C_PP.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_PB
 GVL_Skills.S_C_PB.SET_E := ADR(GVL_Skills.SET_S_C_PB);
@@ -654,8 +396,8 @@ GVL_Skills.S_C_PB.Param := GVL_Skills.S_C_PB_pp;
 GVL_Skills.S_C_PB.ROBOT := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_PB.ROBOT_RESOURCE := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_PB.ROBOT_FEEDBACK := GVL_Charlie.MECA_CHARLIE;
-IF NOT SetupComponent(GVL_Skills.S_C_PB, 1015, 'S_C_PB', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_PB, GVL_Skills.S_C_PB.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_PB, 1015, 'S_C_PB', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_PB, GVL_Skills.S_C_PB.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_Place
 GVL_Skills.S_C_Place.SET_E := ADR(GVL_Skills.SET_S_C_Place);
@@ -667,8 +409,8 @@ GVL_Skills.S_C_Place.ROBOT_TOOL := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_Place.GRIPPER := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_Place.GRIPPER_RESOURCE := GVL_Tools.TOOL_EMAG;
 GVL_Skills.S_C_Place.GRIPPER_FEEDBACK := GVL_Tools.TOOL_EMAG;
-IF NOT SetupComponent(GVL_Skills.S_C_Place, 1016, 'S_C_Place', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_Place, GVL_Skills.S_C_Place.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_Place, 1016, 'S_C_Place', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_Place, GVL_Skills.S_C_Place.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_GoTo
 GVL_Skills.S_C_GoTo.SET_E := ADR(GVL_Skills.SET_S_C_GoTo);
@@ -676,8 +418,8 @@ GVL_Skills.S_C_GoTo.Param := GVL_Skills.S_C_GoTo_pp;
 GVL_Skills.S_C_GoTo.ROBOT := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_GoTo.ROBOT_RESOURCE := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_GoTo.ROBOT_FEEDBACK := GVL_Charlie.MECA_CHARLIE;
-IF NOT SetupComponent(GVL_Skills.S_C_GoTo, 1017, 'S_C_GoTo', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_GoTo, GVL_Skills.S_C_GoTo.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_GoTo, 1017, 'S_C_GoTo', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_GoTo, GVL_Skills.S_C_GoTo.GetBaseSettings()) THEN RETURN; END_IF
 
 // CHARLIE / S_C_US
 GVL_Skills.S_C_US.SET_E := ADR(GVL_Skills.SET_S_C_US);
@@ -686,8 +428,8 @@ GVL_Skills.S_C_US.ROBOT := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_US.ROBOT_RESOURCE := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_US.ROBOT_FEEDBACK := GVL_Charlie.MECA_CHARLIE;
 GVL_Skills.S_C_US.ROBOT_TOOL := GVL_Charlie.MECA_CHARLIE;
-IF NOT SetupComponent(GVL_Skills.S_C_US, 1018, 'S_C_US', 300) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_C_US, GVL_Skills.S_C_US.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_C_US, 1018, 'S_C_US', 300) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_C_US, GVL_Skills.S_C_US.GetBaseSettings()) THEN RETURN; END_IF
 
 // DELTA / S_D_MT
 GVL_Skills.S_D_MT.SET_E := ADR(GVL_Skills.SET_S_D_MT);
@@ -695,8 +437,8 @@ GVL_Skills.S_D_MT.Param := GVL_Skills.S_D_MT_pp;
 GVL_Skills.S_D_MT.ROBOT := GVL_Delta.AXIS_DELTA;
 GVL_Skills.S_D_MT.ROBOT_RESOURCE := GVL_Delta.AXIS_DELTA;
 GVL_Skills.S_D_MT.ROBOT_FEEDBACK := GVL_Delta.AXIS_DELTA;
-IF NOT SetupComponent(GVL_Skills.S_D_MT, 1019, 'S_D_MT', 200) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_D_MT, GVL_Skills.S_D_MT.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_D_MT, 1019, 'S_D_MT', 200) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_D_MT, GVL_Skills.S_D_MT.GetBaseSettings()) THEN RETURN; END_IF
 
 // FOXTROTT / S_F_MT
 GVL_Skills.S_F_MT.SET_E := ADR(GVL_Skills.SET_S_F_MT);
@@ -704,16 +446,16 @@ GVL_Skills.S_F_MT.Param := GVL_Skills.S_F_MT_pp;
 GVL_Skills.S_F_MT.ROBOT := GVL_Foxtrott.AXIS_FOXTROTT;
 GVL_Skills.S_F_MT.ROBOT_RESOURCE := GVL_Foxtrott.AXIS_FOXTROTT;
 GVL_Skills.S_F_MT.ROBOT_FEEDBACK := GVL_Foxtrott.AXIS_FOXTROTT;
-IF NOT SetupComponent(GVL_Skills.S_F_MT, 1020, 'S_F_MT', 400) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_F_MT, GVL_Skills.S_F_MT.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_F_MT, 1020, 'S_F_MT', 400) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_F_MT, GVL_Skills.S_F_MT.GetBaseSettings()) THEN RETURN; END_IF
 
 // CAMERAS / S_V_DetectDiscType
 GVL_Skills.S_V_DetectDiscType.SET_E := ADR(GVL_Skills.SET_S_V_DetectDiscType);
 GVL_Skills.S_V_DetectDiscType.Param := GVL_Skills.S_V_DetectDiscType_pp;
 GVL_Skills.S_V_DetectDiscType.CAMERA := GVL_Cameras.CAMERA_VERISENS;
 GVL_Skills.S_V_DetectDiscType.CAMERA_RESOURCE := GVL_Cameras.CAMERA_VERISENS;
-IF NOT SetupComponent(GVL_Skills.S_V_DetectDiscType, 1021, 'S_V_DetectDiscType', 500) THEN RETURN; END_IF
-IF NOT ConfigureComponent(GVL_Skills.S_V_DetectDiscType, GVL_Skills.S_V_DetectDiscType.GetBaseSettings()) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Skills.S_V_DetectDiscType, 1021, 'S_V_DetectDiscType', 500) THEN RETURN; END_IF
+IF NOT componentSetup.ConfigureComponent(GVL_Skills.S_V_DetectDiscType, GVL_Skills.S_V_DetectDiscType.GetBaseSettings()) THEN RETURN; END_IF
 
 Configure_Skills := TRUE;
 ]]></ST>
@@ -732,7 +474,7 @@ GVL_Tools.TOOL_GIMATIC.ROBOT := GVL_Alpha.UR_ALPHA;
 
 // TOOL_GIMATIC
 GVL_Tools.TOOL_GIMATIC.SET_GR := ADR(GVL_Tools.SET_TOOL_GIMATIC);
-IF NOT SetupComponent(GVL_Tools.TOOL_GIMATIC, 610, 'TOOL_GIMATIC', 100) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Tools.TOOL_GIMATIC, 610, 'TOOL_GIMATIC', 100) THEN RETURN; END_IF
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Tools.TOOL_GIMATIC.NextRequestId();
 stReceipt := GVL_Tools.TOOL_GIMATIC.ConfigTool(request);
@@ -741,7 +483,7 @@ IF NOT GVL_Alpha.UR_ALPHA.RegisterTool(GVL_Tools.TOOL_GIMATIC, stDiagnostic => s
 
 // TOOL_TeachTool
 GVL_Tools.TOOL_TeachTool.SET_T := ADR(GVL_Tools.SET_TOOL_TeachTool);
-IF NOT SetupComponent(GVL_Tools.TOOL_TeachTool, 611, 'TOOL_TeachTool', 100) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Tools.TOOL_TeachTool, 611, 'TOOL_TeachTool', 100) THEN RETURN; END_IF
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Tools.TOOL_TeachTool.NextRequestId();
 stReceipt := GVL_Tools.TOOL_TeachTool.ConfigTool(request);
@@ -750,7 +492,7 @@ IF NOT GVL_Alpha.UR_ALPHA.RegisterTool(GVL_Tools.TOOL_TeachTool, stDiagnostic =>
 
 // TOOL_CAMERA
 GVL_Tools.TOOL_CAMERA.SET_T := ADR(GVL_Tools.SET_TOOL_CAMERA);
-IF NOT SetupComponent(GVL_Tools.TOOL_CAMERA, 612, 'TOOL_CAMERA', 100) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Tools.TOOL_CAMERA, 612, 'TOOL_CAMERA', 100) THEN RETURN; END_IF
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Tools.TOOL_CAMERA.NextRequestId();
 stReceipt := GVL_Tools.TOOL_CAMERA.ConfigTool(request);
@@ -759,7 +501,7 @@ IF NOT GVL_Alpha.UR_ALPHA.RegisterTool(GVL_Tools.TOOL_CAMERA, stDiagnostic => st
 
 // TOOL_EMAG
 GVL_Tools.TOOL_EMAG.SET_T := ADR(GVL_Tools.SET_TOOL_EMAG);
-IF NOT SetupComponent(GVL_Tools.TOOL_EMAG, 601, 'TOOL_EMAG', 300) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Tools.TOOL_EMAG, 601, 'TOOL_EMAG', 300) THEN RETURN; END_IF
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Tools.TOOL_EMAG.NextRequestId();
 stReceipt := GVL_Tools.TOOL_EMAG.ConfigTool(request);
@@ -768,7 +510,7 @@ IF NOT GVL_Charlie.MECA_CHARLIE.RegisterTool(GVL_Tools.TOOL_EMAG, stDiagnostic =
 
 // TOOL_SENS
 GVL_Tools.TOOL_SENS.SET_T := ADR(GVL_Tools.SET_TOOL_SENS);
-IF NOT SetupComponent(GVL_Tools.TOOL_SENS, 602, 'TOOL_SENS', 300) THEN RETURN; END_IF
+IF NOT componentSetup.SetupComponent(GVL_Tools.TOOL_SENS, 602, 'TOOL_SENS', 300) THEN RETURN; END_IF
 request.nCallerId := cApplicationId;
 request.nRequestId := GVL_Tools.TOOL_SENS.NextRequestId();
 stReceipt := GVL_Tools.TOOL_SENS.ConfigTool(request);
@@ -778,190 +520,12 @@ Configure_Tools := TRUE;
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="ConfigureComponent" Id="{18eac343-d3c3-5695-bd76-9ca2c0302736}">
-      <Declaration><![CDATA[METHOD PRIVATE ConfigureComponent : BOOL
-VAR_INPUT
-    Component : I_Component;
-    settings : ST_Settings_Base;
-END_VAR
-VAR
-    request : ST_Request;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[request.nCallerId := cApplicationId;
-request.nRequestId := Component.NextRequestId();
-stReceipt := Component.Config(request, settings);
-ConfigureComponent := stReceipt.bAccepted;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Cycle_Alpha" Id="{43c1f537-0652-5e4c-b6dc-bbaefcd755d7}">
-      <Declaration><![CDATA[METHOD PRIVATE Cycle_Alpha
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[stCycle.nHostId := 100;
-GVL_Alpha.UR_ALPHA.ServiceCycle(stCycle);
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Cycle_Cameras" Id="{7be21382-61ec-575c-90bc-e434e1b747ab}">
-      <Declaration><![CDATA[METHOD PRIVATE Cycle_Cameras
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[GVL_Cameras.TRANSPORT_VERISENS(stRequest := GVL_Cameras.COMM_VERISENS.stNativeOut);
-GVL_Cameras.COMM_VERISENS.stNativeIn := GVL_Cameras.TRANSPORT_VERISENS.stFeedback;
-stCycle.nHostId := 501;
-GVL_Cameras.COMM_VERISENS.ServiceCycle(stCycle);
-GVL_Cameras.CAMERA_VERISENS.stNativeResponse := GVL_Cameras.COMM_VERISENS.GetNativeCameraResponse();
-stCycle.nHostId := 500;
-GVL_Cameras.CAMERA_VERISENS.ServiceCycle(stCycle);
-]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Cycle_Cell" Id="{a793e87b-cdd9-5950-a216-fde91caedf4d}">
       <Declaration><![CDATA[METHOD PRIVATE Cycle_Cell
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[stCycle.nHostId := 10;
 GVL_Cell.CELL.Cyclic(stCycle);
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Cycle_Charlie" Id="{c196c804-a372-5b1c-ba0d-b01c1accbbd2}">
-      <Declaration><![CDATA[METHOD PRIVATE Cycle_Charlie
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[GVL_Charlie.TRANSPORT_MECADEMIC.bMotionPermitted := GVL_Charlie.MECA_CHARLIE.bApplicationMotionPermit;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInActivated := GVL_Charlie.bInActivated;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInBusy := GVL_Charlie.bInBusy;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInCleared := GVL_Charlie.bInCleared;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInCollision := GVL_Charlie.bInCollision;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInConnectionDropped := GVL_Charlie.bInConnectionDropped;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInEStop := GVL_Charlie.bInEStop;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInEob := GVL_Charlie.bInEob;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInEom := GVL_Charlie.bInEom;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInExcessiveTorque := GVL_Charlie.bInExcessiveTorque;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInHomed := GVL_Charlie.bInHomed;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInMonitoringMode := GVL_Charlie.bInMonitoringMode;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInPStop2 := GVL_Charlie.bInPStop2;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInPaused := GVL_Charlie.bInPaused;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInResetReady := GVL_Charlie.bInResetReady;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInVMotorOn := GVL_Charlie.bInVMotorOn;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInWorkZone := GVL_Charlie.bInWorkZone;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInCheckpointDiscarded := GVL_Charlie.nInCheckpointDiscarded;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInCheckpointReached := GVL_Charlie.nInCheckpointReached;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInDynamicType0 := GVL_Charlie.nInDynamicType0;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInDynamicType1 := GVL_Charlie.nInDynamicType1;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInDynamicType2 := GVL_Charlie.nInDynamicType2;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInDynamicType3 := GVL_Charlie.nInDynamicType3;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInErrorCode := GVL_Charlie.nInErrorCode;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInFifoSpace := GVL_Charlie.nInFifoSpace;
-GVL_Charlie.TRANSPORT_MECADEMIC.nInMoveId := GVL_Charlie.nInMoveId;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInJoint1 := GVL_Charlie.rInJoint1;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInJoint2 := GVL_Charlie.rInJoint2;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInJoint3 := GVL_Charlie.rInJoint3;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInJoint4 := GVL_Charlie.rInJoint4;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInJoint5 := GVL_Charlie.rInJoint5;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInJoint6 := GVL_Charlie.rInJoint6;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpRx := GVL_Charlie.rInTcpRx;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpRy := GVL_Charlie.rInTcpRy;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpRz := GVL_Charlie.rInTcpRz;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpX := GVL_Charlie.rInTcpX;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpY := GVL_Charlie.rInTcpY;
-GVL_Charlie.TRANSPORT_MECADEMIC.rInTcpZ := GVL_Charlie.rInTcpZ;
-GVL_Charlie.TRANSPORT_MECADEMIC.bInProcessDataValid := aNativeFeedbackValid[3];
-GVL_Charlie.TRANSPORT_MECADEMIC.nNativeSampleSequence := aNativeFeedbackSequence[3];
-GVL_Charlie.TRANSPORT_MECADEMIC.bJointFeedbackValid := aNativeFeedbackValid[3];
-// Type 42 is actual joint velocity in deg/s; transport expects rad/s.
-GVL_Charlie.TRANSPORT_MECADEMIC.bVelocityFeedbackValid := aNativeFeedbackValid[3] AND (GVL_Charlie.nInDynamicType0 = 42) AND
-    (ABS(GVL_Charlie.rInJointVelocity1) <= 1.0E6) AND
-    (ABS(GVL_Charlie.rInJointVelocity2) <= 1.0E6) AND
-    (ABS(GVL_Charlie.rInJointVelocity3) <= 1.0E6) AND
-    (ABS(GVL_Charlie.rInJointVelocity4) <= 1.0E6) AND
-    (ABS(GVL_Charlie.rInJointVelocity5) <= 1.0E6) AND
-    (ABS(GVL_Charlie.rInJointVelocity6) <= 1.0E6);
-IF GVL_Charlie.TRANSPORT_MECADEMIC.bVelocityFeedbackValid THEN
-    GVL_Charlie.TRANSPORT_MECADEMIC.nVelocitySampleSequence := aNativeFeedbackSequence[3];
-    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint1 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity1) * 0.0174532925199433;
-    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint2 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity2) * 0.0174532925199433;
-    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint3 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity3) * 0.0174532925199433;
-    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint4 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity4) * 0.0174532925199433;
-    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint5 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity5) * 0.0174532925199433;
-    GVL_Charlie.TRANSPORT_MECADEMIC.stJointVelocity.joint6 := REAL_TO_LREAL(GVL_Charlie.rInJointVelocity6) * 0.0174532925199433;
-ELSE
-    GVL_Charlie.TRANSPORT_MECADEMIC.nVelocitySampleSequence := 0;
-END_IF
-GVL_Charlie.TRANSPORT_MECADEMIC(stRequest := GVL_Charlie.COMM_MECADEMIC.stNativeOut);
-GVL_Charlie.bOutActivate := GVL_Charlie.TRANSPORT_MECADEMIC.bOutActivate;
-GVL_Charlie.bOutBrakesControlAllowed := GVL_Charlie.TRANSPORT_MECADEMIC.bOutBrakesControlAllowed;
-GVL_Charlie.bOutBrakesEngaged := GVL_Charlie.TRANSPORT_MECADEMIC.bOutBrakesEngaged;
-GVL_Charlie.bOutClearMove := GVL_Charlie.TRANSPORT_MECADEMIC.bOutClearMove;
-GVL_Charlie.bOutDeactivate := GVL_Charlie.TRANSPORT_MECADEMIC.bOutDeactivate;
-GVL_Charlie.bOutDisableEtherCAT := GVL_Charlie.TRANSPORT_MECADEMIC.bOutDisableEtherCAT;
-GVL_Charlie.bOutHome := GVL_Charlie.TRANSPORT_MECADEMIC.bOutHome;
-GVL_Charlie.bOutPause := GVL_Charlie.TRANSPORT_MECADEMIC.bOutPause;
-GVL_Charlie.bOutRecoveryMode := GVL_Charlie.TRANSPORT_MECADEMIC.bOutRecoveryMode;
-GVL_Charlie.bOutResetError := GVL_Charlie.TRANSPORT_MECADEMIC.bOutResetError;
-GVL_Charlie.bOutResume := GVL_Charlie.TRANSPORT_MECADEMIC.bOutResume;
-GVL_Charlie.bOutSetPoint := GVL_Charlie.TRANSPORT_MECADEMIC.bOutSetPoint;
-GVL_Charlie.nOutDynamicType0 := GVL_Charlie.TRANSPORT_MECADEMIC.nOutDynamicType0;
-GVL_Charlie.nOutDynamicType1 := GVL_Charlie.TRANSPORT_MECADEMIC.nOutDynamicType1;
-GVL_Charlie.nOutDynamicType2 := GVL_Charlie.TRANSPORT_MECADEMIC.nOutDynamicType2;
-GVL_Charlie.nOutDynamicType3 := GVL_Charlie.TRANSPORT_MECADEMIC.nOutDynamicType3;
-GVL_Charlie.nOutHostTime := GVL_Charlie.TRANSPORT_MECADEMIC.nOutHostTime;
-GVL_Charlie.nOutMotionCommand := GVL_Charlie.TRANSPORT_MECADEMIC.nOutMotionCommand;
-GVL_Charlie.nOutMoveId := GVL_Charlie.TRANSPORT_MECADEMIC.nOutMoveId;
-GVL_Charlie.rOutArgument1 := GVL_Charlie.TRANSPORT_MECADEMIC.rOutArgument1;
-GVL_Charlie.rOutArgument2 := GVL_Charlie.TRANSPORT_MECADEMIC.rOutArgument2;
-GVL_Charlie.rOutArgument3 := GVL_Charlie.TRANSPORT_MECADEMIC.rOutArgument3;
-GVL_Charlie.rOutArgument4 := GVL_Charlie.TRANSPORT_MECADEMIC.rOutArgument4;
-GVL_Charlie.rOutArgument5 := GVL_Charlie.TRANSPORT_MECADEMIC.rOutArgument5;
-GVL_Charlie.rOutArgument6 := GVL_Charlie.TRANSPORT_MECADEMIC.rOutArgument6;
-GVL_Charlie.COMM_MECADEMIC.stNativeIn := GVL_Charlie.TRANSPORT_MECADEMIC.stFeedback;
-stCycle.nHostId := 301;
-GVL_Charlie.COMM_MECADEMIC.ServiceCycle(stCycle);
-stCycle.nHostId := 300;
-GVL_Charlie.MECA_CHARLIE.ServiceCycle(stCycle);
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Cycle_Delta" Id="{87832b0f-1b8d-5554-a6bf-8b953109a9ae}">
-      <Declaration><![CDATA[METHOD PRIVATE Cycle_Delta
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[GVL_Delta.TRANSPORT_BECKHOFF.bNativeFeedbackValid := aNativeFeedbackValid[1];
-GVL_Delta.TRANSPORT_BECKHOFF.nNativeSampleSequence := aNativeFeedbackSequence[1];
-// Verified drive status, independent of the requested power state (not a safety signal).
-GVL_Delta.TRANSPORT_BECKHOFF.bControllerDisabledConfirmed := aNativeFeedbackValid[1] AND
-    (((UINT_TO_WORD(GVL_Delta.nDriveStatusword) AND WORD#16#004F) = WORD#16#0040) OR
-     ((UINT_TO_WORD(GVL_Delta.nDriveStatusword) AND WORD#16#004F) = WORD#16#0001));
-GVL_Delta.TRANSPORT_BECKHOFF(stRequest := GVL_Delta.COMM_BECKHOFF.stNativeOut, Axis := GVL_Delta.NC_AXIS);
-GVL_Delta.COMM_BECKHOFF.stNativeIn := GVL_Delta.TRANSPORT_BECKHOFF.stFeedback;
-stCycle.nHostId := 201;
-GVL_Delta.COMM_BECKHOFF.ServiceCycle(stCycle);
-stCycle.nHostId := 200;
-GVL_Delta.AXIS_DELTA.ServiceCycle(stCycle);
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Cycle_Foxtrott" Id="{ab33fdb7-50b9-5e36-97ff-4babe47b6890}">
-      <Declaration><![CDATA[METHOD PRIVATE Cycle_Foxtrott
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[GVL_Foxtrott.TRANSPORT_XENAX.bMotionPermitted := GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit;
-GVL_Foxtrott.TRANSPORT_XENAX.bNativeFeedbackValid := aNativeFeedbackValid[2];
-GVL_Foxtrott.TRANSPORT_XENAX.nNativeSampleSequence := aNativeFeedbackSequence[2];
-// Verified drive status, independent of the requested power state (not a safety signal).
-GVL_Foxtrott.TRANSPORT_XENAX.bControllerDisabledConfirmed := aNativeFeedbackValid[2] AND
-    (((UINT_TO_WORD(GVL_Foxtrott.nDriveStatusword) AND WORD#16#004F) = WORD#16#0040) OR
-     ((UINT_TO_WORD(GVL_Foxtrott.nDriveStatusword) AND WORD#16#006F) = WORD#16#0021));
-GVL_Foxtrott.TRANSPORT_XENAX(stRequest := GVL_Foxtrott.COMM_XENAX.stNativeOut, Init := GVL_Foxtrott.JS_INIT);
-GVL_Foxtrott.COMM_XENAX.stNativeIn := GVL_Foxtrott.TRANSPORT_XENAX.stFeedback;
-stCycle.nHostId := 401;
-GVL_Foxtrott.COMM_XENAX.ServiceCycle(stCycle);
-stCycle.nHostId := 400;
-GVL_Foxtrott.AXIS_FOXTROTT.ServiceCycle(stCycle);
 ]]></ST>
       </Implementation>
     </Method>
@@ -1039,16 +603,11 @@ GVL_Skills.S_V_DetectDiscType.Cyclic(stCycle);
       <Declaration><![CDATA[METHOD PRIVATE Cycle_Tools
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[stCycle.nHostId := 610;
-GVL_Tools.TOOL_GIMATIC.ServiceCycle(stCycle);
-stCycle.nHostId := 611;
-GVL_Tools.TOOL_TeachTool.ServiceCycle(stCycle);
-stCycle.nHostId := 612;
-GVL_Tools.TOOL_CAMERA.ServiceCycle(stCycle);
-stCycle.nHostId := 601;
-GVL_Tools.TOOL_EMAG.ServiceCycle(stCycle);
-stCycle.nHostId := 602;
-GVL_Tools.TOOL_SENS.ServiceCycle(stCycle);
+        <ST><![CDATA[GVL_Tools.TOOL_GIMATIC.RunManaged(stCycle, cApplicationId, GVL_Permissions.bHardwareEnabled);
+GVL_Tools.TOOL_TeachTool.RunManaged(stCycle, cApplicationId, GVL_Permissions.bHardwareEnabled);
+GVL_Tools.TOOL_CAMERA.RunManaged(stCycle, cApplicationId, GVL_Permissions.bHardwareEnabled);
+GVL_Tools.TOOL_EMAG.RunManaged(stCycle, cApplicationId, GVL_Permissions.bHardwareEnabled);
+GVL_Tools.TOOL_SENS.RunManaged(stCycle, cApplicationId, GVL_Permissions.bHardwareEnabled);
 ]]></ST>
       </Implementation>
     </Method>
@@ -1056,40 +615,19 @@ GVL_Tools.TOOL_SENS.ServiceCycle(stCycle);
       <Declaration><![CDATA[METHOD PRIVATE InitializeApplication : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[BindHmi();
-IF NOT Configure_Alpha() THEN RETURN; END_IF
-IF NOT Configure_Delta() THEN RETURN; END_IF
-IF NOT Configure_Charlie() THEN RETURN; END_IF
-IF NOT Configure_Foxtrott() THEN RETURN; END_IF
-IF NOT Configure_Cameras() THEN RETURN; END_IF
+        <ST><![CDATA[componentSetup.nCaller := cApplicationId;
+BindHmi();
+IF NOT GVL_Alpha.UR_ALPHA.SetupManaged(GVL_Alpha.SET_UR_ALPHA, 100, 'UR_ALPHA', cApplicationId) THEN RETURN; END_IF
+IF NOT GVL_Delta.AXIS_DELTA.SetupManaged(GVL_Delta.SET_AXIS_DELTA, 200, 'AXIS_DELTA', cApplicationId, 1) THEN RETURN; END_IF
+IF NOT GVL_Charlie.MECA_CHARLIE.SetupManaged(GVL_Charlie.SET_MECA_CHARLIE, 300, 'MECA_CHARLIE', cApplicationId) THEN RETURN; END_IF
+IF NOT GVL_Foxtrott.AXIS_FOXTROTT.SetupManaged(GVL_Foxtrott.SET_AXIS_FOXTROTT, 400, 'AXIS_FOXTROTT', cApplicationId, 3) THEN RETURN; END_IF
+IF NOT GVL_Cameras.CAMERA_VERISENS.SetupManaged(GVL_Cameras.SET_CAM_VERISENS, GVL_Cameras.SET_COMM_VERISENS, 500, 'CAMERA_VERISENS', cApplicationId) THEN RETURN; END_IF
 IF NOT Configure_Tools() THEN RETURN; END_IF
 IF NOT Configure_Skills() THEN RETURN; END_IF
 IF NOT Configure_Processes() THEN RETURN; END_IF
 IF NOT Configure_Cell() THEN RETURN; END_IF
 GVL_HMI.Registry.Publish();
 InitializeApplication := TRUE;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="SetupComponent" Id="{77bbd225-99a1-5c01-86fc-931b73874549}">
-      <Declaration><![CDATA[METHOD PRIVATE SetupComponent : BOOL
-VAR_INPUT
-    Component : I_Component;
-    nId : UDINT;
-    sName : STRING(80);
-    nOwner : UDINT := 1;
-END_VAR
-VAR
-    ctx : ST_SetupContext;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[ctx.stIdentity.nComponentId := nId;
-ctx.stIdentity.sName := sName;
-ctx.nOwnerId := nOwner;
-ctx.nCycleOwnerId := cApplicationId;
-stSetupResult := Component.Setup(ctx);
-SetupComponent := stSetupResult.bPassed;
 ]]></ST>
       </Implementation>
     </Method>
@@ -1132,97 +670,9 @@ GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bInputsValid := GVL_Cell.bSafetyInputsValid;
 GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bEStopActive := GVL_Cell.bEStopActive;
 GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bSoftwareStopActive := NOT GVL_Cell.SAFETY_CELL_DoorClosedSensor;
 GVL_Foxtrott.AXIS_FOXTROTT.bApplicationMotionPermit := GVL_Permissions.bMotionPermitted AND GVL_Cell.bSafetyInputsValid AND NOT GVL_Cell.bEStopActive AND GVL_Cell.SAFETY_CELL_DoorClosedSensor;
-GVL_Alpha.UR_ALPHA.UR_COMM.pGlobalSpeedOverride := ADR(GVL_Cell.CELL.lrSpeedOverride);
-GVL_Delta.COMM_BECKHOFF.pGlobalSpeedOverride := ADR(GVL_Cell.CELL.lrSpeedOverride);
-GVL_Charlie.COMM_MECADEMIC.pGlobalSpeedOverride := ADR(GVL_Cell.CELL.lrSpeedOverride);
-GVL_Foxtrott.COMM_XENAX.pGlobalSpeedOverride := ADR(GVL_Cell.CELL.lrSpeedOverride);
 // Preserve procedure zone gates before forwarding permission to native transports.
 GVL_Processes.P_DEMO.ApplyMotionInterlocks();
 GVL_Alpha.UR_ALPHA.UR_TRANSPORT.bMotionPermitted := GVL_Alpha.UR_ALPHA.bApplicationMotionPermit;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="UpdateCycleContext" Id="{53c09b9d-64b1-5ac2-b847-9a2bc45542f0}">
-      <Declaration><![CDATA[METHOD PRIVATE UpdateCycleContext
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[stCycle.nCycleId := stCycle.nCycleId + 1;
-IF stCycle.nCycleId = 0 THEN stCycle.nCycleId := 1; END_IF
-stCycle.tCycleTime := cTaskCycleTime;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="ObserveNativeFeedback" Id="{75c89170-6f54-4c70-861b-1bb68c82dd80}">
-      <Declaration><![CDATA[METHOD PRIVATE ObserveNativeFeedback
-VAR_INPUT
-    nIndex : UINT;
-    bLinkValid : BOOL;
-    nTimestampHi : UDINT;
-    nTimestampLo : UDINT;
-END_VAR
-VAR
-    bNewSample : BOOL;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// A live link alone is not proof that a new native sample was received.
-IF NOT bLinkValid THEN
-    aNativeTimestampSeen[nIndex] := FALSE;
-    aNativeSampleSeen[nIndex] := FALSE;
-    aNativeFeedbackValid[nIndex] := FALSE;
-    aNativeFeedbackWatch[nIndex](IN := FALSE, PT := T#100MS);
-    RETURN;
-END_IF
-
-bNewSample := aNativeTimestampSeen[nIndex] AND
-    ((nTimestampHi <> aNativeLastTimestampHi[nIndex]) OR
-     (nTimestampLo <> aNativeLastTimestampLo[nIndex]));
-aNativeLastTimestampHi[nIndex] := nTimestampHi;
-aNativeLastTimestampLo[nIndex] := nTimestampLo;
-aNativeTimestampSeen[nIndex] := TRUE;
-
-IF bNewSample THEN
-    aNativeSampleSeen[nIndex] := TRUE;
-    IF aNativeFeedbackSequence[nIndex] = 16#FFFFFFFF THEN
-        aNativeFeedbackSequence[nIndex] := 1;
-    ELSE
-        aNativeFeedbackSequence[nIndex] := aNativeFeedbackSequence[nIndex] + 1;
-    END_IF
-END_IF
-
-aNativeFeedbackWatch[nIndex](IN := NOT bNewSample, PT := T#100MS);
-aNativeFeedbackValid[nIndex] := aNativeSampleSeen[nIndex] AND NOT aNativeFeedbackWatch[nIndex].Q;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="UpdateNativeFeedback" Id="{bafbe0d3-67f8-49c9-a9c9-f68f44ddc7d3}">
-      <Declaration><![CDATA[METHOD PRIVATE UpdateNativeFeedback
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// NC StateDWord bit 30 indicates invalid IO data. Require actual NC and drive feedback.
-ObserveNativeFeedback(nIndex := 1,
-    bLinkValid := NOT GVL_Delta.bDriveWcState AND
-        (GVL_Delta.NC_AXIS.NcToPlc.AxisId = 1) AND
-        NOT GVL_Delta.NC_AXIS.NcToPlc.StateDWord.30,
-    nTimestampHi := 0, nTimestampLo := GVL_Delta.NC_AXIS.NcToPlc.DcTimeStamp);
-
-IF GVL_Foxtrott.JS_INIT.Valid AND (GVL_Foxtrott.JS_INIT.pstAxis <> 0) THEN
-    ObserveNativeFeedback(nIndex := 2,
-        bLinkValid := NOT GVL_Foxtrott.bDriveWcState AND
-            (GVL_Foxtrott.JS_INIT.pstAxis^.AxisRef.NcToPlc.AxisId = 3) AND
-            NOT GVL_Foxtrott.JS_INIT.pstAxis^.AxisRef.NcToPlc.StateDWord.30,
-        nTimestampHi := 0,
-        nTimestampLo := GVL_Foxtrott.JS_INIT.pstAxis^.AxisRef.NcToPlc.DcTimeStamp);
-ELSE
-    ObserveNativeFeedback(nIndex := 2, bLinkValid := FALSE, nTimestampHi := 0, nTimestampLo := 0);
-END_IF
-
-// The robot itself provides both timestamp fields in its cyclic PDO.
-ObserveNativeFeedback(nIndex := 3,
-    bLinkValid := NOT GVL_Charlie.bMecaWcState AND NOT GVL_Charlie.bInConnectionDropped AND
-        (GVL_Charlie.nTimestampMicroseconds < 1000000),
-    nTimestampHi := GVL_Charlie.nTimestampSeconds,
-    nTimestampLo := GVL_Charlie.nTimestampMicroseconds);
 ]]></ST>
       </Implementation>
     </Method>
@@ -1232,7 +682,7 @@ ObserveNativeFeedback(nIndex := 3,
       <Implementation>
         <ST><![CDATA[// Link physical inputs in the TwinCAT IO configuration.
 // Per-device PDOs and NC/JS_MC axis references are mapped directly.
-// UpdateNativeFeedback derives freshness only from changed native timestamps.
+// Each transport derives freshness only from changed native timestamps.
 // Hardware authorizations remain explicit.
 // GVL_Cell.bSafetyInputsValid and bSearchSensorValid come from that IO owner.
 // No input or authorization is forced TRUE here.
@@ -1353,59 +803,39 @@ GVL_Skills.S_V_DetectDiscType.bApplicationPermit := GVL_Cell.bSafetyInputsValid 
       <Declaration><![CDATA[METHOD PRIVATE ApplyPermissions
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[// Bound settings are authoritative; inherited FB inputs cannot override them.
-GVL_Alpha.SET_UR_ALPHA.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Alpha.SET_UR_ALPHA.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Alpha.SET_UR_ALPHA.COMM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Alpha.SET_UR_ALPHA.COMM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Alpha.SET_UR_ALPHA.MOTION.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Alpha.SET_UR_ALPHA.MOTION.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Alpha.SET_UR_ALPHA.PM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Alpha.SET_UR_ALPHA.PM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Alpha.SET_UR_ALPHA.JOG.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Alpha.SET_UR_ALPHA.JOG.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Alpha.SET_UR_ALPHA.SAFETY.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Alpha.SET_UR_ALPHA.SAFETY.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Delta.SET_AXIS_DELTA.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Delta.SET_AXIS_DELTA.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Delta.SET_AXIS_DELTA.COMM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Delta.SET_AXIS_DELTA.COMM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Delta.SET_AXIS_DELTA.MOTION.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Delta.SET_AXIS_DELTA.MOTION.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Delta.SET_AXIS_DELTA.PM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Delta.SET_AXIS_DELTA.PM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Delta.SET_AXIS_DELTA.JOG.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Delta.SET_AXIS_DELTA.JOG.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Delta.SET_AXIS_DELTA.SAFETY.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Delta.SET_AXIS_DELTA.SAFETY.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Charlie.SET_MECA_CHARLIE.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Charlie.SET_MECA_CHARLIE.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Charlie.SET_MECA_CHARLIE.COMM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Charlie.SET_MECA_CHARLIE.COMM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Charlie.SET_MECA_CHARLIE.MOTION.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Charlie.SET_MECA_CHARLIE.MOTION.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Charlie.SET_MECA_CHARLIE.PM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Charlie.SET_MECA_CHARLIE.PM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Charlie.SET_MECA_CHARLIE.JOG.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Charlie.SET_MECA_CHARLIE.JOG.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Charlie.SET_MECA_CHARLIE.SAFETY.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Charlie.SET_MECA_CHARLIE.SAFETY.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.COMM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.COMM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.MOTION.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.MOTION.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.PM.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.PM.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.JOG.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.JOG.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.SAFETY.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.SAFETY.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Cameras.SET_CAM_VERISENS.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Cameras.SET_CAM_VERISENS.nHmiCallerId := GVL_Permissions.nHmiCallerId;
-GVL_Cameras.SET_COMM_VERISENS.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
-GVL_Cameras.SET_COMM_VERISENS.nHmiCallerId := GVL_Permissions.nHmiCallerId;
+        <ST><![CDATA[permissions.pGlobalSpeedOverride := ADR(GVL_Cell.CELL.lrSpeedOverride);
+permissions.bAutoPowerOn := GVL_Permissions.bAutoPowerOn;
+permissions.bEnableJog := GVL_Permissions.bEnableJog;
+permissions.bExclusiveProgramControl := GVL_Permissions.bExclusiveProgramControl;
+permissions.bExclusiveTriggerControl := GVL_Permissions.bExclusiveTriggerControl;
+permissions.bHardwareEnabled := GVL_Permissions.bHardwareEnabled;
+permissions.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
+permissions.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
+permissions.bPowerEnable := GVL_Permissions.bPowerEnable;
+permissions.bRemoteAuthority := GVL_Permissions.bRemoteAuthority;
+permissions.bResetPermitted := GVL_Permissions.bResetPermitted;
+permissions.bSafetyRestartPermitted := GVL_Permissions.bSafetyRestartPermitted;
+permissions.bTCPConfigurationPermitted := GVL_Permissions.bTCPConfigurationPermitted;
+permissions.bToolOutputConfigurationPermitted := GVL_Permissions.bToolOutputConfigurationPermitted;
+permissions.bUnlockPermitted := GVL_Permissions.bUnlockPermitted;
+permissions.nHmiCallerId := GVL_Permissions.nHmiCallerId;
+// Effective cell authorization is evaluated before any native transport runs.
+permissions.bPowerPermit := NOT (NOT GVL_Cell.bAutoPowerPermit OR NOT GVL_Cell.bSafetyInputsValid OR GVL_Cell.bEStopActive
+    OR NOT GVL_Cell.SAFETY_CELL_DoorClosedSensor OR NOT GVL_Permissions.bHardwareEnabled
+    OR NOT GVL_Permissions.bMotionPermitted OR NOT GVL_Permissions.bPowerEnable
+    OR NOT GVL_Permissions.bRemoteAuthority
+    OR GVL_Cell.CELL.HMI_CELL_C.bStop OR GVL_Cell.CELL.HMI_COMPONENT_C.bStop
+    OR GVL_Cell.CELL.HMI_CELL_S.bResetting
+    OR GVL_Cell.CELL.HMI_CELL_S.bError OR GVL_Cell.CELL.HMI_CELL_S.bStopping
+    OR (GVL_Cell.CELL.HMI_CELL_S.eState = E_CellState.Stopped)
+    OR (GVL_Cell.CELL.HMI_CELL_S.eState = E_CellState.Running));
+GVL_Charlie.MECA_CHARLIE.ApplyManagedPermissions(GVL_Charlie.SET_MECA_CHARLIE, permissions);
+GVL_Alpha.UR_ALPHA.ApplyManagedPermissions(GVL_Alpha.SET_UR_ALPHA, permissions);
+GVL_Delta.AXIS_DELTA.ApplyManagedPermissions(GVL_Delta.SET_AXIS_DELTA, permissions);
+GVL_Foxtrott.AXIS_FOXTROTT.ApplyManagedPermissions(GVL_Foxtrott.SET_AXIS_FOXTROTT, permissions);
+GVL_Cameras.CAMERA_VERISENS.ApplyManagedPermissions(GVL_Cameras.SET_CAM_VERISENS, GVL_Cameras.SET_COMM_VERISENS, permissions);
+
+// Bound settings are authoritative; inherited FB inputs cannot override them.
 GVL_Tools.SET_TOOL_GIMATIC.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
 GVL_Tools.SET_TOOL_GIMATIC.nHmiCallerId := GVL_Permissions.nHmiCallerId;
 GVL_Tools.SET_TOOL_TeachTool.bHmiControlEnabled := GVL_Permissions.bHmiControlEnabled;
@@ -1507,57 +937,17 @@ GVL_Processes.P_DEMO.bHmiParameterEditingAllowed := GVL_Permissions.bHmiParamete
 GVL_Processes.P_DEMO.ApplyPermissions();
 
 // Hold-to-run UI metadata and PLC jogging are independent existing gates.
-GVL_Alpha.SET_UR_ALPHA.bEnableJog := GVL_Permissions.bEnableJog;
-GVL_Alpha.UR_ALPHA.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Alpha.UR_ALPHA.MOTION.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Alpha.UR_ALPHA.SAFETY.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Alpha.UR_ALPHA.PM.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Alpha.UR_ALPHA.JOG.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Delta.SET_AXIS_DELTA.bEnableJog := GVL_Permissions.bEnableJog;
-GVL_Delta.AXIS_DELTA.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Delta.AXIS_DELTA.MOTION.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Delta.AXIS_DELTA.SAFETY.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Delta.AXIS_DELTA.PM.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Delta.AXIS_DELTA.JOG.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Charlie.SET_MECA_CHARLIE.bEnableJog := GVL_Permissions.bEnableJog;
-GVL_Charlie.MECA_CHARLIE.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Charlie.MECA_CHARLIE.MOTION.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Charlie.MECA_CHARLIE.SAFETY.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Charlie.MECA_CHARLIE.PM.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Charlie.MECA_CHARLIE.JOG.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Foxtrott.SET_AXIS_FOXTROTT.bEnableJog := GVL_Permissions.bEnableJog;
-GVL_Foxtrott.AXIS_FOXTROTT.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Foxtrott.AXIS_FOXTROTT.MOTION.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Foxtrott.AXIS_FOXTROTT.SAFETY.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Foxtrott.AXIS_FOXTROTT.PM.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
-GVL_Foxtrott.AXIS_FOXTROTT.JOG.bHmiJogHoldEnabled := GVL_Permissions.bHmiJogHoldEnabled;
 
 // Shared hardware / reset permissions; native feedback is not changed.
-GVL_Alpha.UR_ALPHA.UR_TRANSPORT.bHardwareEnabled := GVL_Permissions.bHardwareEnabled;
-GVL_Alpha.UR_ALPHA.UR_TRANSPORT.bResetPermitted := GVL_Permissions.bResetPermitted;
-GVL_Delta.TRANSPORT_BECKHOFF.bHardwareEnabled := GVL_Permissions.bHardwareEnabled;
-GVL_Delta.TRANSPORT_BECKHOFF.bResetPermitted := GVL_Permissions.bResetPermitted;
-GVL_Charlie.TRANSPORT_MECADEMIC.bHardwareEnabled := GVL_Permissions.bHardwareEnabled;
-GVL_Charlie.TRANSPORT_MECADEMIC.bResetPermitted := GVL_Permissions.bResetPermitted;
-GVL_Foxtrott.TRANSPORT_XENAX.bHardwareEnabled := GVL_Permissions.bHardwareEnabled;
-GVL_Foxtrott.TRANSPORT_XENAX.bResetPermitted := GVL_Permissions.bResetPermitted;
-GVL_Cameras.TRANSPORT_VERISENS.bHardwareEnabled := GVL_Permissions.bHardwareEnabled;
-GVL_Cameras.TRANSPORT_VERISENS.bResetPermitted := GVL_Permissions.bResetPermitted;
-GVL_Delta.TRANSPORT_BECKHOFF.bRemoteAuthority := GVL_Permissions.bRemoteAuthority;
-GVL_Charlie.TRANSPORT_MECADEMIC.bRemoteAuthority := GVL_Permissions.bRemoteAuthority;
-GVL_Foxtrott.TRANSPORT_XENAX.bRemoteAuthority := GVL_Permissions.bRemoteAuthority;
-GVL_Cameras.TRANSPORT_VERISENS.bRemoteAuthority := GVL_Permissions.bRemoteAuthority;
-GVL_Delta.TRANSPORT_BECKHOFF.bPowerEnable := GVL_Permissions.bPowerEnable;
-GVL_Foxtrott.TRANSPORT_XENAX.bPowerEnable := GVL_Permissions.bPowerEnable;
-GVL_Alpha.UR_ALPHA.UR_TRANSPORT.bExclusiveProgramControl := GVL_Permissions.bExclusiveProgramControl;
-GVL_Alpha.UR_ALPHA.UR_TRANSPORT.bToolOutputConfigurationPermitted := GVL_Permissions.bToolOutputConfigurationPermitted;
-GVL_Alpha.UR_ALPHA.UR_TRANSPORT.bUnlockPermitted := GVL_Permissions.bUnlockPermitted;
-GVL_Alpha.UR_ALPHA.UR_TRANSPORT.bSafetyRestartPermitted := GVL_Permissions.bSafetyRestartPermitted;
-GVL_Charlie.TRANSPORT_MECADEMIC.bTCPConfigurationPermitted := GVL_Permissions.bTCPConfigurationPermitted;
-GVL_Cameras.TRANSPORT_VERISENS.bExclusiveTriggerControl := GVL_Permissions.bExclusiveTriggerControl;
 GVL_Tools.TOOL_GIMATIC.bActuationPermitted := GVL_Permissions.bActuationPermitted;
 GVL_Tools.TOOL_EMAG.bActuationPermitted := GVL_Permissions.bActuationPermitted;
 GVL_Tools.TOOL_EMAG.bOutputMappingEnabled := GVL_Permissions.bOutputMappingEnabled;
+
+GVL_Tools.TOOL_GIMATIC.bAllowToolReadyWithoutFeedback := GVL_Permissions.bAllowToolReadyWithoutFeedback;
+GVL_Tools.TOOL_TeachTool.bAllowToolReadyWithoutFeedback := GVL_Permissions.bAllowToolReadyWithoutFeedback;
+GVL_Tools.TOOL_CAMERA.bAllowToolReadyWithoutFeedback := GVL_Permissions.bAllowToolReadyWithoutFeedback;
+GVL_Tools.TOOL_EMAG.bAllowToolReadyWithoutFeedback := GVL_Permissions.bAllowToolReadyWithoutFeedback;
+GVL_Tools.TOOL_SENS.bAllowToolReadyWithoutFeedback := GVL_Permissions.bAllowToolReadyWithoutFeedback;
 
 // Individual commissioning confirmations; do not combine them into one switch.
 GVL_Alpha.UR_ALPHA.bPhysicalToolConfirmed := GVL_Permissions.bPhysicalToolConfirmed_Alpha;

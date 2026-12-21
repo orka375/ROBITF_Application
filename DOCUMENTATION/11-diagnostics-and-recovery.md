@@ -16,7 +16,7 @@ Actions expose structured errors through synchronous outputs, receipts and retai
 
 For example, a motion request can pass application permission, fail native dynamics validation and return that native reason to the skill. Reading an old `bLastAccepted` or looking up an earlier reused ID is insufficient to explain the new attempt.
 
-The diagnostic CSV/JSON inventories in `ROBITF_Library/docs` provide code and API navigation. Their static breadth status is not exhaustive execution testing.
+The [Library and App error-code reference](fehlercodes.md) maps EventLogger diagnostics and numeric result codes to their PLC sources. The [diagnostic branch inventory](docs/diagnostic-branch-inventory.csv) provides additional API and branch context.
 
 ## What proves a stop
 

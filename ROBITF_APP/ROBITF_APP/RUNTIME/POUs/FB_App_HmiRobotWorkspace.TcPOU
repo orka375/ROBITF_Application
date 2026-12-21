@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.24">
+  <POU Name="FB_App_HmiRobotWorkspace" Id="{4ca88f25-7d7c-46cc-aac6-2155c971f911}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_App_HmiRobotWorkspace
+VAR_INPUT
+    bApplicationReady : BOOL;
+END_VAR
+VAR_IN_OUT
+    Registry : ST_HMI_RegistrySnapshot;
+END_VAR
+VAR
+    // Each workspace instance owns its selection. These two inputs never address a machine mailbox.
+    HMI_ROBOT_ID_C : UDINT;
+    HMI_FEATURE_ID_C : UDINT;
+
+    HMI_ROBOTS_S : ARRAY[1..2] OF ST_App_HmiChoice;
+    HMI_FEATURES_S : ARRAY[1..8] OF ST_App_HmiChoice;
+    HMI_ROBOT_VALID_S : BOOL;
+    HMI_ACTIVE_ROBOT_ID_S : UDINT;
+    HMI_ACTIVE_FEATURE_ID_S : UDINT;
+    HMI_FEATURE_TYPE_S : STRING(32);
+
+    HMI_COMPONENT_S : ST_HMI_COMPONENT_S;
+    HMI_DEVICE_S : ST_HMI_DEVICE_S;
+    HMI_MESSENGER_S : ST_HMI_MESSENGER_S;
+    HMI_MOTIONDEVICE_S : ST_HMI_MOTIONDEVICE_S;
+    HMI_FEATURE_S : ST_HMI_FEATURE_S;
+    HMI_FEATURE_COMPONENT_S : ST_HMI_COMPONENT_S;
+    HMI_JOG_S : ST_HMI_JOG_S;
+    HMI_JOG_SETTINGS_S : ST_HMI_JOG_C;
+    HMI_POINTMANAGER_S : ST_HMI_POINTMANAGER_S;
+    HMI_MOTIONMANAGER_S : ST_HMI_MOTIONMANAGER_S;
+    HMI_ROBOTSAFETY_S : ST_HMI_ROBOTSAFETY_S;
+    HMI_COMMUNICATION_S : ST_HMI_COMMUNICATION_S;
+    HMI_UNITCOMMUNICATION_S : ST_HMI_UNITCOMMUNICATION_S;
+    HMI_PALLETMANAGER_S : ST_HMI_PALLETMANAGER_S;
+
+    _emptyChoice : ST_App_HmiChoice;
+    _aFeatureType : ARRAY[1..8] OF STRING(32);
+    _sSession : STRING(32);
+    _nRevision : UDINT;
+    _nListRobotId : UDINT;
+    _nRobotId : UDINT;
+    _nFeatureId : UDINT;
+    _bRegistryValid : BOOL;
+    _nFeatureSlot : INT;
+    _i : INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF NOT bApplicationReady OR NOT Registry.stHeader.bReady OR Registry.stHeader.bError
+    OR (Registry.stHeader.nSchemaVersion <> 1) OR (Registry.stHeader.sSession = '')
+    OR (Registry.stHeader.nComponentCount > 256) OR (Registry.stHeader.nRelationCount > 512) THEN
+    IF _bRegistryValid THEN
+        HMI_ROBOTS_S[1] := _emptyChoice;
+        HMI_ROBOTS_S[2] := _emptyChoice;
+        HMI_FEATURE_ID_C := 0;
+        FOR _i := 2 TO 8 DO HMI_FEATURES_S[_i] := _emptyChoice; END_FOR
+    END_IF
+    _bRegistryValid := FALSE;
+    HMI_ROBOT_VALID_S := FALSE;
+    HMI_ACTIVE_ROBOT_ID_S := 0;
+    HMI_ACTIVE_FEATURE_ID_S := 0;
+    HMI_FEATURE_TYPE_S := '';
+    RETURN;
+END_IF
+
+IF NOT _bRegistryValid OR (_sSession <> Registry.stHeader.sSession)
+    OR (_nRevision <> Registry.stHeader.nRevision) THEN
+    IF _sSession <> Registry.stHeader.sSession THEN HMI_ROBOT_ID_C := 0; END_IF
+    _sSession := Registry.stHeader.sSession;
+    _nRevision := Registry.stHeader.nRevision;
+    _bRegistryValid := TRUE;
+    RefreshRobots();
+    IF HMI_ROBOT_ID_C = 0 THEN
+        IF HMI_ROBOTS_S[1].id <> 0 THEN
+            HMI_ROBOT_ID_C := HMI_ROBOTS_S[1].id;
+        ELSE
+            HMI_ROBOT_ID_C := HMI_ROBOTS_S[2].id;
+        END_IF
+    END_IF
+    _nListRobotId := 0;
+END_IF
+
+_nRobotId := HMI_ROBOT_ID_C;
+IF _nListRobotId <> _nRobotId THEN
+    _nListRobotId := _nRobotId;
+    HMI_FEATURE_ID_C := 0;
+    RefreshFeatures();
+END_IF
+_nFeatureId := HMI_FEATURE_ID_C;
+
+HMI_ROBOT_VALID_S := FALSE;
+IF (_nRobotId <> 0) AND (_nRobotId = HMI_ROBOTS_S[1].id)
+    AND (_nRobotId = GVL_Alpha.UR_ALPHA.HMI_COMPONENT_S.stStatus.stIdentity.nComponentId) THEN
+    HMI_COMPONENT_S := GVL_Alpha.UR_ALPHA.HMI_COMPONENT_S;
+    HMI_DEVICE_S := GVL_Alpha.UR_ALPHA.HMI_DEVICE_S;
+    HMI_MESSENGER_S := GVL_Alpha.UR_ALPHA.HMI_MESSENGER_S;
+    HMI_MOTIONDEVICE_S := GVL_Alpha.UR_ALPHA.HMI_MOTIONDEVICE_S;
+    HMI_ROBOT_VALID_S := TRUE;
+ELSIF (_nRobotId <> 0) AND (_nRobotId = HMI_ROBOTS_S[2].id)
+    AND (_nRobotId = GVL_Charlie.MECA_CHARLIE.HMI_COMPONENT_S.stStatus.stIdentity.nComponentId) THEN
+    HMI_COMPONENT_S := GVL_Charlie.MECA_CHARLIE.HMI_COMPONENT_S;
+    HMI_DEVICE_S := GVL_Charlie.MECA_CHARLIE.HMI_DEVICE_S;
+    HMI_MESSENGER_S := GVL_Charlie.MECA_CHARLIE.HMI_MESSENGER_S;
+    HMI_MOTIONDEVICE_S := GVL_Charlie.MECA_CHARLIE.HMI_MOTIONDEVICE_S;
+    HMI_ROBOT_VALID_S := TRUE;
+END_IF
+HMI_COMPONENT_S.bControlEnabled := FALSE;
+
+HMI_ACTIVE_FEATURE_ID_S := 0;
+HMI_FEATURE_TYPE_S := '';
+IF NOT HMI_ROBOT_VALID_S THEN
+    HMI_ACTIVE_ROBOT_ID_S := 0;
+    RETURN;
+END_IF
+HMI_ACTIVE_ROBOT_ID_S := _nRobotId;
+IF _nFeatureId = 0 THEN RETURN; END_IF
+
+FOR _nFeatureSlot := 2 TO 8 DO
+    IF HMI_FEATURES_S[_nFeatureSlot].id = _nFeatureId THEN
+        IF _nRobotId = HMI_ROBOTS_S[1].id THEN
+            PublishMotionFeature(GVL_Alpha.UR_ALPHA.JOG, GVL_Alpha.UR_ALPHA.PM,
+                GVL_Alpha.UR_ALPHA.MOTION, GVL_Alpha.UR_ALPHA.SAFETY);
+            PublishCommunication(GVL_Alpha.UR_ALPHA.UR_COMM.HMI_COMPONENT_S,
+                GVL_Alpha.UR_ALPHA.UR_COMM.HMI_FEATURE_S, GVL_Alpha.UR_ALPHA.UR_COMM.HMI_COMMUNICATION_S,
+                GVL_Alpha.UR_ALPHA.UR_COMM.HMI_UNITCOMMUNICATION_S);
+            PublishAlphaPallet();
+        ELSE
+            PublishMotionFeature(GVL_Charlie.MECA_CHARLIE.JOG, GVL_Charlie.MECA_CHARLIE.PM,
+                GVL_Charlie.MECA_CHARLIE.MOTION, GVL_Charlie.MECA_CHARLIE.SAFETY);
+            PublishCommunication(GVL_Charlie.MECA_CHARLIE.Channel.HMI_COMPONENT_S,
+                GVL_Charlie.MECA_CHARLIE.Channel.HMI_FEATURE_S, GVL_Charlie.MECA_CHARLIE.Channel.HMI_COMMUNICATION_S,
+                GVL_Charlie.MECA_CHARLIE.Channel.HMI_UNITCOMMUNICATION_S);
+        END_IF
+        EXIT;
+    END_IF
+END_FOR
+HMI_FEATURE_COMPONENT_S.bControlEnabled := FALSE;
+]]></ST>
+    </Implementation>
+    <Method Name="RefreshRobots" Id="{6f4475e6-9a44-43c8-bd1d-1fb1e5bffdc8}">
+      <Declaration><![CDATA[METHOD PRIVATE RefreshRobots
+VAR
+    i : UINT;
+    slot : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[HMI_ROBOTS_S[1] := _emptyChoice;
+HMI_ROBOTS_S[2] := _emptyChoice;
+FOR i := 1 TO Registry.stHeader.nComponentCount DO
+    IF Registry.aComponents[i].bRegistered AND (Registry.aComponents[i].nComponentId <> 0)
+        AND (Registry.aComponents[i].sCategory = 'UNIT') THEN
+        slot := 0;
+        IF Registry.aComponents[i].sPlcPath = 'GVL_Alpha.UR_ALPHA' THEN
+            slot := 1;
+        ELSIF Registry.aComponents[i].sPlcPath = 'GVL_Charlie.MECA_CHARLIE' THEN
+            slot := 2;
+        END_IF
+        IF slot <> 0 THEN
+            HMI_ROBOTS_S[slot].id := Registry.aComponents[i].nComponentId;
+            HMI_ROBOTS_S[slot].text := Registry.aComponents[i].sName;
+        END_IF
+    END_IF
+END_FOR
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="RefreshFeatures" Id="{48772b5b-d7e1-4bb8-9821-d2813d7f701a}">
+      <Declaration><![CDATA[METHOD PRIVATE RefreshFeatures
+VAR
+    i : UINT;
+    j : UINT;
+    slot : INT;
+    id : UDINT;
+    kind : STRING(32);
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[HMI_FEATURES_S[1].id := 0;
+HMI_FEATURES_S[1].text := 'Robot status';
+FOR i := 2 TO 8 DO
+    HMI_FEATURES_S[i] := _emptyChoice;
+    _aFeatureType[i] := '';
+END_FOR
+IF (_nRobotId = 0) OR ((_nRobotId <> HMI_ROBOTS_S[1].id) AND (_nRobotId <> HMI_ROBOTS_S[2].id)) THEN RETURN; END_IF
+
+slot := 2;
+FOR i := 1 TO Registry.stHeader.nRelationCount DO
+    IF (Registry.aRelations[i].sKind = 'HAS_FEATURE') AND (Registry.aRelations[i].nSourceId = _nRobotId) THEN
+        id := Registry.aRelations[i].nTargetId;
+        FOR j := 1 TO Registry.stHeader.nComponentCount DO
+            IF (id <> 0) AND Registry.aComponents[j].bRegistered AND (Registry.aComponents[j].nComponentId = id) THEN
+                kind := Registry.aComponents[j].sType;
+                IF (kind = 'JOG') OR (kind = 'POINTMANAGER') OR (kind = 'MOTIONMANAGER') OR (kind = 'ROBOTSAFETY')
+                    OR (kind = 'UNITCOMMUNICATION') OR ((_nRobotId = HMI_ROBOTS_S[1].id) AND (kind = 'PALLETMANAGER')) THEN
+                    HMI_FEATURES_S[slot].id := id;
+                    HMI_FEATURES_S[slot].text := Registry.aComponents[j].sName;
+                    _aFeatureType[slot] := kind;
+                    slot := slot + 1;
+                END_IF
+                EXIT;
+            END_IF
+        END_FOR
+        IF slot > 8 THEN EXIT; END_IF
+    END_IF
+END_FOR
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="PublishMotionFeature" Id="{9b2f9bac-7f6b-4bc5-9c01-8e3cda8c9978}">
+      <Declaration><![CDATA[METHOD PRIVATE PublishMotionFeature
+VAR_IN_OUT
+    Jog : FB_F2_Jog;
+    Points : FB_F2_PointManager;
+    Motion : FB_F2_MotionManager;
+    Safety : FB_F2_RobotSafety;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF (_aFeatureType[_nFeatureSlot] = 'JOG') AND (_nFeatureId = Jog.HMI_COMPONENT_S.stStatus.stIdentity.nComponentId) THEN
+    HMI_JOG_S := Jog.HMI_JOG_S;
+    HMI_JOG_SETTINGS_S := Jog.HMI_JOG_C;
+    HMI_FEATURE_S := Jog.HMI_FEATURE_S;
+    HMI_FEATURE_COMPONENT_S := Jog.HMI_COMPONENT_S;
+ELSIF (_aFeatureType[_nFeatureSlot] = 'POINTMANAGER') AND (_nFeatureId = Points.HMI_COMPONENT_S.stStatus.stIdentity.nComponentId) THEN
+    HMI_POINTMANAGER_S := Points.HMI_POINTMANAGER_S;
+    HMI_FEATURE_S := Points.HMI_FEATURE_S;
+    HMI_FEATURE_COMPONENT_S := Points.HMI_COMPONENT_S;
+ELSIF (_aFeatureType[_nFeatureSlot] = 'MOTIONMANAGER') AND (_nFeatureId = Motion.HMI_COMPONENT_S.stStatus.stIdentity.nComponentId) THEN
+    HMI_MOTIONMANAGER_S := Motion.HMI_MOTIONMANAGER_S;
+    HMI_FEATURE_S := Motion.HMI_FEATURE_S;
+    HMI_FEATURE_COMPONENT_S := Motion.HMI_COMPONENT_S;
+ELSIF (_aFeatureType[_nFeatureSlot] = 'ROBOTSAFETY') AND (_nFeatureId = Safety.HMI_COMPONENT_S.stStatus.stIdentity.nComponentId) THEN
+    HMI_ROBOTSAFETY_S := Safety.HMI_ROBOTSAFETY_S;
+    HMI_FEATURE_S := Safety.HMI_FEATURE_S;
+    HMI_FEATURE_COMPONENT_S := Safety.HMI_COMPONENT_S;
+ELSE
+    RETURN;
+END_IF
+HMI_ACTIVE_FEATURE_ID_S := _nFeatureId;
+HMI_FEATURE_TYPE_S := _aFeatureType[_nFeatureSlot];
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="PublishCommunication" Id="{90cbeeb5-cc12-4208-8a4d-0c99abd610d8}">
+      <Declaration><![CDATA[METHOD PRIVATE PublishCommunication
+VAR_IN_OUT CONSTANT
+    ComponentStatus : ST_HMI_COMPONENT_S;
+    FeatureStatus : ST_HMI_FEATURE_S;
+    CommunicationStatus : ST_HMI_COMMUNICATION_S;
+    UnitCommunicationStatus : ST_HMI_UNITCOMMUNICATION_S;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF (_aFeatureType[_nFeatureSlot] <> 'UNITCOMMUNICATION')
+    OR (_nFeatureId <> ComponentStatus.stStatus.stIdentity.nComponentId) THEN RETURN; END_IF
+HMI_COMMUNICATION_S := CommunicationStatus;
+HMI_UNITCOMMUNICATION_S := UnitCommunicationStatus;
+HMI_FEATURE_S := FeatureStatus;
+HMI_FEATURE_COMPONENT_S := ComponentStatus;
+HMI_ACTIVE_FEATURE_ID_S := _nFeatureId;
+HMI_FEATURE_TYPE_S := _aFeatureType[_nFeatureSlot];
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="PublishAlphaPallet" Id="{e077d569-3da9-42df-bc21-263b6871c28b}">
+      <Declaration><![CDATA[METHOD PRIVATE PublishAlphaPallet
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF (_aFeatureType[_nFeatureSlot] <> 'PALLETMANAGER')
+    OR (_nFeatureId <> GVL_Skills.S_A_P.HMI_COMPONENT_S.stStatus.stIdentity.nComponentId) THEN RETURN; END_IF
+HMI_PALLETMANAGER_S := GVL_Skills.S_A_P.HMI_PALLETMANAGER_S;
+HMI_FEATURE_S := GVL_Skills.S_A_P.HMI_FEATURE_S;
+HMI_FEATURE_COMPONENT_S := GVL_Skills.S_A_P.HMI_COMPONENT_S;
+HMI_ACTIVE_FEATURE_ID_S := _nFeatureId;
+HMI_FEATURE_TYPE_S := _aFeatureType[_nFeatureSlot];
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

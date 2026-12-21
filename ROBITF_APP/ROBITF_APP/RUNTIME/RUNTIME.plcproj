@@ -17,6 +17,12 @@
     <LibraryReferences>{727539a8-16af-4c21-981a-086b310679cf}</LibraryReferences>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="DUTs\ST_App_HmiChoice.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB_App_HmiRobotWorkspace.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="POUs\F_App_DiscHeightMm.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -211,52 +217,52 @@
       <Resolution>ADAPTER, * (Robitf)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="CELL">
-      <Resolution>CELL, 0.1.0.14 (Robitf)</Resolution>
+      <Resolution>CELL, * (Robitf)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="COMMON">
-      <Resolution>COMMON, 0.1.0.14 (Robitf)</Resolution>
+      <Resolution>COMMON, * (Robitf)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="CORE">
-      <Resolution>CORE, 0.1.0.14 (Robitf)</Resolution>
+      <Resolution>CORE, * (Robitf)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="DEVICES">
-      <Resolution>DEVICES, 0.1.0.14 (Robitf)</Resolution>
+      <Resolution>DEVICES, * (Robitf)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="EXECUTION">
-      <Resolution>EXECUTION, 0.1.0.14 (Robitf)</Resolution>
+      <Resolution>EXECUTION, * (Robitf)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="FEATURES">
-      <Resolution>FEATURES, 0.1.0.14 (Robitf)</Resolution>
+      <Resolution>FEATURES, * (Robitf)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="JSC_MC_Lib">
-      <Resolution>JSC_MC_Lib, 3.1.8 (Jenny Science AG)</Resolution>
+      <Resolution>JSC_MC_Lib, * (Jenny Science AG)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc2_EtherCAT">
-      <Resolution>Tc2_EtherCAT, 3.7.2.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc2_EtherCAT, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc2_Math">
-      <Resolution>Tc2_Math, 3.5.3.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc2_Math, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc2_MC2">
-      <Resolution>Tc2_MC2, 3.3.75.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc2_MC2, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc2_Standard">
-      <Resolution>Tc2_Standard, 3.4.7.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc2_Standard, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc2_System">
-      <Resolution>Tc2_System, 3.10.2.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc2_System, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc2_TcpIp">
-      <Resolution>Tc2_TcpIp, 3.4.4.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc2_TcpIp, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc2_Utilities">
-      <Resolution>Tc2_Utilities, 3.10.6.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc2_Utilities, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc3_EventLogger">
-      <Resolution>Tc3_EventLogger, 3.3.15.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc3_EventLogger, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
     <PlaceholderResolution Include="Tc3_Module">
-      <Resolution>Tc3_Module, 3.4.7.0 (Beckhoff Automation GmbH)</Resolution>
+      <Resolution>Tc3_Module, * (Beckhoff Automation GmbH)</Resolution>
     </PlaceholderResolution>
   </ItemGroup>
   <ProjectExtensions>

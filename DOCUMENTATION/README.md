@@ -8,6 +8,8 @@ The latest [ROBITF_APP consistency check](robitf-app-text-recheck.md) supersedes
 
 This documentation explains how `ROBITF_Library` works, what its current source implements, and how `ROBITF_Application` assembles it. It follows the [combined technical topic list](combined-technical-topics.md).
 
+The [Library and App error-code reference](fehlercodes.md) lists numerical diagnostics with their messages and PLC source locations.
+
 The [figure and graphics plan](figure-plan.md) proposes 100 illustrations, with priorities, chapter placement and intended content.
 
 For the thesis rewrite, the [chapter 2 writing plan](thesis-chapter-02-writing-plan.md) develops the same 13 sections with examples and transitions. The [reference migration inventory](thesis-chapter-02-reference-migration.md) tracks references to the archived V1 chapter.

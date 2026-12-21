@@ -7,9 +7,7 @@ VAR_GLOBAL
     // ------------------------------------------------------------------------
     // 1. DEVICE / IDENTITY
     // ------------------------------------------------------------------------
-    AXIS_FOXTROTT : FB_D3_Axis;
-    COMM_XENAX : FB_A6_Comm_Xenax;
-    TRANSPORT_XENAX : FB_A0_Transport_Xenax;
+    AXIS_FOXTROTT : FB_A4_Axis_Xenax;
     JS_INIT : JS_MC_Init; // Link installed drive/PDO configuration.
 
     // ------------------------------------------------------------------------
@@ -70,8 +68,6 @@ VAR_GLOBAL
     // 7. MESSENGER / HMI
     // ------------------------------------------------------------------------
     // Use inherited sLogSource/sLogGroup and the component identity.
-    bDriveWcState AT %I* : BOOL;
-    nDriveStatusword AT %I* : UINT;
 END_VAR
 ]]></Declaration>
 </GVL>

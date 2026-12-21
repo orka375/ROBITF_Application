@@ -6,9 +6,7 @@ VAR_GLOBAL
     // ========================================================================
     // VERISENS — DEVICE / COMM / CALIBRATION
     // ========================================================================
-    CAMERA_VERISENS : FB_D2_Camera;
-    COMM_VERISENS : FB_A4_Comm_Baumer;
-    TRANSPORT_VERISENS : FB_A0_Transport_Baumer;
+    CAMERA_VERISENS : FB_A3_Camera_Baumer;
 
     SET_CAM_VERISENS : ST_Settings_Camera;
     SET_COMM_VERISENS : ST_Settings_Comm_Baumer := (

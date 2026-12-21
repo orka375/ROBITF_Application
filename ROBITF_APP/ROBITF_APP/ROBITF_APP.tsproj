@@ -1612,7 +1612,7 @@ External Setpoint Generation:
 			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{18071995-0000-0000-0000-002000000004}" IecBaseType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..3] OF BIT</Name>
+			<Name GUID="{18071995-0000-0000-0000-002000000004}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..3] OF BIT</Name>
 			<BitSize>4</BitSize>
 			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
 			<ArrayInfo>
@@ -1621,7 +1621,7 @@ External Setpoint Generation:
 			</ArrayInfo>
 		</DataType>
 		<DataType>
-			<Name GUID="{18071995-0000-0000-0000-00200000000D}" IecBaseType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..12] OF BIT</Name>
+			<Name GUID="{18071995-0000-0000-0000-00200000000D}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..12] OF BIT</Name>
 			<BitSize>13</BitSize>
 			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
 			<ArrayInfo>
@@ -1630,7 +1630,7 @@ External Setpoint Generation:
 			</ArrayInfo>
 		</DataType>
 		<DataType>
-			<Name GUID="{18071995-0000-0000-0000-002000000002}" IecBaseType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..1] OF BIT</Name>
+			<Name GUID="{18071995-0000-0000-0000-002000000002}" IecBaseType="true" BitType="true" AutoDeleteType="true" HideSubItems="true">ARRAY [0..1] OF BIT</Name>
 			<BitSize>2</BitSize>
 			<BaseType GUID="{18071995-0000-0000-0000-000000000010}">BIT</BaseType>
 			<ArrayInfo>
@@ -1944,7 +1944,7 @@ External Setpoint Generation:
 						</Vars>
 					</Encoder>
 					<Drive Name="Drive" DrvType="16">
-						<DrvPara MaxCount="#xffffffff">
+						<DrvPara MaxCount="#xffffffff" DriveControlDWord="#x00020000">
 							<Analog TorqueSetpointScale="10" ScaleFactorActTorque="0.1"/>
 							<TimeComp TaskDelayCycles="1"/>
 						</DrvPara>
@@ -2163,115 +2163,11 @@ External Setpoint Generation:
 		</Motion>
 		<Plc>
 			<Project GUID="{A4320FFD-33B4-496E-BCF5-D29F0376555F}" Name="RUNTIME" PrjFilePath="RUNTIME\RUNTIME.plcproj" TmcFilePath="RUNTIME\RUNTIME.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{82FE91C7-CC22-7103-C563-0C6FF20F0DBB}" TmcPath="RUNTIME\RUNTIME.tmc">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{09EB7A69-3EE0-BB4E-8714-396946B80CA3}" TmcPath="RUNTIME\RUNTIME.tmc">
 					<Name>RUNTIME Instance</Name>
 					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 					<Vars VarGrpType="2" AreaNo="1">
 						<Name>PlcTask Outputs</Name>
-						<Var>
-							<Name>GVL_Charlie.bOutActivate</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutBrakesControlAllowed</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutBrakesEngaged</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutClearMove</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutDeactivate</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutDisableEtherCAT</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutHome</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutPause</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutRecoveryMode</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutResetError</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutResume</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bOutSetPoint</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType0</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType1</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType2</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutDynamicType3</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutHostTime</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutMotionCommand</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nOutMoveId</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument1</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument2</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument3</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument4</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument5</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rOutArgument6</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bLEDBlue</Name>
-							<Type>BOOL</Type>
-						</Var>
 						<Var>
 							<Name>GVL_Cell.SAFETY_CELL_EnableActors</Name>
 							<Comment><![CDATA[ ========================================================================
@@ -2284,8 +2180,125 @@ External Setpoint Generation:
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
+							<Name>GVL_Cell.bLEDBlue</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
 							<Name>GVL_Delta.NC_AXIS.PlcToNc</Name>
 							<Type GUID="{96B75FEB-2D84-43BE-A3EC-D9A681F27D52}" Namespace="MC">PLCTONC_AXIS_REF</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutDeactivate</Name>
+							<Comment><![CDATA[ Link these outputs to the V1-equivalent EtherCAT PDOs in the application.]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutActivate</Name>
+							<Comment><![CDATA[ Link these outputs to the V1-equivalent EtherCAT PDOs in the application.]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutHome</Name>
+							<Comment><![CDATA[ Link these outputs to the V1-equivalent EtherCAT PDOs in the application.]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutResetError</Name>
+							<Comment><![CDATA[ Link these outputs to the V1-equivalent EtherCAT PDOs in the application.]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutReservedControlBit</Name>
+							<Comment><![CDATA[ Link these outputs to the V1-equivalent EtherCAT PDOs in the application.]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutRecoveryMode</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutDisableEtherCAT</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nOutMoveId</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutSetPoint</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutPause</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutClearMove</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutResume</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutUseVariables</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nOutMotionCommand</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument1</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument2</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument3</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument4</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument5</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument6</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nOutHostTime</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutBrakesControlAllowed</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bOutBrakesEngaged</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType0</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType1</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType2</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType3</Name>
+							<Type>UDINT</Type>
 						</Var>
 						<Var>
 							<Name>GVL_Foxtrott.JS_INIT.IS.AxisRef.PlcToNc</Name>
@@ -2298,222 +2311,6 @@ External Setpoint Generation:
 					</Vars>
 					<Vars VarGrpType="1">
 						<Name>PlcTask Inputs</Name>
-						<Var>
-							<Name>GVL_Delta.nDriveStatusword</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Foxtrott.nDriveStatusword</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJointVelocity1</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJointVelocity2</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJointVelocity3</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJointVelocity4</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJointVelocity5</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJointVelocity6</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Delta.bDriveWcState</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Foxtrott.bDriveWcState</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bMecaWcState</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nTimestampSeconds</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nTimestampMicroseconds</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInActivated</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInBusy</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInCleared</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInCollision</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInConnectionDropped</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInEStop</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInEob</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInEom</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInExcessiveTorque</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInHomed</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInMonitoringMode</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInPStop2</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInPaused</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInResetReady</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInVMotorOn</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.bInWorkZone</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInCheckpointDiscarded</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInCheckpointReached</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInDynamicType0</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInDynamicType1</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInDynamicType2</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInDynamicType3</Name>
-							<Type>UDINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInErrorCode</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInFifoSpace</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.nInMoveId</Name>
-							<Type>UINT</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJoint1</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJoint2</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJoint3</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJoint4</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJoint5</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInJoint6</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInTcpRx</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInTcpRy</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInTcpRz</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInTcpX</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInTcpY</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Charlie.rInTcpZ</Name>
-							<Type>REAL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Delta.bHomingSensor</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bButtonReset</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bButtonStart</Name>
-							<Type>BOOL</Type>
-						</Var>
-						<Var>
-							<Name>GVL_Cell.bKeyLeft</Name>
-							<Type>BOOL</Type>
-						</Var>
 						<Var>
 							<Name>GVL_Cell.SAFETY_CELL_DoorClosedSensor</Name>
 							<Type>BOOL</Type>
@@ -2531,6 +2328,11 @@ External Setpoint Generation:
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
+							<Name>GVL_Cell.bAutoPowerPermit</Name>
+							<Comment><![CDATA[ External authorization for drive power and brake release.]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
 							<Name>GVL_Cell.bAlphaDocked</Name>
 							<Comment><![CDATA[ ========================================================================
  PROCESS IO
@@ -2542,8 +2344,236 @@ External Setpoint Generation:
 							<Type>BOOL</Type>
 						</Var>
 						<Var>
+							<Name>GVL_Cell.bButtonStart</Name>
+							<Comment><![CDATA[ Physical panel process image (raw signals; no command or reset logic here).]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bButtonReset</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Cell.bKeyLeft</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Delta.bHomingSensor</Name>
+							<Comment><![CDATA[ ------------------------------------------------------------------------
+ 7. MESSENGER / HMI
+ ------------------------------------------------------------------------
+ Use inherited sLogSource/sLogGroup and the component identity.
+ Physical home switch, not equivalent to a confirmed homed state.]]></Comment>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Delta.AXIS_DELTA.Transport.bDriveWcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Delta.AXIS_DELTA.Transport.nDriveStatusword</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
 							<Name>GVL_Delta.NC_AXIS.NcToPlc</Name>
 							<Type GUID="{25521FAA-EA5F-4C7F-8864-BBCCDACD2E98}" Namespace="MC">NCTOPLC_AXIS_REF</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bMecaWcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nTimestampSeconds</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nTimestampMicroseconds</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity1</Name>
+							<Comment><![CDATA[ Dynamic Data 0, type 42, deg/s.]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity2</Name>
+							<Comment><![CDATA[ Dynamic Data 0, type 42, deg/s.]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity3</Name>
+							<Comment><![CDATA[ Dynamic Data 0, type 42, deg/s.]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity4</Name>
+							<Comment><![CDATA[ Dynamic Data 0, type 42, deg/s.]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity5</Name>
+							<Comment><![CDATA[ Dynamic Data 0, type 42, deg/s.]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity6</Name>
+							<Comment><![CDATA[ Dynamic Data 0, type 42, deg/s.]]></Comment>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInBusy</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInActivated</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInHomed</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInCollision</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInWorkZone</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInMonitoringMode</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInErrorCode</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInCheckpointReached</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInCheckpointDiscarded</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInMoveId</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInFifoSpace</Name>
+							<Type>UINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInPaused</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInEob</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInEom</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInCleared</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInExcessiveTorque</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInEStop</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInPStop2</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInConnectionDropped</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInResetReady</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.bInVMotorOn</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJoint1</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJoint2</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJoint3</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJoint4</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJoint5</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInJoint6</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInTcpX</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInTcpY</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInTcpZ</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInTcpRx</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInTcpRy</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.rInTcpRz</Name>
+							<Type>REAL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType0</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType1</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType2</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType3</Name>
+							<Type>UDINT</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Foxtrott.AXIS_FOXTROTT.Transport.bDriveWcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>GVL_Foxtrott.AXIS_FOXTROTT.Transport.nDriveStatusword</Name>
+							<Type>UINT</Type>
 						</Var>
 						<Var>
 							<Name>GVL_Foxtrott.JS_INIT.IS.AxisRef.NcToPlc</Name>
@@ -2577,7 +2607,7 @@ External Setpoint Generation:
 			</Project>
 		</Plc>
 		<Io>
-			<Device Id="1" DevType="111" DevFlags="#x0003" AmsPort="28673" AmsNetId="192.168.250.100.2.1" RemoteName="Device 1 (EtherCAT)" InfoImageId="2">
+			<Device Id="1" DevType="111" DevFlags="#x0003" AmsPort="28673" AmsNetId="192.168.250.100.2.1" RemoteName="Device 1 (EtherCAT)" InfoImageId="4">
 				<Name>Device 1 (EtherCAT)</Name>
 				<AddressInfo>
 					<Pnp>
@@ -2588,6 +2618,9 @@ External Setpoint Generation:
 				</AddressInfo>
 				<Image Id="1" AddrType="9" ImageType="3">
 					<Name>Image</Name>
+				</Image>
+				<Image Id="2" AddrType="10" ImageType="3">
+					<Name>Image-2</Name>
 				</Image>
 				<Box Id="1" BoxType="9099">
 					<Name>Term 1 (EK1100)</Name>
@@ -4242,8 +4275,12 @@ Bit 8 - 15 : reserved]]></Comment>
 		</Io>
 	</Project>
 	<Mappings>
+		<MappingInfo Identifier="{00000000-2001-0850-0020-500821000403}" Id="#x02030040"/>
 		<MappingInfo Identifier="{00000000-0010-0304-3000-040310000403}" Id="#x02030010"/>
-		<MappingInfo Identifier="{00000000-0020-0304-3000-040321000403}" Id="#x02030020"/>
+		<MappingInfo Identifier="{00000000-0040-0304-3000-040342000403}" Id="#x02030020"/>
+		<MappingInfo Identifier="{08502001-0010-0304-0020-500810000403}" Id="#x02030030" Watchdog="00000000000000000000000000000000"/>
+		<MappingInfo Identifier="{08502001-0040-0304-0020-500840000403}" Id="#x02030050" Watchdog="00000000000000000000000000000000"/>
+		<MappingInfo Identifier="{05000010-2001-0850-3000-040300205008}" Id="#x02030060" Watchdog="14000000040000000400000004000000"/>
 		<OwnerA Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
 				<Link VarA="Drive^Inputs^In^nDcOutputTime" VarB="InfoData^DcOutputShift"/>
@@ -4292,105 +4329,105 @@ Bit 8 - 15 : reserved]]></Comment>
 			</OwnerB>
 		</OwnerA>
 		<OwnerA Name="TIPC^RUNTIME^RUNTIME Instance">
-			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
-				<Link VarA="PlcTask Inputs^GVL_Delta.nDriveStatusword" VarB="DRV Statusword^Statusword"/>
-				<Link VarA="PlcTask Inputs^GVL_Delta.bDriveWcState" VarB="WcState^WcState"/>
-			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Box 7 (Meca500)">
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity1" VarB="Dynamic Data 0^Value 0"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity2" VarB="Dynamic Data 0^Value 1"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity3" VarB="Dynamic Data 0^Value 2"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity4" VarB="Dynamic Data 0^Value 3"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity5" VarB="Dynamic Data 0^Value 4"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJointVelocity6" VarB="Dynamic Data 0^Value 5"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bMecaWcState" VarB="WcState^WcState"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampSeconds" VarB="Robot Timestamp^Timestamp Seconds"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nTimestampMicroseconds" VarB="Robot Timestamp^Timestamp Microseconds"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInActivated" VarB="Robot Status^Activated"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInBusy" VarB="Robot Status^Busy"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInCleared" VarB="Motion Status^FIFO Cleared"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInCollision" VarB="Robot Status^CollisionStatus"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInConnectionDropped" VarB="Safety Status^Connection Dropped"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInEStop" VarB="Robot Status^Estop"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInEob" VarB="Motion Status^EOB"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInEom" VarB="Motion Status^EOM"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInExcessiveTorque" VarB="Motion Status^Excessive torque"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInHomed" VarB="Robot Status^Homed"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInMonitoringMode" VarB="Robot Status^RecoveryMode"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInPStop2" VarB="Safety Status^PStop2"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInPaused" VarB="Motion Status^Paused"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInResetReady" VarB="Safety Status^Reset Ready"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInVMotorOn" VarB="Safety Status^Vmotor on"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.bInWorkZone" VarB="Robot Status^WorkZoneStatus"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInCheckpointDiscarded" VarB="Motion Status^DiscardedCheckpointId"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInCheckpointReached" VarB="Motion Status^ReachedCheckPointId"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInDynamicType0" VarB="Dynamic Data 0^Dynamic Type"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInDynamicType1" VarB="Dynamic Data 1^Dynamic Type"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInDynamicType2" VarB="Dynamic Data 2^Dynamic Type"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInDynamicType3" VarB="Dynamic Data 3^Dynamic Type"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInErrorCode" VarB="Robot Status^Error"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInFifoSpace" VarB="Motion Status^FIFO Space"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.nInMoveId" VarB="Motion Status^Move ID"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint1" VarB="Joint Set^SubIndex 001"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint2" VarB="Joint Set^SubIndex 002"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint3" VarB="Joint Set^SubIndex 003"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint4" VarB="Joint Set^SubIndex 004"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint5" VarB="Joint Set^SubIndex 005"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInJoint6" VarB="Joint Set^SubIndex 006"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInTcpRx" VarB="End-Effector Pose^SubIndex 004"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInTcpRy" VarB="End-Effector Pose^SubIndex 005"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInTcpRz" VarB="End-Effector Pose^SubIndex 006"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInTcpX" VarB="End-Effector Pose^SubIndex 001"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInTcpY" VarB="End-Effector Pose^SubIndex 002"/>
-				<Link VarA="PlcTask Inputs^GVL_Charlie.rInTcpZ" VarB="End-Effector Pose^SubIndex 003"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutActivate" VarB="Robot Control^Activate"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutBrakesControlAllowed" VarB="Brakes Control^BrakesControlAllowed"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutBrakesEngaged" VarB="Brakes Control^BrakesEngaged"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutClearMove" VarB="Motion Control^Clear Move"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutDeactivate" VarB="Robot Control^Deactivate"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutDisableEtherCAT" VarB="Robot Control^DisableEtherCAT"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutHome" VarB="Robot Control^Home"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutPause" VarB="Motion Control^Pause"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutRecoveryMode" VarB="Robot Control^Recovery Mode"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutResetError" VarB="Robot Control^Reset Error"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutResume" VarB="Motion Control^Resume Motion"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.bOutSetPoint" VarB="Motion Control^SetPoint"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.nOutDynamicType0" VarB="Dynamic Data Cfg 0^Dynamic Type"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.nOutDynamicType1" VarB="Dynamic Data Cfg 1^Dynamic Type"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.nOutDynamicType2" VarB="Dynamic Data Cfg 2^Dynamic Type"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.nOutDynamicType3" VarB="Dynamic Data Cfg 3^Dynamic Type"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.nOutHostTime" VarB="Host Time^Host Time"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.nOutMotionCommand" VarB="Move^Move Command"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.nOutMoveId" VarB="Motion Control^Move ID"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument1" VarB="Move^SubIndex 001"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument2" VarB="Move^SubIndex 002"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument3" VarB="Move^SubIndex 003"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument4" VarB="Move^SubIndex 004"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument5" VarB="Move^SubIndex 005"/>
-				<Link VarA="PlcTask Outputs^GVL_Charlie.rOutArgument6" VarB="Move^SubIndex 006"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInActivated" VarB="Robot Status^Activated"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInBusy" VarB="Robot Status^Busy"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInCleared" VarB="Motion Status^FIFO Cleared"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInCollision" VarB="Robot Status^CollisionStatus"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInConnectionDropped" VarB="Safety Status^Connection Dropped"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInEStop" VarB="Robot Status^Estop"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInEob" VarB="Motion Status^EOB"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInEom" VarB="Motion Status^EOM"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInExcessiveTorque" VarB="Motion Status^Excessive torque"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInHomed" VarB="Robot Status^Homed"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInMonitoringMode" VarB="Robot Status^RecoveryMode"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInPStop2" VarB="Safety Status^PStop2"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInPaused" VarB="Motion Status^Paused"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInResetReady" VarB="Safety Status^Reset Ready"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInVMotorOn" VarB="Safety Status^Vmotor on"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bInWorkZone" VarB="Robot Status^WorkZoneStatus"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.bMecaWcState" VarB="WcState^WcState"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInCheckpointDiscarded" VarB="Motion Status^DiscardedCheckpointId"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInCheckpointReached" VarB="Motion Status^ReachedCheckPointId"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType0" VarB="Dynamic Data 0^Dynamic Type"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType1" VarB="Dynamic Data 1^Dynamic Type"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType2" VarB="Dynamic Data 2^Dynamic Type"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInDynamicType3" VarB="Dynamic Data 3^Dynamic Type"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInErrorCode" VarB="Robot Status^Error"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInFifoSpace" VarB="Motion Status^FIFO Space"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nInMoveId" VarB="Motion Status^Move ID"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nTimestampMicroseconds" VarB="Robot Timestamp^Timestamp Microseconds"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.nTimestampSeconds" VarB="Robot Timestamp^Timestamp Seconds"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJoint1" VarB="Joint Set^SubIndex 001"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJoint2" VarB="Joint Set^SubIndex 002"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJoint3" VarB="Joint Set^SubIndex 003"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJoint4" VarB="Joint Set^SubIndex 004"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJoint5" VarB="Joint Set^SubIndex 005"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJoint6" VarB="Joint Set^SubIndex 006"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity1" VarB="Dynamic Data 0^Value 0"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity2" VarB="Dynamic Data 0^Value 1"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity3" VarB="Dynamic Data 0^Value 2"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity4" VarB="Dynamic Data 0^Value 3"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity5" VarB="Dynamic Data 0^Value 4"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInJointVelocity6" VarB="Dynamic Data 0^Value 5"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInTcpRx" VarB="End-Effector Pose^SubIndex 004"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInTcpRy" VarB="End-Effector Pose^SubIndex 005"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInTcpRz" VarB="End-Effector Pose^SubIndex 006"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInTcpX" VarB="End-Effector Pose^SubIndex 001"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInTcpY" VarB="End-Effector Pose^SubIndex 002"/>
+				<Link VarA="PlcTask Inputs^GVL_Charlie.MECA_CHARLIE.Transport.rInTcpZ" VarB="End-Effector Pose^SubIndex 003"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutActivate" VarB="Robot Control^Activate"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutBrakesControlAllowed" VarB="Brakes Control^BrakesControlAllowed"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutBrakesEngaged" VarB="Brakes Control^BrakesEngaged"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutClearMove" VarB="Motion Control^Clear Move"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutDeactivate" VarB="Robot Control^Deactivate"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutDisableEtherCAT" VarB="Robot Control^DisableEtherCAT"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutHome" VarB="Robot Control^Home"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutPause" VarB="Motion Control^Pause"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutRecoveryMode" VarB="Robot Control^Recovery Mode"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutResetError" VarB="Robot Control^Reset Error"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutResume" VarB="Motion Control^Resume Motion"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.bOutSetPoint" VarB="Motion Control^SetPoint"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType0" VarB="Dynamic Data Cfg 0^Dynamic Type"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType1" VarB="Dynamic Data Cfg 1^Dynamic Type"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType2" VarB="Dynamic Data Cfg 2^Dynamic Type"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.nOutDynamicType3" VarB="Dynamic Data Cfg 3^Dynamic Type"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.nOutHostTime" VarB="Host Time^Host Time"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.nOutMotionCommand" VarB="Move^Move Command"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.nOutMoveId" VarB="Motion Control^Move ID"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument1" VarB="Move^SubIndex 001"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument2" VarB="Move^SubIndex 002"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument3" VarB="Move^SubIndex 003"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument4" VarB="Move^SubIndex 004"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument5" VarB="Move^SubIndex 005"/>
+				<Link VarA="PlcTask Outputs^GVL_Charlie.MECA_CHARLIE.Transport.rOutArgument6" VarB="Move^SubIndex 006"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Drive 6 (Xvi)">
-				<Link VarA="PlcTask Inputs^GVL_Foxtrott.nDriveStatusword" VarB="2. TxPDO CSP Extended^Statusword"/>
-				<Link VarA="PlcTask Inputs^GVL_Foxtrott.bDriveWcState" VarB="WcState^WcState"/>
+				<Link VarA="PlcTask Inputs^GVL_Foxtrott.AXIS_FOXTROTT.Transport.bDriveWcState" VarB="WcState^WcState"/>
+				<Link VarA="PlcTask Inputs^GVL_Foxtrott.AXIS_FOXTROTT.Transport.nDriveStatusword" VarB="2. TxPDO CSP Extended^Statusword"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^bWcState" VarB="WcState^WcState"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^diProcessStatusRegister_I2006" VarB="2. TxPDO CSP Extended^Process Status Register"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.RxPDO^uiStatusword_I6041" VarB="2. TxPDO CSP Extended^Statusword"/>
 				<Link VarA="PlcTask Inputs^GVL_Foxtrott.JS_INIT.stSlaveAmsAddr" VarB="InfoData^AdsAddr"/>
 			</OwnerB>
+			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 2 (EL7201-0010)">
+				<Link VarA="PlcTask Inputs^GVL_Delta.AXIS_DELTA.Transport.bDriveWcState" VarB="WcState^WcState"/>
+				<Link VarA="PlcTask Inputs^GVL_Delta.AXIS_DELTA.Transport.nDriveStatusword" VarB="DRV Statusword^Statusword"/>
+			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 3 (EL2008)">
 				<Link VarA="PlcTask Outputs^GVL_Cell.SAFETY_CELL_EnableActors" VarB="Channel 4^Output"/>
-				<Link VarA="PlcTask Outputs^GVL_Cell.qEMag" VarB="Channel 1^Output"/>
 				<Link VarA="PlcTask Outputs^GVL_Cell.bLEDBlue" VarB="Channel 2^Output"/>
+				<Link VarA="PlcTask Outputs^GVL_Cell.qEMag" VarB="Channel 1^Output"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1100)^Term 4 (EL1809)">
-				<Link VarA="PlcTask Inputs^GVL_Delta.bHomingSensor" VarB="Channel 10^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.SAFETY_CELL_AlphaSafeButton" VarB="Channel 1^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.SAFETY_CELL_CharlieSafeButton" VarB="Channel 9^Input"/>
-				<Link VarA="PlcTask Inputs^GVL_Cell.bSearchSensor" VarB="Channel 2^Input"/>
-				<Link VarA="PlcTask Inputs^GVL_Cell.bEStopActive" VarB="Channel 4^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.bButtonReset" VarB="Channel 11^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.bButtonStart" VarB="Channel 3^Input"/>
+				<Link VarA="PlcTask Inputs^GVL_Cell.bEStopActive" VarB="Channel 4^Input"/>
 				<Link VarA="PlcTask Inputs^GVL_Cell.bKeyLeft" VarB="Channel 12^Input"/>
+				<Link VarA="PlcTask Inputs^GVL_Cell.bSearchSensor" VarB="Channel 2^Input"/>
+				<Link VarA="PlcTask Inputs^GVL_Delta.bHomingSensor" VarB="Channel 10^Input"/>
 			</OwnerB>
 			<OwnerB Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
 				<Link VarA="PlcTask Inputs^GVL_Delta.NC_AXIS.NcToPlc" VarB="Outputs^ToPlc"/>

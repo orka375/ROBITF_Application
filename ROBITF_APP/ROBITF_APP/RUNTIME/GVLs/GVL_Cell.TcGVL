@@ -21,6 +21,7 @@ VAR_GLOBAL
     SAFETY_CELL_CharlieSafeButton AT %I* : BOOL;
     SAFETY_CELL_AlphaSafeButton AT %I* : BOOL;
     bEStopActive AT %I* : BOOL;
+    bAutoPowerPermit AT %I* : BOOL := TRUE; // External authorization for drive power and brake release.
     bSafetyInputsValid : BOOL := TRUE; // Provided by the actual IO/fieldbus owner.
 
     // ========================================================================

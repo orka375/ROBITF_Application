@@ -29,6 +29,9 @@ VAR_GLOBAL
     // Authorize axis power enable; this is not confirmation that power is on.
     bPowerEnable                             : BOOL := TRUE;
 
+    // One power-up attempt per enable. Requires the independent cell hardware permit.
+    bAutoPowerOn                             : BOOL := TRUE;
+
     // Declare remote-control authority for Mecademic, axes and camera.
     bRemoteAuthority                         : BOOL := TRUE;
 
@@ -68,6 +71,9 @@ VAR_GLOBAL
 
     // Identity used for HMI requests. Does not override executable ownership.
     nHmiCallerId : UDINT := 9000;
+
+    // Sensorless tools: lifecycle readiness only. No stop or actuator confirmation.
+    bAllowToolReadyWithoutFeedback          : BOOL := TRUE;
 
     // INDIVIDUAL CONFIRMATIONS
     // These are supplied acknowledgements, not automatically detected conditions.
